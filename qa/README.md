@@ -1,0 +1,8 @@
+# Theseus QA (fork only)
+Scope: upstream commit fd7b55ff9b6f91c23fb77e6424e9eee533903953; upstream issue icheer/brain-cli#1. No production changes or real model requests.
+- Go 1.27.3: go vet, tests, race detector. Initial coverage 81.9%, SSE parser 88.9%.
+- Run `go test -coverprofile=coverage.out ./...` then `python3 qa/crap.py coverage.out crap.csv`. CRAP = C + C²(1-coverage)³. Uses pinned gocyclo and rounded Go statement coverage, not branch coverage; unmeasured functions are explicit, not silently assigned 0. Advisory only.
+- `python3 qa/mutate_sse.py`: eight curated single-site mutants, compile check then actual gateway tests. Not a whole-repo mutation score; no changes in working tree.
+- `cd qa && lean Completion.lean` with pinned Lean v4.28.0: four theorems about the abstract Boolean model, not a proof of Go source. TestCompletionContractExhaustive compares 64 canonical ordered HTTP/SSE fixtures with that model. Transport errors, malformed events, event permutations, multi-choice, retry and real relay behavior outside the formal model.
+- Independent Wolfram MCP enumeration: 32 complete, 12 strict incomplete, 12 allowed incomplete, 8 empty error. Repo Search evidence-mode query Bool.or returned 3 lexical hits across 42 corpora (catalog 46520e15ed5e97636f3730c2ac2e95402b100676b6a026fdba4452bf4e29ff9d); no external lemma is required for these proofs.
+- SonarCloud project already exists; advisory CI uses OIDC as in our other projects, exact revision. Initial quality gate not computed; no claims of pass until actual analysis. Kusto Azure CLI unauthenticated; PyBot research issue theseus-research#124 is a candidate source of synthetic text, not a protocol correctness oracle. Neither used for acceptance.
