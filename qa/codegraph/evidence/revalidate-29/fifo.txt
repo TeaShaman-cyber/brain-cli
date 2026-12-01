@@ -1,0 +1,5 @@
+control valid.png: exit=0
+control zero: exit=1
+fifo 0: blocked >2s without writer; after writer open exit=1
+fifo 1: blocked >2s without writer; after writer open exit=1
+blocked=2/2

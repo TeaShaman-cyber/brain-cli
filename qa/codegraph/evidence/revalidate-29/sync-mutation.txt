@@ -1,0 +1,9 @@
+done_is_completion KILLED
+usage_is_completion KILLED
+invert_opt_out KILLED
+erase_incomplete_marker KILLED
+lose_reasoning_alias KILLED
+ignore_finish KILLED
+mislabel_done KILLED
+ignore_thinking_in_empty_check KILLED
+killed=8/8

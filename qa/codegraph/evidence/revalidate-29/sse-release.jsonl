@@ -1,0 +1,8 @@
+{"model": "qwen2.5-0.5b", "case": "exact_replay", "exit": 0, "requests": 1, "sha256": "5d7c1e2288b353bbf12dfff31a301b1f87b23d837073693c2a2c165f6d89d8ed", "passed": true}
+{"model": "qwen2.5-0.5b", "case": "synthetic_nested_single", "exit": 0, "requests": 1, "sha256": "0400a915aa39f2de49757e017dbdab117eafbd56e4d5a43b8de1904dda59c6fb", "passed": true}
+{"model": "qwen2.5-0.5b", "case": "synthetic_nested_multi", "exit": 0, "requests": 1, "sha256": "8f9e70e9c56bedd67b5557ad31019348a6fd1a4a7c30defb83dfe099b99c7f44", "passed": true}
+{"model": "qwen2.5-0.5b", "case": "synthetic_cut", "exit": 5, "requests": 1, "sha256": "f85a8751939fc9054ef983b76ef1545efbad9265227cc27c11f652c77f0b072a", "passed": true}
+{"model": "smollm2-135m", "case": "exact_replay", "exit": 0, "requests": 1, "sha256": "843733af13058b0b3f6dbd5bac0b7ad3eb30d14e6b379b35a6e27f4ff0ac7a3b", "passed": true}
+{"model": "smollm2-135m", "case": "synthetic_nested_single", "exit": 0, "requests": 1, "sha256": "fbd96252752bb4ec543fef0679daa792594eb097d9cae4930c97266f7931061f", "passed": true}
+{"model": "smollm2-135m", "case": "synthetic_nested_multi", "exit": 0, "requests": 1, "sha256": "803d87eb1942a755b84dff50df7e2eb287a90cd1c86a1cd702c5983a57dd4fda", "passed": true}
+{"model": "smollm2-135m", "case": "synthetic_cut", "exit": 5, "requests": 1, "sha256": "6ee0abc66b9591f13f4059ccf1db416179d4eb5b0e93e63ae22264bfa2613879", "passed": true}

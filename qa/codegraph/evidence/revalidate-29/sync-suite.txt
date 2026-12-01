@@ -1,0 +1,9 @@
+	github.com/icheer/brain-cli		coverage: 0.0% of statements
+ok  	github.com/icheer/brain-cli/cmd	13.368s	coverage: 85.1% of statements
+ok  	github.com/icheer/brain-cli/internal/app	8.526s	coverage: 72.4% of statements
+ok  	github.com/icheer/brain-cli/internal/config	1.047s	coverage: 56.8% of statements
+ok  	github.com/icheer/brain-cli/internal/decide	5.196s	coverage: 88.1% of statements
+ok  	github.com/icheer/brain-cli/internal/draw	3.116s	coverage: 82.7% of statements
+	github.com/icheer/brain-cli/internal/exitcode		coverage: 0.0% of statements
+ok  	github.com/icheer/brain-cli/internal/gateway	2.198s	coverage: 77.3% of statements
+ok  	github.com/icheer/brain-cli/internal/i18n	1.026s	coverage: 82.4% of statements

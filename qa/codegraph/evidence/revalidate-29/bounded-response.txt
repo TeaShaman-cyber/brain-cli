@@ -1,0 +1,4 @@
+{"command": "models", "mode": "small", "exit": 0, "expected_wire_bytes": 27, "accepted_models": ["fixture"]}
+{"command": "models", "mode": "large", "exit": 5}
+{"command": "draw", "mode": "small", "exit": 0, "expected_wire_bytes": 69, "saved_bytes": 69, "sha256": "c47dd9465c00e9a0c8b85e9ea58d3034a0d23b9cf926113602f3460752a4eb96", "complete_iend": true}
+{"command": "draw", "mode": "large", "exit": 5}

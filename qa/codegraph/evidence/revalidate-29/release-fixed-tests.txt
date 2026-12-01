@@ -1,0 +1,374 @@
+=== RUN   TestResearchBoundedDecideUpdate
+=== RUN   TestResearchBoundedDecideUpdate/decide
+=== RUN   TestResearchBoundedDecideUpdate/decide/small
+    research_bounded_decide_update_test.go:51: ROW command=decide mode=small wire_bytes=63 valid_json=true exit=0
+=== RUN   TestResearchBoundedDecideUpdate/decide/exact
+    research_bounded_decide_update_test.go:51: ROW command=decide mode=exact wire_bytes=1048576 valid_json=true exit=0
+=== RUN   TestResearchBoundedDecideUpdate/decide/oversized
+    research_bounded_decide_update_test.go:51: ROW command=decide mode=oversized wire_bytes=1048577 valid_json=false exit=5
+=== RUN   TestResearchBoundedDecideUpdate/update
+=== RUN   TestResearchBoundedDecideUpdate/update/small
+    research_bounded_decide_update_test.go:51: ROW command=update mode=small wire_bytes=21 valid_json=true exit=0
+=== RUN   TestResearchBoundedDecideUpdate/update/exact
+    research_bounded_decide_update_test.go:51: ROW command=update mode=exact wire_bytes=1048576 valid_json=true exit=0
+=== RUN   TestResearchBoundedDecideUpdate/update/oversized
+    research_bounded_decide_update_test.go:51: ROW command=update mode=oversized wire_bytes=1048577 valid_json=false exit=5
+--- PASS: TestResearchBoundedDecideUpdate (6.34s)
+    --- PASS: TestResearchBoundedDecideUpdate/decide (3.17s)
+        --- PASS: TestResearchBoundedDecideUpdate/decide/small (0.01s)
+        --- PASS: TestResearchBoundedDecideUpdate/decide/exact (0.07s)
+        --- PASS: TestResearchBoundedDecideUpdate/decide/oversized (3.09s)
+    --- PASS: TestResearchBoundedDecideUpdate/update (3.16s)
+        --- PASS: TestResearchBoundedDecideUpdate/update/small (0.00s)
+        --- PASS: TestResearchBoundedDecideUpdate/update/exact (0.06s)
+        --- PASS: TestResearchBoundedDecideUpdate/update/oversized (3.10s)
+=== RUN   TestResearchInputLimitBoundary
+=== RUN   TestResearchInputLimitBoundary/ask
+=== RUN   TestResearchInputLimitBoundary/ask/4096
+    research_input_limit_boundary_test.go:51: ROW mode=ask limit=4096 exit=0 valid_json=true input_present=true
+=== RUN   TestResearchInputLimitBoundary/ask/9223372036854775806
+    research_input_limit_boundary_test.go:51: ROW mode=ask limit=9223372036854775806 exit=0 valid_json=true input_present=true
+=== RUN   TestResearchInputLimitBoundary/ask/9223372036854775807
+    research_input_limit_boundary_test.go:51: ROW mode=ask limit=9223372036854775807 exit=0 valid_json=true input_present=true
+=== RUN   TestResearchInputLimitBoundary/compare
+=== RUN   TestResearchInputLimitBoundary/compare/4096
+    research_input_limit_boundary_test.go:51: ROW mode=compare limit=4096 exit=0 valid_json=true input_present=true
+=== RUN   TestResearchInputLimitBoundary/compare/9223372036854775806
+    research_input_limit_boundary_test.go:51: ROW mode=compare limit=9223372036854775806 exit=0 valid_json=true input_present=true
+=== RUN   TestResearchInputLimitBoundary/compare/9223372036854775807
+    research_input_limit_boundary_test.go:51: ROW mode=compare limit=9223372036854775807 exit=0 valid_json=true input_present=true
+=== RUN   TestResearchInputLimitBoundary/council
+=== RUN   TestResearchInputLimitBoundary/council/4096
+    research_input_limit_boundary_test.go:51: ROW mode=council limit=4096 exit=0 valid_json=true input_present=true
+=== RUN   TestResearchInputLimitBoundary/council/9223372036854775806
+    research_input_limit_boundary_test.go:51: ROW mode=council limit=9223372036854775806 exit=0 valid_json=true input_present=true
+=== RUN   TestResearchInputLimitBoundary/council/9223372036854775807
+    research_input_limit_boundary_test.go:51: ROW mode=council limit=9223372036854775807 exit=0 valid_json=true input_present=true
+=== RUN   TestResearchInputLimitBoundary/decide
+=== RUN   TestResearchInputLimitBoundary/decide/4096
+    research_input_limit_boundary_test.go:51: ROW mode=decide limit=4096 exit=0 valid_json=true input_present=true
+=== RUN   TestResearchInputLimitBoundary/decide/9223372036854775806
+    research_input_limit_boundary_test.go:51: ROW mode=decide limit=9223372036854775806 exit=0 valid_json=true input_present=true
+=== RUN   TestResearchInputLimitBoundary/decide/9223372036854775807
+    research_input_limit_boundary_test.go:51: ROW mode=decide limit=9223372036854775807 exit=0 valid_json=true input_present=true
+=== RUN   TestResearchInputLimitBoundary/draw
+=== RUN   TestResearchInputLimitBoundary/draw/4096
+    research_input_limit_boundary_test.go:51: ROW mode=draw limit=4096 exit=0 valid_json=true input_present=true
+=== RUN   TestResearchInputLimitBoundary/draw/9223372036854775806
+    research_input_limit_boundary_test.go:51: ROW mode=draw limit=9223372036854775806 exit=0 valid_json=true input_present=true
+=== RUN   TestResearchInputLimitBoundary/draw/9223372036854775807
+    research_input_limit_boundary_test.go:51: ROW mode=draw limit=9223372036854775807 exit=0 valid_json=true input_present=true
+=== RUN   TestResearchInputLimitBoundary/ask-file
+=== RUN   TestResearchInputLimitBoundary/ask-file/4096
+    research_input_limit_boundary_test.go:51: ROW mode=ask-file limit=4096 exit=0 valid_json=true input_present=true
+=== RUN   TestResearchInputLimitBoundary/ask-file/9223372036854775806
+    research_input_limit_boundary_test.go:51: ROW mode=ask-file limit=9223372036854775806 exit=0 valid_json=true input_present=true
+=== RUN   TestResearchInputLimitBoundary/ask-file/9223372036854775807
+    research_input_limit_boundary_test.go:51: ROW mode=ask-file limit=9223372036854775807 exit=0 valid_json=true input_present=true
+--- PASS: TestResearchInputLimitBoundary (0.03s)
+    --- PASS: TestResearchInputLimitBoundary/ask (0.01s)
+        --- PASS: TestResearchInputLimitBoundary/ask/4096 (0.00s)
+        --- PASS: TestResearchInputLimitBoundary/ask/9223372036854775806 (0.00s)
+        --- PASS: TestResearchInputLimitBoundary/ask/9223372036854775807 (0.00s)
+    --- PASS: TestResearchInputLimitBoundary/compare (0.01s)
+        --- PASS: TestResearchInputLimitBoundary/compare/4096 (0.00s)
+        --- PASS: TestResearchInputLimitBoundary/compare/9223372036854775806 (0.00s)
+        --- PASS: TestResearchInputLimitBoundary/compare/9223372036854775807 (0.00s)
+    --- PASS: TestResearchInputLimitBoundary/council (0.01s)
+        --- PASS: TestResearchInputLimitBoundary/council/4096 (0.00s)
+        --- PASS: TestResearchInputLimitBoundary/council/9223372036854775806 (0.00s)
+        --- PASS: TestResearchInputLimitBoundary/council/9223372036854775807 (0.00s)
+    --- PASS: TestResearchInputLimitBoundary/decide (0.00s)
+        --- PASS: TestResearchInputLimitBoundary/decide/4096 (0.00s)
+        --- PASS: TestResearchInputLimitBoundary/decide/9223372036854775806 (0.00s)
+        --- PASS: TestResearchInputLimitBoundary/decide/9223372036854775807 (0.00s)
+    --- PASS: TestResearchInputLimitBoundary/draw (0.01s)
+        --- PASS: TestResearchInputLimitBoundary/draw/4096 (0.00s)
+        --- PASS: TestResearchInputLimitBoundary/draw/9223372036854775806 (0.00s)
+        --- PASS: TestResearchInputLimitBoundary/draw/9223372036854775807 (0.00s)
+    --- PASS: TestResearchInputLimitBoundary/ask-file (0.00s)
+        --- PASS: TestResearchInputLimitBoundary/ask-file/4096 (0.00s)
+        --- PASS: TestResearchInputLimitBoundary/ask-file/9223372036854775806 (0.00s)
+        --- PASS: TestResearchInputLimitBoundary/ask-file/9223372036854775807 (0.00s)
+=== RUN   TestResearchOutputMatrix
+=== RUN   TestResearchOutputMatrix/ask-text
+=== RUN   TestResearchOutputMatrix/ask-text/normal
+    research_output_matrix_test.go:115: ROW mode=ask-text arm=normal exit=0 bytes=15 failures=0
+=== RUN   TestResearchOutputMatrix/ask-text/zero
+    research_output_matrix_test.go:115: ROW mode=ask-text arm=zero exit=1 bytes=0 failures=1
+=== RUN   TestResearchOutputMatrix/ask-text/partial
+    research_output_matrix_test.go:115: ROW mode=ask-text arm=partial exit=1 bytes=3 failures=1
+=== RUN   TestResearchOutputMatrix/ask-json
+=== RUN   TestResearchOutputMatrix/ask-json/normal
+    research_output_matrix_test.go:115: ROW mode=ask-json arm=normal exit=0 bytes=186 failures=0
+=== RUN   TestResearchOutputMatrix/ask-json/zero
+    research_output_matrix_test.go:115: ROW mode=ask-json arm=zero exit=1 bytes=0 failures=1
+=== RUN   TestResearchOutputMatrix/ask-json/partial
+    research_output_matrix_test.go:115: ROW mode=ask-json arm=partial exit=1 bytes=3 failures=1
+=== RUN   TestResearchOutputMatrix/ask-stream
+=== RUN   TestResearchOutputMatrix/ask-stream/normal
+    research_output_matrix_test.go:115: ROW mode=ask-stream arm=normal exit=0 bytes=15 failures=0
+=== RUN   TestResearchOutputMatrix/ask-stream/zero
+    research_output_matrix_test.go:115: ROW mode=ask-stream arm=zero exit=1 bytes=0 failures=3
+=== RUN   TestResearchOutputMatrix/ask-stream/partial
+    research_output_matrix_test.go:115: ROW mode=ask-stream arm=partial exit=1 bytes=3 failures=3
+=== RUN   TestResearchOutputMatrix/ask-dry
+=== RUN   TestResearchOutputMatrix/ask-dry/normal
+    research_output_matrix_test.go:115: ROW mode=ask-dry arm=normal exit=0 bytes=132 failures=0
+=== RUN   TestResearchOutputMatrix/ask-dry/zero
+    research_output_matrix_test.go:115: ROW mode=ask-dry arm=zero exit=1 bytes=0 failures=1
+=== RUN   TestResearchOutputMatrix/ask-dry/partial
+    research_output_matrix_test.go:115: ROW mode=ask-dry arm=partial exit=1 bytes=3 failures=1
+=== RUN   TestResearchOutputMatrix/compare-text
+=== RUN   TestResearchOutputMatrix/compare-text/normal
+    research_output_matrix_test.go:115: ROW mode=compare-text arm=normal exit=0 bytes=68 failures=0
+=== RUN   TestResearchOutputMatrix/compare-text/zero
+    research_output_matrix_test.go:115: ROW mode=compare-text arm=zero exit=1 bytes=0 failures=5
+=== RUN   TestResearchOutputMatrix/compare-text/partial
+    research_output_matrix_test.go:115: ROW mode=compare-text arm=partial exit=1 bytes=3 failures=5
+=== RUN   TestResearchOutputMatrix/compare-json
+=== RUN   TestResearchOutputMatrix/compare-json/normal
+    research_output_matrix_test.go:115: ROW mode=compare-json arm=normal exit=0 bytes=335 failures=0
+=== RUN   TestResearchOutputMatrix/compare-json/zero
+    research_output_matrix_test.go:115: ROW mode=compare-json arm=zero exit=1 bytes=0 failures=1
+=== RUN   TestResearchOutputMatrix/compare-json/partial
+    research_output_matrix_test.go:115: ROW mode=compare-json arm=partial exit=1 bytes=3 failures=1
+=== RUN   TestResearchOutputMatrix/compare-dry
+=== RUN   TestResearchOutputMatrix/compare-dry/normal
+    research_output_matrix_test.go:115: ROW mode=compare-dry arm=normal exit=0 bytes=108 failures=0
+=== RUN   TestResearchOutputMatrix/compare-dry/zero
+    research_output_matrix_test.go:115: ROW mode=compare-dry arm=zero exit=1 bytes=0 failures=1
+=== RUN   TestResearchOutputMatrix/compare-dry/partial
+    research_output_matrix_test.go:115: ROW mode=compare-dry arm=partial exit=1 bytes=3 failures=1
+=== RUN   TestResearchOutputMatrix/council-text
+=== RUN   TestResearchOutputMatrix/council-text/normal
+    research_output_matrix_test.go:115: ROW mode=council-text arm=normal exit=0 bytes=178 failures=0
+=== RUN   TestResearchOutputMatrix/council-text/zero
+    research_output_matrix_test.go:115: ROW mode=council-text arm=zero exit=1 bytes=0 failures=11
+=== RUN   TestResearchOutputMatrix/council-text/partial
+    research_output_matrix_test.go:115: ROW mode=council-text arm=partial exit=1 bytes=3 failures=11
+=== RUN   TestResearchOutputMatrix/council-json
+=== RUN   TestResearchOutputMatrix/council-json/normal
+    research_output_matrix_test.go:115: ROW mode=council-json arm=normal exit=0 bytes=835 failures=0
+=== RUN   TestResearchOutputMatrix/council-json/zero
+    research_output_matrix_test.go:115: ROW mode=council-json arm=zero exit=1 bytes=0 failures=1
+=== RUN   TestResearchOutputMatrix/council-json/partial
+    research_output_matrix_test.go:115: ROW mode=council-json arm=partial exit=1 bytes=3 failures=1
+=== RUN   TestResearchOutputMatrix/council-dry
+=== RUN   TestResearchOutputMatrix/council-dry/normal
+    research_output_matrix_test.go:115: ROW mode=council-dry arm=normal exit=0 bytes=3588 failures=0
+=== RUN   TestResearchOutputMatrix/council-dry/zero
+    research_output_matrix_test.go:115: ROW mode=council-dry arm=zero exit=1 bytes=0 failures=1
+=== RUN   TestResearchOutputMatrix/council-dry/partial
+    research_output_matrix_test.go:115: ROW mode=council-dry arm=partial exit=1 bytes=3 failures=1
+=== RUN   TestResearchOutputMatrix/decide-text
+=== RUN   TestResearchOutputMatrix/decide-text/normal
+    research_output_matrix_test.go:115: ROW mode=decide-text arm=normal exit=0 bytes=156 failures=0
+=== RUN   TestResearchOutputMatrix/decide-text/zero
+    research_output_matrix_test.go:115: ROW mode=decide-text arm=zero exit=1 bytes=0 failures=1
+=== RUN   TestResearchOutputMatrix/decide-text/partial
+    research_output_matrix_test.go:115: ROW mode=decide-text arm=partial exit=1 bytes=3 failures=1
+=== RUN   TestResearchOutputMatrix/decide-json
+=== RUN   TestResearchOutputMatrix/decide-json/normal
+    research_output_matrix_test.go:115: ROW mode=decide-json arm=normal exit=0 bytes=296 failures=0
+=== RUN   TestResearchOutputMatrix/decide-json/zero
+    research_output_matrix_test.go:115: ROW mode=decide-json arm=zero exit=1 bytes=0 failures=1
+=== RUN   TestResearchOutputMatrix/decide-json/partial
+    research_output_matrix_test.go:115: ROW mode=decide-json arm=partial exit=1 bytes=3 failures=1
+=== RUN   TestResearchOutputMatrix/decide-dry
+=== RUN   TestResearchOutputMatrix/decide-dry/normal
+    research_output_matrix_test.go:115: ROW mode=decide-dry arm=normal exit=0 bytes=172 failures=0
+=== RUN   TestResearchOutputMatrix/decide-dry/zero
+    research_output_matrix_test.go:115: ROW mode=decide-dry arm=zero exit=1 bytes=0 failures=1
+=== RUN   TestResearchOutputMatrix/decide-dry/partial
+    research_output_matrix_test.go:115: ROW mode=decide-dry arm=partial exit=1 bytes=3 failures=1
+=== RUN   TestResearchOutputMatrix/draw-path
+=== RUN   TestResearchOutputMatrix/draw-path/normal
+    research_output_matrix_test.go:115: ROW mode=draw-path arm=normal exit=0 bytes=90 failures=0
+=== RUN   TestResearchOutputMatrix/draw-path/zero
+    research_output_matrix_test.go:115: ROW mode=draw-path arm=zero exit=1 bytes=0 failures=1
+=== RUN   TestResearchOutputMatrix/draw-path/partial
+    research_output_matrix_test.go:115: ROW mode=draw-path arm=partial exit=1 bytes=3 failures=1
+=== RUN   TestResearchOutputMatrix/draw-json
+=== RUN   TestResearchOutputMatrix/draw-json/normal
+    research_output_matrix_test.go:115: ROW mode=draw-json arm=normal exit=0 bytes=252 failures=0
+=== RUN   TestResearchOutputMatrix/draw-json/zero
+    research_output_matrix_test.go:115: ROW mode=draw-json arm=zero exit=1 bytes=0 failures=1
+=== RUN   TestResearchOutputMatrix/draw-json/partial
+    research_output_matrix_test.go:115: ROW mode=draw-json arm=partial exit=1 bytes=3 failures=1
+=== RUN   TestResearchOutputMatrix/draw-dry
+=== RUN   TestResearchOutputMatrix/draw-dry/normal
+    research_output_matrix_test.go:115: ROW mode=draw-dry arm=normal exit=0 bytes=189 failures=0
+=== RUN   TestResearchOutputMatrix/draw-dry/zero
+    research_output_matrix_test.go:115: ROW mode=draw-dry arm=zero exit=1 bytes=0 failures=1
+=== RUN   TestResearchOutputMatrix/draw-dry/partial
+    research_output_matrix_test.go:115: ROW mode=draw-dry arm=partial exit=1 bytes=3 failures=1
+=== RUN   TestResearchOutputMatrix/models-text
+=== RUN   TestResearchOutputMatrix/models-text/normal
+    research_output_matrix_test.go:115: ROW mode=models-text arm=normal exit=0 bytes=136 failures=0
+=== RUN   TestResearchOutputMatrix/models-text/zero
+    research_output_matrix_test.go:115: ROW mode=models-text arm=zero exit=1 bytes=0 failures=7
+=== RUN   TestResearchOutputMatrix/models-text/partial
+    research_output_matrix_test.go:115: ROW mode=models-text arm=partial exit=1 bytes=3 failures=7
+=== RUN   TestResearchOutputMatrix/models-json
+=== RUN   TestResearchOutputMatrix/models-json/normal
+    research_output_matrix_test.go:115: ROW mode=models-json arm=normal exit=0 bytes=107 failures=0
+=== RUN   TestResearchOutputMatrix/models-json/zero
+    research_output_matrix_test.go:115: ROW mode=models-json arm=zero exit=1 bytes=0 failures=1
+=== RUN   TestResearchOutputMatrix/models-json/partial
+    research_output_matrix_test.go:115: ROW mode=models-json arm=partial exit=1 bytes=3 failures=1
+=== RUN   TestResearchOutputMatrix/ping-text
+=== RUN   TestResearchOutputMatrix/ping-text/normal
+    research_output_matrix_test.go:115: ROW mode=ping-text arm=normal exit=0 bytes=188 failures=0
+=== RUN   TestResearchOutputMatrix/ping-text/zero
+    research_output_matrix_test.go:115: ROW mode=ping-text arm=zero exit=1 bytes=0 failures=6
+=== RUN   TestResearchOutputMatrix/ping-text/partial
+    research_output_matrix_test.go:115: ROW mode=ping-text arm=partial exit=1 bytes=3 failures=6
+=== RUN   TestResearchOutputMatrix/ping-json
+=== RUN   TestResearchOutputMatrix/ping-json/normal
+    research_output_matrix_test.go:115: ROW mode=ping-json arm=normal exit=0 bytes=259 failures=0
+=== RUN   TestResearchOutputMatrix/ping-json/zero
+    research_output_matrix_test.go:115: ROW mode=ping-json arm=zero exit=1 bytes=0 failures=1
+=== RUN   TestResearchOutputMatrix/ping-json/partial
+    research_output_matrix_test.go:115: ROW mode=ping-json arm=partial exit=1 bytes=3 failures=1
+=== RUN   TestResearchOutputMatrix/config-path
+=== RUN   TestResearchOutputMatrix/config-path/normal
+    research_output_matrix_test.go:115: ROW mode=config-path arm=normal exit=0 bytes=73 failures=0
+=== RUN   TestResearchOutputMatrix/config-path/zero
+    research_output_matrix_test.go:115: ROW mode=config-path arm=zero exit=1 bytes=0 failures=1
+=== RUN   TestResearchOutputMatrix/config-path/partial
+    research_output_matrix_test.go:115: ROW mode=config-path arm=partial exit=1 bytes=3 failures=1
+=== RUN   TestResearchOutputMatrix/config-get
+=== RUN   TestResearchOutputMatrix/config-get/normal
+    research_output_matrix_test.go:115: ROW mode=config-get arm=normal exit=0 bytes=5 failures=0
+=== RUN   TestResearchOutputMatrix/config-get/zero
+    research_output_matrix_test.go:115: ROW mode=config-get arm=zero exit=1 bytes=0 failures=1
+=== RUN   TestResearchOutputMatrix/config-get/partial
+    research_output_matrix_test.go:115: ROW mode=config-get arm=partial exit=1 bytes=3 failures=1
+=== RUN   TestResearchOutputMatrix/config-list
+=== RUN   TestResearchOutputMatrix/config-list/normal
+    research_output_matrix_test.go:115: ROW mode=config-list arm=normal exit=0 bytes=322 failures=0
+=== RUN   TestResearchOutputMatrix/config-list/zero
+    research_output_matrix_test.go:115: ROW mode=config-list arm=zero exit=1 bytes=0 failures=16
+=== RUN   TestResearchOutputMatrix/config-list/partial
+    research_output_matrix_test.go:115: ROW mode=config-list arm=partial exit=1 bytes=3 failures=16
+=== RUN   TestResearchOutputMatrix/update-check
+=== RUN   TestResearchOutputMatrix/update-check/normal
+    research_output_matrix_test.go:115: ROW mode=update-check arm=normal exit=0 bytes=129 failures=0
+=== RUN   TestResearchOutputMatrix/update-check/zero
+    research_output_matrix_test.go:115: ROW mode=update-check arm=zero exit=1 bytes=0 failures=1
+=== RUN   TestResearchOutputMatrix/update-check/partial
+    research_output_matrix_test.go:115: ROW mode=update-check arm=partial exit=1 bytes=3 failures=1
+=== RUN   TestResearchOutputMatrix/stderr-control
+STDERR_CONTROL PASS
+=== RUN   TestResearchOutputMatrix/error-precedence
+    research_output_matrix_test.go:160: ERROR_PRECEDENCE PASS
+--- PASS: TestResearchOutputMatrix (0.45s)
+    --- PASS: TestResearchOutputMatrix/ask-text (0.01s)
+        --- PASS: TestResearchOutputMatrix/ask-text/normal (0.01s)
+        --- PASS: TestResearchOutputMatrix/ask-text/zero (0.00s)
+        --- PASS: TestResearchOutputMatrix/ask-text/partial (0.00s)
+    --- PASS: TestResearchOutputMatrix/ask-json (0.01s)
+        --- PASS: TestResearchOutputMatrix/ask-json/normal (0.01s)
+        --- PASS: TestResearchOutputMatrix/ask-json/zero (0.00s)
+        --- PASS: TestResearchOutputMatrix/ask-json/partial (0.00s)
+    --- PASS: TestResearchOutputMatrix/ask-stream (0.02s)
+        --- PASS: TestResearchOutputMatrix/ask-stream/normal (0.00s)
+        --- PASS: TestResearchOutputMatrix/ask-stream/zero (0.01s)
+        --- PASS: TestResearchOutputMatrix/ask-stream/partial (0.01s)
+    --- PASS: TestResearchOutputMatrix/ask-dry (0.03s)
+        --- PASS: TestResearchOutputMatrix/ask-dry/normal (0.01s)
+        --- PASS: TestResearchOutputMatrix/ask-dry/zero (0.02s)
+        --- PASS: TestResearchOutputMatrix/ask-dry/partial (0.00s)
+    --- PASS: TestResearchOutputMatrix/compare-text (0.01s)
+        --- PASS: TestResearchOutputMatrix/compare-text/normal (0.00s)
+        --- PASS: TestResearchOutputMatrix/compare-text/zero (0.00s)
+        --- PASS: TestResearchOutputMatrix/compare-text/partial (0.00s)
+    --- PASS: TestResearchOutputMatrix/compare-json (0.02s)
+        --- PASS: TestResearchOutputMatrix/compare-json/normal (0.00s)
+        --- PASS: TestResearchOutputMatrix/compare-json/zero (0.01s)
+        --- PASS: TestResearchOutputMatrix/compare-json/partial (0.01s)
+    --- PASS: TestResearchOutputMatrix/compare-dry (0.01s)
+        --- PASS: TestResearchOutputMatrix/compare-dry/normal (0.01s)
+        --- PASS: TestResearchOutputMatrix/compare-dry/zero (0.00s)
+        --- PASS: TestResearchOutputMatrix/compare-dry/partial (0.01s)
+    --- PASS: TestResearchOutputMatrix/council-text (0.03s)
+        --- PASS: TestResearchOutputMatrix/council-text/normal (0.01s)
+        --- PASS: TestResearchOutputMatrix/council-text/zero (0.01s)
+        --- PASS: TestResearchOutputMatrix/council-text/partial (0.01s)
+    --- PASS: TestResearchOutputMatrix/council-json (0.04s)
+        --- PASS: TestResearchOutputMatrix/council-json/normal (0.02s)
+        --- PASS: TestResearchOutputMatrix/council-json/zero (0.01s)
+        --- PASS: TestResearchOutputMatrix/council-json/partial (0.01s)
+    --- PASS: TestResearchOutputMatrix/council-dry (0.01s)
+        --- PASS: TestResearchOutputMatrix/council-dry/normal (0.00s)
+        --- PASS: TestResearchOutputMatrix/council-dry/zero (0.00s)
+        --- PASS: TestResearchOutputMatrix/council-dry/partial (0.00s)
+    --- PASS: TestResearchOutputMatrix/decide-text (0.01s)
+        --- PASS: TestResearchOutputMatrix/decide-text/normal (0.00s)
+        --- PASS: TestResearchOutputMatrix/decide-text/zero (0.00s)
+        --- PASS: TestResearchOutputMatrix/decide-text/partial (0.00s)
+    --- PASS: TestResearchOutputMatrix/decide-json (0.02s)
+        --- PASS: TestResearchOutputMatrix/decide-json/normal (0.00s)
+        --- PASS: TestResearchOutputMatrix/decide-json/zero (0.01s)
+        --- PASS: TestResearchOutputMatrix/decide-json/partial (0.01s)
+    --- PASS: TestResearchOutputMatrix/decide-dry (0.01s)
+        --- PASS: TestResearchOutputMatrix/decide-dry/normal (0.01s)
+        --- PASS: TestResearchOutputMatrix/decide-dry/zero (0.00s)
+        --- PASS: TestResearchOutputMatrix/decide-dry/partial (0.00s)
+    --- PASS: TestResearchOutputMatrix/draw-path (0.02s)
+        --- PASS: TestResearchOutputMatrix/draw-path/normal (0.01s)
+        --- PASS: TestResearchOutputMatrix/draw-path/zero (0.01s)
+        --- PASS: TestResearchOutputMatrix/draw-path/partial (0.01s)
+    --- PASS: TestResearchOutputMatrix/draw-json (0.01s)
+        --- PASS: TestResearchOutputMatrix/draw-json/normal (0.00s)
+        --- PASS: TestResearchOutputMatrix/draw-json/zero (0.00s)
+        --- PASS: TestResearchOutputMatrix/draw-json/partial (0.00s)
+    --- PASS: TestResearchOutputMatrix/draw-dry (0.01s)
+        --- PASS: TestResearchOutputMatrix/draw-dry/normal (0.00s)
+        --- PASS: TestResearchOutputMatrix/draw-dry/zero (0.00s)
+        --- PASS: TestResearchOutputMatrix/draw-dry/partial (0.00s)
+    --- PASS: TestResearchOutputMatrix/models-text (0.02s)
+        --- PASS: TestResearchOutputMatrix/models-text/normal (0.00s)
+        --- PASS: TestResearchOutputMatrix/models-text/zero (0.00s)
+        --- PASS: TestResearchOutputMatrix/models-text/partial (0.01s)
+    --- PASS: TestResearchOutputMatrix/models-json (0.01s)
+        --- PASS: TestResearchOutputMatrix/models-json/normal (0.00s)
+        --- PASS: TestResearchOutputMatrix/models-json/zero (0.00s)
+        --- PASS: TestResearchOutputMatrix/models-json/partial (0.01s)
+    --- PASS: TestResearchOutputMatrix/ping-text (0.04s)
+        --- PASS: TestResearchOutputMatrix/ping-text/normal (0.01s)
+        --- PASS: TestResearchOutputMatrix/ping-text/zero (0.03s)
+        --- PASS: TestResearchOutputMatrix/ping-text/partial (0.00s)
+    --- PASS: TestResearchOutputMatrix/ping-json (0.03s)
+        --- PASS: TestResearchOutputMatrix/ping-json/normal (0.01s)
+        --- PASS: TestResearchOutputMatrix/ping-json/zero (0.01s)
+        --- PASS: TestResearchOutputMatrix/ping-json/partial (0.01s)
+    --- PASS: TestResearchOutputMatrix/config-path (0.00s)
+        --- PASS: TestResearchOutputMatrix/config-path/normal (0.00s)
+        --- PASS: TestResearchOutputMatrix/config-path/zero (0.00s)
+        --- PASS: TestResearchOutputMatrix/config-path/partial (0.00s)
+    --- PASS: TestResearchOutputMatrix/config-get (0.01s)
+        --- PASS: TestResearchOutputMatrix/config-get/normal (0.01s)
+        --- PASS: TestResearchOutputMatrix/config-get/zero (0.00s)
+        --- PASS: TestResearchOutputMatrix/config-get/partial (0.00s)
+    --- PASS: TestResearchOutputMatrix/config-list (0.00s)
+        --- PASS: TestResearchOutputMatrix/config-list/normal (0.00s)
+        --- PASS: TestResearchOutputMatrix/config-list/zero (0.00s)
+        --- PASS: TestResearchOutputMatrix/config-list/partial (0.00s)
+    --- PASS: TestResearchOutputMatrix/update-check (0.01s)
+        --- PASS: TestResearchOutputMatrix/update-check/normal (0.00s)
+        --- PASS: TestResearchOutputMatrix/update-check/zero (0.00s)
+        --- PASS: TestResearchOutputMatrix/update-check/partial (0.00s)
+    --- PASS: TestResearchOutputMatrix/stderr-control (0.00s)
+    --- PASS: TestResearchOutputMatrix/error-precedence (0.02s)
+=== RUN   TestResearchUpdateReadError
+=== RUN   TestResearchUpdateReadError/truncated=false
+    research_update_read_error_test.go:35: transport read error=<nil>
+=== RUN   TestResearchUpdateReadError/truncated=true
+    research_update_read_error_test.go:35: transport read error=unexpected EOF
+--- PASS: TestResearchUpdateReadError (3.02s)
+    --- PASS: TestResearchUpdateReadError/truncated=false (0.00s)
+    --- PASS: TestResearchUpdateReadError/truncated=true (3.01s)
+PASS
+ok  	github.com/icheer/brain-cli/cmd	10.858s
