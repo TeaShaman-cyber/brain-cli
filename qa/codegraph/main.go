@@ -350,5 +350,6 @@ func main() {
 			}
 		}
 	}
+	exportProvenance(out, funcs, ids)
 	fmt.Printf("source functions=%d packages=%d\n", len(funcs), len(pkgs))
 }

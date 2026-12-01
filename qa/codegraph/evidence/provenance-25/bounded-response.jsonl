@@ -1,0 +1,4 @@
+{"command": "models", "mode": "small", "exit": 0, "expected_wire_bytes": 27, "accepted_models": ["fixture"]}
+{"command": "models", "mode": "large", "exit": 0, "expected_wire_bytes": 1048577, "accepted_models": ["fixture"]}
+{"command": "draw", "mode": "small", "exit": 0, "expected_wire_bytes": 69, "saved_bytes": 69, "sha256": "c47dd9465c00e9a0c8b85e9ea58d3034a0d23b9cf926113602f3460752a4eb96", "complete_iend": true}
+{"command": "draw", "mode": "large", "exit": 0, "expected_wire_bytes": 134217729, "saved_bytes": 134217728, "sha256": "4c6c8d0b930f5c11ffaabcd7254bdbcd78877d5382ab1f8de747d43f85247ab3", "complete_iend": false}

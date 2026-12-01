@@ -186,3 +186,58 @@ func main(){_ = apply(one); _=two(); _=invoke(A{}); _=other(B{}); _=captured()()
 	}
 
 }
+
+func TestProvenanceSlots(t *testing.T) {
+	root := t.TempDir()
+	write := func(name, content string) {
+		t.Helper()
+		if e := os.WriteFile(filepath.Join(root, name), []byte(content), 0600); e != nil {
+			t.Fatal(e)
+		}
+	}
+	write("go.mod", "module provenancefixture\n\ngo 1.27.3\n")
+	write("main.go", `package main
+import "io"
+func pair(a,b string)(string,string){return a,b}
+func relay(a,b string)string{x,_:=pair(a,b);return x}
+func capture(a string)func()string{return func()string{return a}}
+func read(r io.Reader,n int64)([]byte,error){return io.ReadAll(io.LimitReader(r,n))}
+func main(){_ = relay("a","b");_ = capture("x")}
+`)
+	out := filepath.Join(root, "out")
+	if b, e := exec.Command("go", "run", "-mod=readonly", ".", root, out).CombinedOutput(); e != nil {
+		t.Fatalf("%v %s", e, b)
+	}
+	f, e := os.Open(filepath.Join(out, "provenance_edges.csv"))
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer f.Close()
+	rows, e := csv.NewReader(f).ReadAll()
+	if e != nil {
+		t.Fatal(e)
+	}
+	found := map[string]bool{}
+	for _, r := range rows[1:] {
+		if r[2] == "return" && r[0] == "provenancefixture.pair|p:0" && r[1] == "provenancefixture.pair|r:0" {
+			found["slot0"] = true
+		}
+		if r[2] == "return" && r[0] == "provenancefixture.pair|p:1" && r[1] == "provenancefixture.pair|r:1" {
+			found["slot1"] = true
+		}
+		if r[2] == "return" && r[0] == "provenancefixture.pair|p:1" && r[1] == "provenancefixture.pair|r:0" {
+			t.Fatal("cross-slot contamination")
+		}
+		if r[2] == "capture" && r[1] == "provenancefixture.capture$1|f:0" {
+			found["capture"] = true
+		}
+		if r[2] == "call_return" && r[0] == "provenancefixture.pair|r:0" && strings.HasPrefix(r[1], "provenancefixture.relay|") {
+			found["call"] = true
+		}
+	}
+	for _, k := range []string{"slot0", "slot1", "capture", "call"} {
+		if !found[k] {
+			t.Errorf("missing %s", k)
+		}
+	}
+}

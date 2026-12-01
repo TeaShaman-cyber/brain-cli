@@ -449,3 +449,29 @@ disappears from the refined local graph; real context cancel closures now
 appear as external candidates. 247 vertices, 512 unique local edges,
 2097 reachable pairs and 247 singleton SCCs. These are candidate-graph
 properties, not runtime recursion proof. No production changes.
+
+## Slot-specific explicit provenance (#25)
+
+Export typed value nodes for application SSA instructions, parameters, free
+variables, individual result slots and occurrence-scoped constants/opaque
+origins. Edges cover selected computations, conversions, phi, field values,
+direct static call arguments/returns and lexical capture bindings. A tuple
+extract uses the exact call-result slot, not the entire tuple. Callsite
+identity is stored; the raw interprocedural graph is context-insensitive
+and must not be interpreted as matched call/return paths. Dynamic calls,
+heap stores/loads, general aliasing, opaque API behavior and many operations
+are not modeled. No absence-of-flow or security proof. VTA remains separate.
+
+The bounded reader audit joins the exact ReadAll argument to its LimitReader
+call and follows the byte result locally (no cross-call traversal) to return
+slots, len uses and json.Unmarshal arguments. Python BFS checks SQL recursion.
+A len use is not itself proof of a correct guard. Source inspection separates
+intentional diagnostic truncation and cap+1 input guards from accepted
+truncated responses. The real CLI fixture bounded_response.py uses only
+loopback HTTP. It sends small valid controls, a valid models JSON prefix
+padded to 1 MiB followed by invalid syntax, and a PNG with a valid ancillary
+chunk/CRC and IEND totaling 128 MiB+1. Original accepts invalid JSON prefix
+and saves a 128 MiB PNG missing final byte of IEND, reporting exit0 in both.
+Expected policy: reject incomplete/oversized full payloads or process them
+completely; do not silently accept prefixes. Diagnostic excerpts are distinct.
+No live provider, production edits, real credentials or paid inference.
