@@ -29,15 +29,23 @@ if [[ "$mode" == codeql ]]; then
  "$q" resolve qlpacks > "$out/packs.txt"
  for arm in fixture source; do
   /usr/bin/time -v -o "$out/$arm-create-time.txt" "$q" database create "$base/$arm-db" --language=go --source-root="$base/$arm" --command='go build ./...' --threads=2 --ram=6000
-  for query in calls bounded; do
+  for query in calls bounded discarded duration duration-flow; do
    /usr/bin/time -v -o "$out/$arm-$query-time.txt" "$q" query run "$tool_dir/queries/$query.ql" --database="$base/$arm-db" --search-path="$base/codeql/qlpacks" --output="$base/$arm-$query.bqrs" --threads=2 --ram=6000
    "$q" bqrs decode "$base/$arm-$query.bqrs" --format=csv --output="$out/$arm-$query.csv"
   done
  done
  /usr/bin/time -v -o "$out/default-time.txt" "$q" database analyze "$base/source-db" codeql/go-queries:codeql-suites/go-code-scanning.qls --format=sarifv2.1.0 --output="$out/default.sarif" --threads=2 --ram=6000
-elif [[ "$mode" == goprove ]]; then
+elif [[ "$mode" == goprove || "$mode" == goprove-compat ]]; then
  mkdir "$base/bin"
- GOBIN="$base/bin" go install github.com/ahmedaabouzied/goprove/cmd/goprove@503c984e3e8f9bf75fd7bf6ebe6dca47ee68395b
+ if [[ "$mode" == goprove-compat ]]; then
+  git clone --quiet --filter=blob:none --no-checkout https://github.com/ahmedaabouzied/goprove.git "$base/tool-source"
+  git -C "$base/tool-source" checkout --quiet --detach 503c984e3e8f9bf75fd7bf6ebe6dca47ee68395b
+  (cd "$base/tool-source" && go get golang.org/x/tools@v0.53.0 && go build -mod=readonly -o "$base/bin/goprove" ./cmd/goprove)
+  git -C "$base/tool-source" diff -- go.mod go.sum >"$out/dependency.patch"
+  git -C "$base/tool-source" rev-parse HEAD >"$out/tool-source.txt"
+ else
+  GOBIN="$base/bin" go install github.com/ahmedaabouzied/goprove/cmd/goprove@503c984e3e8f9bf75fd7bf6ebe6dca47ee68395b
+ fi
  go version -m "$base/bin/goprove" > "$out/version.txt"
  for arm in fixture source; do
   set +e

@@ -1,0 +1,6 @@
+"path","line","col","callee"
+"fixture.go",51,58,"io.ReadAll"
+"fixture.go",51,69,"io.LimitReader"
+"fixture.go",52,56,"io.LimitReader"
+"fixture.go",52,86,"io.ReadAll"
+"fixture.go",53,58,"io.ReadAll"

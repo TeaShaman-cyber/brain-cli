@@ -1,0 +1,17 @@
+/home/runner/work/_temp/external-goprove/bin/goprove: go1.27.3
+	path	github.com/ahmedaabouzied/goprove/cmd/goprove
+	mod	github.com/ahmedaabouzied/goprove	v0.3.1-0.20260730131122-503c984e3e8f	h1:WoTRZMh6pVXrqJZz53wB/vrrlZx9j5hh0kqgZAgGXiM=
+	dep	golang.org/x/mod	v0.33.0	h1:tHFzIWbBifEmbwtGz65eaWyGiGZatSrT9prnU8DbVL8=
+	dep	golang.org/x/sync	v0.19.0	h1:vV+1eWNmZ5geRlYjzm2adRgW2/mcpevXNg50YZtPCE4=
+	dep	golang.org/x/tools	v0.42.0	h1:uNgphsn75Tdz5Ji2q36v/nsFSfR/9BRFvqhGBaJGd5k=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	DefaultGODEBUG=tracebacklabels=0,x509sslcertoverrideplatform=0
+	build	CGO_ENABLED=1
+	build	CGO_CFLAGS=
+	build	CGO_CPPFLAGS=
+	build	CGO_CXXFLAGS=
+	build	CGO_LDFLAGS=
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1

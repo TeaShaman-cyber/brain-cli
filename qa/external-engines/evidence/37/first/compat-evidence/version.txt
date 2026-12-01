@@ -1,0 +1,21 @@
+/tmp/brain-engines37.OMaSZJ/goprove-compat-bin: go1.27.3
+	path	github.com/ahmedaabouzied/goprove/cmd/goprove
+	mod	github.com/ahmedaabouzied/goprove	v0.3.1-0.20260730131122-503c984e3e8f+dirty	
+	dep	golang.org/x/mod	v0.43.0	h1:MFuq5J6s35W9D3IjkwyWc9vHh0nENOrt5K8Iof4ofmg=
+	dep	golang.org/x/sync	v0.25.0	h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
+	dep	golang.org/x/tools	v0.53.0	h1:T3bIVp3zjHG9/aEiFk6BXxFh5/Vcbk7JA5hRq1cG8IU=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	DefaultGODEBUG=tracebacklabels=0,x509sslcertoverrideplatform=0
+	build	CGO_ENABLED=1
+	build	CGO_CFLAGS=
+	build	CGO_CPPFLAGS=
+	build	CGO_CXXFLAGS=
+	build	CGO_LDFLAGS=
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+	build	vcs=git
+	build	vcs.revision=503c984e3e8f9bf75fd7bf6ebe6dca47ee68395b
+	build	vcs.time=2026-07-30T13:11:22Z
+	build	vcs.modified=true

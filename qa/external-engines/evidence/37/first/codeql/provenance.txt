@@ -1,0 +1,9 @@
+source=26c7465cf189a3cd6437c2a3e7d5ff3b729c6de3
+experiment=8c04e3bfd8b7d1ce9fccc2b85c94648f89b28816
+go version go1.27.3 linux/amd64
+Linux x86_64
+               total        used        free      shared  buff/cache   available
+Mem:           15701        1305       12994          44        1760       14396
+Swap:           3071           0        3071
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G   58G   88G  40% /

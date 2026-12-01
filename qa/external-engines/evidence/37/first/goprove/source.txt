@@ -1,0 +1,43 @@
+panic: unexpected expr: *ast.KeyValueExpr
+
+goroutine 1623 [running]:
+golang.org/x/tools/go/ssa.(*builder).expr0(0x1322b4706c60?, 0x1322aefa6000?, {0xd18410?, 0x13229d9d5ce0?}, {0x0, {0x0, 0x0}, {0x0, 0x0}})
+	/home/runner/go/pkg/mod/golang.org/x/tools@v0.42.0/go/ssa/builder.go:967 +0x208d
+golang.org/x/tools/go/ssa.(*builder).expr(0x1322b4706c60, 0x1322aefa6000, {0xd18410, 0x13229d9d5ce0})
+	/home/runner/go/pkg/mod/golang.org/x/tools@v0.42.0/go/ssa/builder.go:642 +0x13a
+golang.org/x/tools/go/ssa.(*builder).assign(0x28?, 0x1322aefa6000, {0xd18e18, 0x1322b692d800}, {0xd18410?, 0x13229d9d5ce0?}, 0x18?, 0x1322afab1558)
+	/home/runner/go/pkg/mod/golang.org/x/tools@v0.42.0/go/ssa/builder.go:615 +0x3a5
+golang.org/x/tools/go/ssa.(*builder).compLit(0x1322b4706c60, 0x1322aefa6000, {0xd19890, 0x1322b605efc0}, 0x1322a05f54c0, 0x1, 0x1322afab1558)
+	/home/runner/go/pkg/mod/golang.org/x/tools@v0.42.0/go/ssa/builder.go:1313 +0x1252
+golang.org/x/tools/go/ssa.(*builder).addr(0x1322b4706c60, 0x1322aefa6000, {0xd183e0?, 0x1322a05f54c0}, 0x1)
+	/home/runner/go/pkg/mod/golang.org/x/tools@v0.42.0/go/ssa/builder.go:462 +0xc7b
+golang.org/x/tools/go/ssa.(*builder).expr0(0x1322b4706c60, 0x1322aefa6000, {0xd18350?, 0x13229da726a0}, {0x7, {0xd16570, 0x1322a0efb9c0}, {0x0, 0x0}})
+	/home/runner/go/pkg/mod/golang.org/x/tools@v0.42.0/go/ssa/builder.go:732 +0xce
+golang.org/x/tools/go/ssa.(*builder).expr(0x1322b4706c60, 0x1322aefa6000, {0xd18350, 0x13229da726a0})
+	/home/runner/go/pkg/mod/golang.org/x/tools@v0.42.0/go/ssa/builder.go:642 +0x13a
+golang.org/x/tools/go/ssa.(*builder).returnStmt(0x1322b4706c60, 0x1322aefa6000, 0x13229da726c0)
+	/home/runner/go/pkg/mod/golang.org/x/tools@v0.42.0/go/ssa/builder.go:2848 +0x15a
+golang.org/x/tools/go/ssa.(*builder).stmt(0x1322b4706c60, 0x1322aefa6000, {0xd181a0?, 0x13229da726c0?})
+	/home/runner/go/pkg/mod/golang.org/x/tools@v0.42.0/go/ssa/builder.go:2748 +0x53e
+golang.org/x/tools/go/ssa.(*builder).stmtList(...)
+	/home/runner/go/pkg/mod/golang.org/x/tools@v0.42.0/go/ssa/builder.go:973
+golang.org/x/tools/go/ssa.(*builder).stmt(0x1322b4706c60, 0x1322aefa6000, {0xd17fc0?, 0x13229d9d5da0?})
+	/home/runner/go/pkg/mod/golang.org/x/tools@v0.42.0/go/ssa/builder.go:2754 +0x10f1
+golang.org/x/tools/go/ssa.(*builder).buildFromSyntax(0x1322b4706c60, 0x1322aefa6000)
+	/home/runner/go/pkg/mod/golang.org/x/tools@v0.42.0/go/ssa/builder.go:2963 +0x25a
+golang.org/x/tools/go/ssa.(*builder).buildFunction(0x1322b4706c60?, 0x1322aefa6000)
+	/home/runner/go/pkg/mod/golang.org/x/tools@v0.42.0/go/ssa/builder.go:2913 +0x185
+golang.org/x/tools/go/ssa.(*builder).iterate(0x1322b4706c60)
+	/home/runner/go/pkg/mod/golang.org/x/tools@v0.42.0/go/ssa/builder.go:2898 +0x25
+golang.org/x/tools/go/ssa.(*Package).build(0x1322aeb8e680)
+	/home/runner/go/pkg/mod/golang.org/x/tools@v0.42.0/go/ssa/builder.go:3184 +0xdc
+sync.(*Once).doSlow(0x0?, 0xd185c0?)
+	/opt/hostedtoolcache/go/1.27.3/x64/src/sync/once.go:78 +0xab
+sync.(*Once).Do(...)
+	/opt/hostedtoolcache/go/1.27.3/x64/src/sync/once.go:69
+golang.org/x/tools/go/ssa.(*Package).Build(...)
+	/home/runner/go/pkg/mod/golang.org/x/tools@v0.42.0/go/ssa/builder.go:3173
+golang.org/x/tools/go/ssa.(*Program).Build.func1(0x0?)
+	/home/runner/go/pkg/mod/golang.org/x/tools@v0.42.0/go/ssa/builder.go:3152 +0x45
+created by golang.org/x/tools/go/ssa.(*Program).Build in goroutine 1
+	/home/runner/go/pkg/mod/golang.org/x/tools@v0.42.0/go/ssa/builder.go:3151 +0x1b4

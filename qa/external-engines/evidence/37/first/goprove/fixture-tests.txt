@@ -1,0 +1,1 @@
+ok  	example.org/analysisfixture	0.002s

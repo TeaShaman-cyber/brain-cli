@@ -33,3 +33,9 @@ func TestControls(t *testing.T) {
 		}
 	}
 }
+
+func TestEightBitControls(t *testing.T) {
+	if AlwaysWrap8() != -128 || UnsafeAdd8(127) != -128 || SafeAdd8(127) != 127 || SafeAdd8(126) != 127 {
+		t.Fatal("int8")
+	}
+}

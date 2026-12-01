@@ -1,0 +1,4 @@
+ Warning: fixture.go:50:60 possible division by zero 
+ Error: fixture.go:43:43 nil dereference of nil pointer — value is always nil 
+
+ Summary: 1 bugs, 1 warnings.

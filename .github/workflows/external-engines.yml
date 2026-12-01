@@ -2,7 +2,7 @@ name: External analyzer comparison
 on:
   push:
     branches: [qa/external-engines]
-    paths: ['qa/external-engines/**', '.github/workflows/external-engines.yml']
+    paths: ['qa/external-engines/queries/**', 'qa/external-engines/fixture/**', 'qa/external-engines/run.sh', '.github/workflows/external-engines.yml']
 permissions:
   contents: read
 jobs:
@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [codeql, goprove]
+        engine: [codeql, goprove-compat]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
