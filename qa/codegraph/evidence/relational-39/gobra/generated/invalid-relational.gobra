@@ -1,0 +1,10 @@
+package badrelation
+
+requires 0 <= x && x <= y
+requires 0 <= y && y <= 10
+ensures xnext <= ynext
+func wrongStep(x int64, y int64) (xnext int64, ynext int64) {
+    xnext = x + 2
+    ynext = y + 1
+    return
+}

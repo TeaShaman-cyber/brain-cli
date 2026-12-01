@@ -1,0 +1,93 @@
+[
+  {
+    "name": "r000_base_00",
+    "kind": "base",
+    "certificate": 0,
+    "part": 0,
+    "function": "github.com/icheer/brain-cli/cmd.runCompare"
+  },
+  {
+    "name": "r000_latch_00",
+    "kind": "latch",
+    "certificate": 0,
+    "part": 0,
+    "function": "github.com/icheer/brain-cli/cmd.runCompare"
+  },
+  {
+    "name": "r000_latch_01",
+    "kind": "latch",
+    "certificate": 0,
+    "part": 1,
+    "function": "github.com/icheer/brain-cli/cmd.runCompare"
+  },
+  {
+    "name": "r000_target_00",
+    "kind": "target",
+    "certificate": 0,
+    "part": 0,
+    "function": "github.com/icheer/brain-cli/cmd.runCompare"
+  },
+  {
+    "name": "r001_base_00",
+    "kind": "base",
+    "certificate": 1,
+    "part": 0,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil"
+  },
+  {
+    "name": "r001_latch_00",
+    "kind": "latch",
+    "certificate": 1,
+    "part": 0,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil"
+  },
+  {
+    "name": "r001_latch_01",
+    "kind": "latch",
+    "certificate": 1,
+    "part": 1,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil"
+  },
+  {
+    "name": "r001_target_00",
+    "kind": "target",
+    "certificate": 1,
+    "part": 0,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil"
+  },
+  {
+    "name": "r002_base_00",
+    "kind": "base",
+    "certificate": 2,
+    "part": 0,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil"
+  },
+  {
+    "name": "r002_latch_00",
+    "kind": "latch",
+    "certificate": 2,
+    "part": 0,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil"
+  },
+  {
+    "name": "r002_latch_01",
+    "kind": "latch",
+    "certificate": 2,
+    "part": 1,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil"
+  },
+  {
+    "name": "r002_latch_02",
+    "kind": "latch",
+    "certificate": 2,
+    "part": 2,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil"
+  },
+  {
+    "name": "r002_target_00",
+    "kind": "target",
+    "certificate": 2,
+    "part": 0,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil"
+  }
+]

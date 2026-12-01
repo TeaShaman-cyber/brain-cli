@@ -20,8 +20,10 @@ Baseline production source: icheer/brain-cli 26c7465cf189a3cd6437c2a3e7d5ff3b729
 | GoProve | external-engines/run.sh | Original SSA panic, x/tools compatibility arm; int64 overflow unsupported; warnings not confirmed bugs | external-engines/evidence/37 |
 | Gobra | gobra/generate.py, run.sh, verify.py | 326 conditional arithmetic obligations from 92 certificates; pinned OCI, overflow enabled, negative controls; not whole-program proof | gobra/evidence/38 |
 
+| Relational induction | codegraph/relational_invariants.py, gobra/generate_relational.py | Stuttering counter bounded by certified anchor; all latch values, mandatory guard before target; conditional Gobra proof | codegraph/evidence/relational-39 |
+
 ## Working checkpoint
 
-#35: 157 previously flagged arithmetic sites = 91 safe within supported models, 41 abstract witnesses, 25 unknown. #38 verifies the arithmetic obligations independently, does not alter counts. Keep previous witnesses, do not erase unknowns merely because a different analyzer is silent. Actual defects require runtime evidence. External-tool backlog #36 remains open. PR #6 synchronization separate from research; do not infer acceptance from green research runs.
+#35: 157 previously flagged arithmetic sites = 91 safe within supported models, 41 abstract witnesses, 25 unknown. #38 verifies the arithmetic obligations independently, does not alter counts. #39 discharges 3 further sites: 94 safe, 41 abstract witnesses, 22 unknown; 13 generated relational obligations verified with Gobra. Keep previous witnesses, do not erase unknowns merely because a different analyzer is silent. Actual defects require runtime evidence. External-tool backlog #36 remains open. PR #6 synchronization separate from research; do not infer acceptance from green research runs.
 
 For a new experiment: read only the matching implementation + receipt, confirm exact graph provenance, use existing fixtures and deterministic QA, persist new source/receipt. A generated certificate is an explicit contract between layers; a proof of arithmetic does not establish that its preconditions hold in the original program.

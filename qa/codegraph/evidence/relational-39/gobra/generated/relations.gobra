@@ -1,0 +1,105 @@
+package relations
+
+ensures 0 <= xnext && xnext <= ynext + 1
+func r000_base_00() (xnext int64, ynext int64) { return 0, -1 }
+
+requires -1 <= y && y <= 9223372036854775806
+requires 0 <= x && x <= y + 1
+requires y <= 9223372036854775805
+ensures 0 <= xnext
+ensures xnext <= ynext + 1
+func r000_latch_00(x int64, y int64) (xnext int64, ynext int64) {
+ ynext = y + 1
+ xnext = x + 0
+ return
+}
+
+requires -1 <= y && y <= 9223372036854775806
+requires 0 <= x && x <= y + 1
+requires y <= 9223372036854775805
+ensures 0 <= xnext
+ensures xnext <= ynext + 1
+func r000_latch_01(x int64, y int64) (xnext int64, ynext int64) {
+ ynext = y + 1
+ xnext = x + 1
+ return
+}
+
+requires -1 <= y && y <= 9223372036854775806
+requires 0 <= x && x <= y + 1
+requires y <= 9223372036854775805
+ensures 1 <= z && z <= 9223372036854775807
+func r000_target_00(x int64, y int64) (z int64) { return x + 1 }
+
+ensures 0 <= xnext && xnext <= ynext + 1
+func r001_base_00() (xnext int64, ynext int64) { return 0, -1 }
+
+requires -1 <= y && y <= 9223372036854775806
+requires 0 <= x && x <= y + 1
+requires y <= 9223372036854775805
+ensures 0 <= xnext
+ensures xnext <= ynext + 1
+func r001_latch_00(x int64, y int64) (xnext int64, ynext int64) {
+ ynext = y + 1
+ xnext = x + 0
+ return
+}
+
+requires -1 <= y && y <= 9223372036854775806
+requires 0 <= x && x <= y + 1
+requires y <= 9223372036854775805
+ensures 0 <= xnext
+ensures xnext <= ynext + 1
+func r001_latch_01(x int64, y int64) (xnext int64, ynext int64) {
+ ynext = y + 1
+ xnext = x + 1
+ return
+}
+
+requires -1 <= y && y <= 9223372036854775806
+requires 0 <= x && x <= y + 1
+requires y <= 9223372036854775805
+ensures 1 <= z && z <= 9223372036854775807
+func r001_target_00(x int64, y int64) (z int64) { return x + 1 }
+
+ensures 0 <= xnext && xnext <= ynext + 1
+func r002_base_00() (xnext int64, ynext int64) { return 0, -1 }
+
+requires -1 <= y && y <= 9223372036854775806
+requires 0 <= x && x <= y + 1
+requires y <= 9223372036854775805
+ensures 0 <= xnext
+ensures xnext <= ynext + 1
+func r002_latch_00(x int64, y int64) (xnext int64, ynext int64) {
+ ynext = y + 1
+ xnext = x + 0
+ return
+}
+
+requires -1 <= y && y <= 9223372036854775806
+requires 0 <= x && x <= y + 1
+requires y <= 9223372036854775805
+ensures 0 <= xnext
+ensures xnext <= ynext + 1
+func r002_latch_01(x int64, y int64) (xnext int64, ynext int64) {
+ ynext = y + 1
+ xnext = x + 1
+ return
+}
+
+requires -1 <= y && y <= 9223372036854775806
+requires 0 <= x && x <= y + 1
+requires y <= 9223372036854775805
+ensures 0 <= xnext
+ensures xnext <= ynext + 1
+func r002_latch_02(x int64, y int64) (xnext int64, ynext int64) {
+ ynext = y + 1
+ xnext = x + 1
+ return
+}
+
+requires -1 <= y && y <= 9223372036854775806
+requires 0 <= x && x <= y + 1
+requires y <= 9223372036854775805
+ensures 1 <= z && z <= 9223372036854775807
+func r002_target_00(x int64, y int64) (z int64) { return x + 1 }

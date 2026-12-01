@@ -1,0 +1,6 @@
+Gobra 0.1.0-SNAPSHOT (<revision>@<branch>)
+(c) Copyright ETH Zurich 2012 - 2026
+18:23:38.214 [main] INFO viper.gobra.Gobra - Verifying package .. - badrelation [18:23:38]
+18:23:42.219 [ForkJoinPool-3-worker-1] ERROR viper.gobra.reporting.FileWriterReporter - Error at: </input/invalid-relational.gobra:5:9> Postcondition might not hold. 
+Assertion xnext <= ynext might not hold.
+18:23:42.230 [thread-3] ERROR viper.gobra.Gobra - Gobra found 1 error.
