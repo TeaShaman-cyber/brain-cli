@@ -4,13 +4,16 @@ package main
 import (
 	"encoding/csv"
 	"fmt"
+	"go/ast"
 	"go/token"
+	"go/types"
 	"os"
 	"path/filepath"
 	"sort"
 	"strconv"
 	"strings"
 
+	"golang.org/x/tools/go/callgraph/cha"
 	"golang.org/x/tools/go/packages"
 	"golang.org/x/tools/go/ssa"
 	"golang.org/x/tools/go/ssa/ssautil"
@@ -58,6 +61,29 @@ func main() {
 		selected[p.PkgPath] = true
 	}
 	all := ssautil.AllFunctions(prog)
+	// AllFunctions is linker-style, not a syntax census. Include even unused
+	// unexported declarations and their nested functions.
+	var addSource func(*ssa.Function)
+	addSource = func(f *ssa.Function) {
+		if f == nil {
+			return
+		}
+		all[f] = true
+		for _, child := range f.AnonFuncs {
+			addSource(child)
+		}
+	}
+	for _, pkg := range pkgs {
+		for _, file := range pkg.Syntax {
+			for _, d := range file.Decls {
+				if fd, ok := d.(*ast.FuncDecl); ok && fd.Body != nil {
+					if obj, ok := pkg.TypesInfo.Defs[fd.Name].(*types.Func); ok {
+						addSource(prog.FuncValue(obj))
+					}
+				}
+			}
+		}
+	}
 	var funcs []*ssa.Function
 	ids := map[*ssa.Function]string{}
 	used := map[string]bool{}
@@ -89,6 +115,40 @@ func main() {
 	inst := openTable(out, "instructions", "function_id", "block", "ordinal", "kind", "path", "line", "text")
 	calls := openTable(out, "calls", "caller", "block", "ordinal", "callee", "resolution", "path", "line")
 	uses := openTable(out, "defuse", "function_id", "def_block", "def_ordinal", "use_block", "use_ordinal", "operand")
+	// CHA candidates are a separate layer: loaded SSA universe only.
+	cg := cha.CallGraph(prog)
+	dynamic := openTable(out, "dynamic", "caller", "block", "ordinal", "callee", "scope")
+	boundary := openTable(out, "boundary", "caller", "block", "ordinal", "callee", "kind", "slot", "value", "type", "origin")
+	defer dynamic.close()
+	defer boundary.close()
+	// Cross-check syntax coverage independently from the SSA enumerator.
+	source := openTable(out, "source_coverage", "path", "line", "column", "syntax_kind", "ssa_count")
+	defer source.close()
+	represented := map[token.Pos]int{}
+	for _, f := range funcs {
+		represented[f.Syntax().Pos()]++
+	}
+	for _, pkg := range pkgs {
+		for _, file := range pkg.Syntax {
+			ast.Inspect(file, func(node ast.Node) bool {
+				kind := ""
+				switch v := node.(type) {
+				case *ast.FuncDecl:
+					if v.Body != nil {
+						kind = "declaration"
+					}
+				case *ast.FuncLit:
+					kind = "literal"
+				}
+				if kind != "" {
+					p, l := pos(node.Pos())
+					x := prog.Fset.PositionFor(node.Pos(), false)
+					source.row(p, l, n(x.Column), kind, n(represented[node.Pos()]))
+				}
+				return true
+			})
+		}
+	}
 	defer uses.close()
 	defer fn.close()
 	defer blocks.close()
@@ -146,6 +206,72 @@ func main() {
 						kind = "builtin"
 					}
 					calls.row(id, n(b.Index), n(i), strings.TrimSpace(name), kind, p, l)
+					if kind == "interface" || kind == "indirect" {
+						candidates := map[string]string{}
+						if node := cg.Nodes[f]; node != nil {
+							for _, edge := range node.Out {
+								if edge.Site != c {
+									continue
+								}
+								target := edge.Callee.Func
+								scope := "external_or_unmodeled"
+								if ids[target] != "" {
+									scope = "local"
+								}
+								candidates[target.String()] = scope
+							}
+						}
+						keys := make([]string, 0, len(candidates))
+						for key := range candidates {
+							keys = append(keys, key)
+						}
+						sort.Strings(keys)
+						for _, key := range keys {
+							dynamic.row(id, n(b.Index), n(i), key, candidates[key])
+						}
+					}
+					if kind == "static_local" {
+						// Statically known callsites; go/defer are explicitly distinguished.
+						callKind := fmt.Sprintf("%T", x)
+						boundary.row(id, n(b.Index), n(i), name, "call_kind", "0", callKind, "", "")
+						for j, arg := range c.Common().Args {
+							origin := "opaque"
+							if d, ok := arg.(ssa.Instruction); ok {
+								if coord, ok := defs[d]; ok {
+									origin = fmt.Sprintf("instruction:%d:%d", coord.block, coord.ordinal)
+								}
+							}
+							if _, ok := arg.(*ssa.Const); ok {
+								origin = "constant"
+							}
+							for k, param := range f.Params {
+								if arg == param {
+									origin = "parameter:" + n(k)
+								}
+							}
+							for k, free := range f.FreeVars {
+								if arg == free {
+									origin = "free:" + n(k)
+								}
+							}
+							boundary.row(id, n(b.Index), n(i), name, "argument", n(j), arg.Name(), arg.Type().String(), origin)
+						}
+						for j, param := range target.Params {
+							boundary.row(id, n(b.Index), n(i), name, "parameter", n(j), param.Name(), param.Type().String(), "parameter:"+n(j))
+						}
+						if value, ok := x.(ssa.Value); ok {
+							boundary.row(id, n(b.Index), n(i), name, "result", "0", value.Name(), value.Type().String(), fmt.Sprintf("instruction:%d:%d", b.Index, i))
+							for _, tb := range target.Blocks {
+								for ti, instr := range tb.Instrs {
+									if ret, ok := instr.(*ssa.Return); ok {
+										for j, v := range ret.Results {
+											boundary.row(id, n(b.Index), n(i), name, "return", n(j), v.Name(), v.Type().String(), fmt.Sprintf("return:%d:%d", tb.Index, ti))
+										}
+									}
+								}
+							}
+						}
+					}
 				}
 			}
 		}

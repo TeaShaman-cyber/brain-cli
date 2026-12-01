@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# One command for full build-selected function graph and independent verification.
+set -euo pipefail
+tool_dir="$(cd "$(dirname "$0")" && pwd)"
+root="$(cd "${1:?clean source checkout}" && pwd)"
+out="$(realpath -m "${2:?new output directory}")"
+shift 2
+if (( $# > 1 )) || { (( $# == 1 )) && [[ "$1" != --wolfram ]]; }; then exit 2; fi
+"$tool_dir/run.sh" "$root" "$out"
+(cd "$out" && duckdb -bail codegraph.duckdb < "$tool_dir/whole.sql") | tee "$out/whole-report.txt"
+python3 -B "$tool_dir/whole_verify.py" "$out/codegraph.duckdb" "$out/verification" "$@"
+python3 -B "$tool_dir/lean_graph_verify.py" "$out/verification"

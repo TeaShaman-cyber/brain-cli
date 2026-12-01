@@ -145,3 +145,45 @@ All 20 rows agree exactly across Lean, Python and Wolfram. The Lean source
 contains no sorry; printed dependencies are standard Lean axioms. A negative
 control changes A's merge to use its stale snapshot; Lean rejects the
 all-schedules preservation theorem. Evidence in evidence/cache-lean.
+
+## Whole build-selected application graph (#13)
+
+From a clean tooling checkout and a clean source checkout:
+
+```sh
+qa/codegraph/whole_run.sh /path/to/brain-cli /tmp/new-whole-graph --wolfram
+```
+
+Omit --wolfram for local SQL/Python/Lean verification (reported NOT_RUN).
+The existing run.sh extracts SSA and cross-package coverage; whole.sql
+loads dynamic candidates, callsite-specific boundary records, normal
+continuations and return sites, and computes all-pairs function reachability
+for the static graph and the graph augmented with local CHA candidates.
+The output includes source/function identities, source-coverage audit, full
+DuckDB, per-root reachability certificates, CRAP/fan-in/command-reach overlay,
+and explicit provenance. The two graph layers are never silently conflated.
+
+The AST census compares every source function declaration/literal with
+a body to the SSA projection; missing source-function syntax fails closed.
+Build tags/GOOS/GOARCH, compiler-synthesized init/wrappers, dependency
+implementations, tests, and non-Go assets are outside this scope. In particular,
+package-global initialization effects and reflection are not modeled.
+CHA is limited to the loaded SSA universe and is deliberately imprecise:
+external callbacks and other indirect targets are not exhaustively resolved.
+Possible edges are candidates, not observed calls. The callsite records
+identify static arguments, parameters, normal return values and return
+locations; they are not a complete interprocedural points-to, memory or
+exception analysis. Go/defer callsites are distinguished; no invented
+synchronous returns. Do not flatten matched_returns to a context-free
+execution graph. No global proof of runtime path feasibility or program state.
+
+Wolfram independently computes all function reachability rows and SCC
+partitions for both graph layers; SHA256 of canonical rows, individual counts,
+and SCC membership must agree exactly with DuckDB/Python. Only integer graph
+edges are sent through governed MCPorter. Lean's GraphCertificate.lean proves
+the certificate checker exact for arbitrary finite edge lists: successor
+closure provides completeness and ordered edge witnesses provide soundness.
+The whole graph's certificates are evaluated via Lean --run (not individual
+kernel decide proofs); small positive/negative controls and generic theorem
+are kernel checked. An initial all-root kernel decide run exceeded 65s,
+so this computational route is explicit. No generated full-program Lean proof.
