@@ -1,0 +1,444 @@
+{
+  "model": "smollm2-135m",
+  "native_sha256": "843733af13058b0b3f6dbd5bac0b7ad3eb30d14e6b379b35a6e27f4ff0ac7a3b",
+  "native_finish_reason": "stop",
+  "native_chunks": 17,
+  "results": [
+    {
+      "case": "direct_native",
+      "exit": 0,
+      "json": {
+        "content": "The sky is filled with stars that seem to dance across the vast expanse of space.",
+        "model": "smollm2-135m",
+        "requested_model": "smollm2-135m",
+        "max_output_tokens": 24,
+        "usage": {
+          "prompt_tokens": 40,
+          "completion_tokens": 18,
+          "total_tokens": 58
+        },
+        "latency_ms": 187,
+        "finish_reason": "stop",
+        "error": null
+      },
+      "stderr": "brain: 0.2s | model smollm2-135m\n"
+    },
+    {
+      "case": "captured_native",
+      "exit": 0,
+      "json": {
+        "content": "The sky was a brilliant blue, with clouds drifting across like mist.",
+        "model": "smollm2-135m",
+        "requested_model": "smollm2-135m",
+        "max_output_tokens": 24,
+        "usage": {
+          "prompt_tokens": 40,
+          "completion_tokens": 15,
+          "total_tokens": 55
+        },
+        "latency_ms": 144,
+        "finish_reason": "stop",
+        "error": null
+      },
+      "stderr": "brain: 0.1s | model smollm2-135m\n"
+    },
+    {
+      "exit": 0,
+      "json": {
+        "content": "The sky was a brilliant blue, with clouds drifting across like mist.",
+        "model": "smollm2-135m",
+        "requested_model": "smollm2-135m",
+        "max_output_tokens": 24,
+        "usage": {
+          "prompt_tokens": 40,
+          "completion_tokens": 15,
+          "total_tokens": 55
+        },
+        "latency_ms": 1,
+        "finish_reason": "stop",
+        "error": null
+      },
+      "stderr": "brain: 0.0s | model smollm2-135m\n",
+      "case": "exact_replay",
+      "requests": 1,
+      "sha256": "843733af13058b0b3f6dbd5bac0b7ad3eb30d14e6b379b35a6e27f4ff0ac7a3b"
+    },
+    {
+      "exit": 0,
+      "json": {
+        "content": "The sky was a brilliant blue, with clouds drifting across like mist.",
+        "model": "smollm2-135m",
+        "requested_model": "smollm2-135m",
+        "max_output_tokens": 24,
+        "usage": {
+          "prompt_tokens": 40,
+          "completion_tokens": 15,
+          "total_tokens": 55
+        },
+        "latency_ms": 1,
+        "finish_reason": "stop",
+        "error": null
+      },
+      "stderr": "brain: 0.0s | model smollm2-135m\n",
+      "case": "synthetic_nested_single",
+      "requests": 1,
+      "sha256": "fbd96252752bb4ec543fef0679daa792594eb097d9cae4930c97266f7931061f"
+    },
+    {
+      "exit": 5,
+      "json": {
+        "content": "",
+        "model": "",
+        "requested_model": "smollm2-135m",
+        "max_output_tokens": 24,
+        "usage": null,
+        "latency_ms": 1,
+        "finish_reason": "",
+        "error": {
+          "code": 5,
+          "type": "incomplete",
+          "message": "stream ended without finish_reason (done, 68 chars received) - the answer may be truncated; if your gateway never sends finish_reason, declare it explicitly: brain config set require_finish_reason false",
+          "retryable": true,
+          "attempted_models": [
+            "smollm2-135m"
+          ]
+        }
+      },
+      "stderr": "brain: stream ended without finish_reason (done, 68 chars received) - the answer may be truncated; if your gateway never sends finish_reason, declare it explicitly: brain config set require_finish_reason false\n",
+      "case": "synthetic_nested_multi",
+      "requests": 1,
+      "sha256": "803d87eb1942a755b84dff50df7e2eb287a90cd1c86a1cd702c5983a57dd4fda"
+    },
+    {
+      "exit": 5,
+      "json": {
+        "content": "",
+        "model": "",
+        "requested_model": "smollm2-135m",
+        "max_output_tokens": 24,
+        "usage": null,
+        "latency_ms": 1,
+        "finish_reason": "",
+        "error": {
+          "code": 5,
+          "type": "incomplete",
+          "message": "stream ended without finish_reason (done, 68 chars received) - the answer may be truncated; if your gateway never sends finish_reason, declare it explicitly: brain config set require_finish_reason false",
+          "retryable": true,
+          "attempted_models": [
+            "smollm2-135m"
+          ]
+        }
+      },
+      "stderr": "brain: stream ended without finish_reason (done, 68 chars received) - the answer may be truncated; if your gateway never sends finish_reason, declare it explicitly: brain config set require_finish_reason false\n",
+      "case": "synthetic_cut",
+      "requests": 1,
+      "sha256": "6ee0abc66b9591f13f4059ccf1db416179d4eb5b0e93e63ae22264bfa2613879"
+    },
+    {
+      "case": "cache_sequential",
+      "entries": 2,
+      "expected_entries": 2,
+      "actual_gateway_responses": [
+        {
+          "models": [
+            {
+              "name": "smollm2-135m",
+              "model": "smollm2-135m",
+              "modified_at": "",
+              "size": "",
+              "digest": "",
+              "type": "model",
+              "description": "",
+              "tags": [
+                ""
+              ],
+              "capabilities": [
+                "completion"
+              ],
+              "parameters": "",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "",
+                "families": [
+                  ""
+                ],
+                "parameter_size": "",
+                "quantization_level": ""
+              }
+            }
+          ],
+          "object": "list",
+          "data": [
+            {
+              "id": "smollm2-135m",
+              "aliases": [
+                "smollm2-135m"
+              ],
+              "tags": [],
+              "object": "model",
+              "architecture": {
+                "input_modalities": [
+                  "text"
+                ],
+                "output_modalities": [
+                  "text"
+                ]
+              },
+              "created": 1796096658,
+              "owned_by": "llamacpp",
+              "meta": {
+                "vocab_type": 2,
+                "n_vocab": 49152,
+                "n_ctx": 2048,
+                "n_ctx_train": 8192,
+                "n_embd": 576,
+                "n_params": 134515008,
+                "size": 103668480,
+                "ftype": "Q4_K - Medium"
+              }
+            }
+          ]
+        },
+        {
+          "models": [
+            {
+              "name": "smollm2-135m",
+              "model": "smollm2-135m",
+              "modified_at": "",
+              "size": "",
+              "digest": "",
+              "type": "model",
+              "description": "",
+              "tags": [
+                ""
+              ],
+              "capabilities": [
+                "completion"
+              ],
+              "parameters": "",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "",
+                "families": [
+                  ""
+                ],
+                "parameter_size": "",
+                "quantization_level": ""
+              }
+            }
+          ],
+          "object": "list",
+          "data": [
+            {
+              "id": "smollm2-135m",
+              "aliases": [
+                "smollm2-135m"
+              ],
+              "tags": [],
+              "object": "model",
+              "architecture": {
+                "input_modalities": [
+                  "text"
+                ],
+                "output_modalities": [
+                  "text"
+                ]
+              },
+              "created": 1796096658,
+              "owned_by": "llamacpp",
+              "meta": {
+                "vocab_type": 2,
+                "n_vocab": 49152,
+                "n_ctx": 2048,
+                "n_ctx_train": 8192,
+                "n_embd": 576,
+                "n_params": 134515008,
+                "size": 103668480,
+                "ftype": "Q4_K - Medium"
+              }
+            }
+          ]
+        }
+      ],
+      "commands": [
+        {
+          "exit": 0,
+          "json": {
+            "aliases": [],
+            "models": [
+              "smollm2-135m"
+            ],
+            "from_cache": false
+          },
+          "stderr": ""
+        },
+        {
+          "exit": 0,
+          "json": {
+            "aliases": [],
+            "models": [
+              "smollm2-135m"
+            ],
+            "from_cache": false
+          },
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "case": "cache_parallel",
+      "entries": 1,
+      "expected_entries": 2,
+      "actual_gateway_responses": [
+        {
+          "models": [
+            {
+              "name": "smollm2-135m",
+              "model": "smollm2-135m",
+              "modified_at": "",
+              "size": "",
+              "digest": "",
+              "type": "model",
+              "description": "",
+              "tags": [
+                ""
+              ],
+              "capabilities": [
+                "completion"
+              ],
+              "parameters": "",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "",
+                "families": [
+                  ""
+                ],
+                "parameter_size": "",
+                "quantization_level": ""
+              }
+            }
+          ],
+          "object": "list",
+          "data": [
+            {
+              "id": "smollm2-135m",
+              "aliases": [
+                "smollm2-135m"
+              ],
+              "tags": [],
+              "object": "model",
+              "architecture": {
+                "input_modalities": [
+                  "text"
+                ],
+                "output_modalities": [
+                  "text"
+                ]
+              },
+              "created": 1796096659,
+              "owned_by": "llamacpp",
+              "meta": {
+                "vocab_type": 2,
+                "n_vocab": 49152,
+                "n_ctx": 2048,
+                "n_ctx_train": 8192,
+                "n_embd": 576,
+                "n_params": 134515008,
+                "size": 103668480,
+                "ftype": "Q4_K - Medium"
+              }
+            }
+          ]
+        },
+        {
+          "models": [
+            {
+              "name": "smollm2-135m",
+              "model": "smollm2-135m",
+              "modified_at": "",
+              "size": "",
+              "digest": "",
+              "type": "model",
+              "description": "",
+              "tags": [
+                ""
+              ],
+              "capabilities": [
+                "completion"
+              ],
+              "parameters": "",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "",
+                "families": [
+                  ""
+                ],
+                "parameter_size": "",
+                "quantization_level": ""
+              }
+            }
+          ],
+          "object": "list",
+          "data": [
+            {
+              "id": "smollm2-135m",
+              "aliases": [
+                "smollm2-135m"
+              ],
+              "tags": [],
+              "object": "model",
+              "architecture": {
+                "input_modalities": [
+                  "text"
+                ],
+                "output_modalities": [
+                  "text"
+                ]
+              },
+              "created": 1796096659,
+              "owned_by": "llamacpp",
+              "meta": {
+                "vocab_type": 2,
+                "n_vocab": 49152,
+                "n_ctx": 2048,
+                "n_ctx_train": 8192,
+                "n_embd": 576,
+                "n_params": 134515008,
+                "size": 103668480,
+                "ftype": "Q4_K - Medium"
+              }
+            }
+          ]
+        }
+      ],
+      "commands": [
+        {
+          "exit": 0,
+          "json": {
+            "aliases": [],
+            "models": [
+              "smollm2-135m"
+            ],
+            "from_cache": false
+          },
+          "stderr": ""
+        },
+        {
+          "exit": 0,
+          "json": {
+            "aliases": [],
+            "models": [
+              "smollm2-135m"
+            ],
+            "from_cache": false
+          },
+          "stderr": ""
+        }
+      ]
+    }
+  ]
+}

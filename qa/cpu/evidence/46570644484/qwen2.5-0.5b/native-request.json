@@ -1,0 +1,1 @@
+{"model":"qwen2.5-0.5b","messages":[{"role":"user","content":[{"type":"text","text":"Reply with a short sentence about the sky."}]}],"stream":true,"stream_options":{"include_usage":true},"max_tokens":24}

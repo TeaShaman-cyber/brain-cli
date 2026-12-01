@@ -1,0 +1,1 @@
+{"model":"smollm2-135m","messages":[{"role":"user","content":[{"type":"text","text":"Reply with a short sentence about the sky."}]}],"stream":true,"stream_options":{"include_usage":true},"max_tokens":24}

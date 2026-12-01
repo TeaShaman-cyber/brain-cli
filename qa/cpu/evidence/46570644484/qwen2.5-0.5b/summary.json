@@ -1,0 +1,444 @@
+{
+  "model": "qwen2.5-0.5b",
+  "native_sha256": "5d7c1e2288b353bbf12dfff31a301b1f87b23d837073693c2a2c165f6d89d8ed",
+  "native_finish_reason": "length",
+  "native_chunks": 27,
+  "results": [
+    {
+      "case": "direct_native",
+      "exit": 0,
+      "json": {
+        "content": "The sky is vast and blue, a canvas painted by countless stars and planets, a domain of endless possibilities.",
+        "model": "qwen2.5-0.5b",
+        "requested_model": "qwen2.5-0.5b",
+        "max_output_tokens": 24,
+        "usage": {
+          "prompt_tokens": 38,
+          "completion_tokens": 23,
+          "total_tokens": 61
+        },
+        "latency_ms": 719,
+        "finish_reason": "stop",
+        "error": null
+      },
+      "stderr": "brain: 0.7s | model qwen2.5-0.5b\n"
+    },
+    {
+      "case": "captured_native",
+      "exit": 0,
+      "json": {
+        "content": "The sky, vast and blue, bathes the earth in a blanket of clouds, casting a soft light that reflects the",
+        "model": "qwen2.5-0.5b",
+        "requested_model": "qwen2.5-0.5b",
+        "max_output_tokens": 24,
+        "usage": {
+          "prompt_tokens": 38,
+          "completion_tokens": 24,
+          "total_tokens": 62
+        },
+        "latency_ms": 609,
+        "finish_reason": "length",
+        "error": null
+      },
+      "stderr": "brain: 0.6s | model qwen2.5-0.5b\n"
+    },
+    {
+      "exit": 0,
+      "json": {
+        "content": "The sky, vast and blue, bathes the earth in a blanket of clouds, casting a soft light that reflects the",
+        "model": "qwen2.5-0.5b",
+        "requested_model": "qwen2.5-0.5b",
+        "max_output_tokens": 24,
+        "usage": {
+          "prompt_tokens": 38,
+          "completion_tokens": 24,
+          "total_tokens": 62
+        },
+        "latency_ms": 1,
+        "finish_reason": "length",
+        "error": null
+      },
+      "stderr": "brain: 0.0s | model qwen2.5-0.5b\n",
+      "case": "exact_replay",
+      "requests": 1,
+      "sha256": "5d7c1e2288b353bbf12dfff31a301b1f87b23d837073693c2a2c165f6d89d8ed"
+    },
+    {
+      "exit": 0,
+      "json": {
+        "content": "The sky, vast and blue, bathes the earth in a blanket of clouds, casting a soft light that reflects the",
+        "model": "qwen2.5-0.5b",
+        "requested_model": "qwen2.5-0.5b",
+        "max_output_tokens": 24,
+        "usage": {
+          "prompt_tokens": 38,
+          "completion_tokens": 24,
+          "total_tokens": 62
+        },
+        "latency_ms": 1,
+        "finish_reason": "length",
+        "error": null
+      },
+      "stderr": "brain: 0.0s | model qwen2.5-0.5b\n",
+      "case": "synthetic_nested_single",
+      "requests": 1,
+      "sha256": "0400a915aa39f2de49757e017dbdab117eafbd56e4d5a43b8de1904dda59c6fb"
+    },
+    {
+      "exit": 5,
+      "json": {
+        "content": "",
+        "model": "",
+        "requested_model": "qwen2.5-0.5b",
+        "max_output_tokens": 24,
+        "usage": null,
+        "latency_ms": 1,
+        "finish_reason": "",
+        "error": {
+          "code": 5,
+          "type": "incomplete",
+          "message": "stream ended without finish_reason (done, 103 chars received) - the answer may be truncated; if your gateway never sends finish_reason, declare it explicitly: brain config set require_finish_reason false",
+          "retryable": true,
+          "attempted_models": [
+            "qwen2.5-0.5b"
+          ]
+        }
+      },
+      "stderr": "brain: stream ended without finish_reason (done, 103 chars received) - the answer may be truncated; if your gateway never sends finish_reason, declare it explicitly: brain config set require_finish_reason false\n",
+      "case": "synthetic_nested_multi",
+      "requests": 1,
+      "sha256": "8f9e70e9c56bedd67b5557ad31019348a6fd1a4a7c30defb83dfe099b99c7f44"
+    },
+    {
+      "exit": 5,
+      "json": {
+        "content": "",
+        "model": "",
+        "requested_model": "qwen2.5-0.5b",
+        "max_output_tokens": 24,
+        "usage": null,
+        "latency_ms": 1,
+        "finish_reason": "",
+        "error": {
+          "code": 5,
+          "type": "incomplete",
+          "message": "stream ended without finish_reason (done, 103 chars received) - the answer may be truncated; if your gateway never sends finish_reason, declare it explicitly: brain config set require_finish_reason false",
+          "retryable": true,
+          "attempted_models": [
+            "qwen2.5-0.5b"
+          ]
+        }
+      },
+      "stderr": "brain: stream ended without finish_reason (done, 103 chars received) - the answer may be truncated; if your gateway never sends finish_reason, declare it explicitly: brain config set require_finish_reason false\n",
+      "case": "synthetic_cut",
+      "requests": 1,
+      "sha256": "f85a8751939fc9054ef983b76ef1545efbad9265227cc27c11f652c77f0b072a"
+    },
+    {
+      "case": "cache_sequential",
+      "entries": 2,
+      "expected_entries": 2,
+      "actual_gateway_responses": [
+        {
+          "models": [
+            {
+              "name": "qwen2.5-0.5b",
+              "model": "qwen2.5-0.5b",
+              "modified_at": "",
+              "size": "",
+              "digest": "",
+              "type": "model",
+              "description": "",
+              "tags": [
+                ""
+              ],
+              "capabilities": [
+                "completion"
+              ],
+              "parameters": "",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "",
+                "families": [
+                  ""
+                ],
+                "parameter_size": "",
+                "quantization_level": ""
+              }
+            }
+          ],
+          "object": "list",
+          "data": [
+            {
+              "id": "qwen2.5-0.5b",
+              "aliases": [
+                "qwen2.5-0.5b"
+              ],
+              "tags": [],
+              "object": "model",
+              "architecture": {
+                "input_modalities": [
+                  "text"
+                ],
+                "output_modalities": [
+                  "text"
+                ]
+              },
+              "created": 1796096653,
+              "owned_by": "llamacpp",
+              "meta": {
+                "vocab_type": 2,
+                "n_vocab": 151936,
+                "n_ctx": 2048,
+                "n_ctx_train": 32768,
+                "n_embd": 896,
+                "n_params": 630167424,
+                "size": 485452288,
+                "ftype": "Q4_K - Medium"
+              }
+            }
+          ]
+        },
+        {
+          "models": [
+            {
+              "name": "qwen2.5-0.5b",
+              "model": "qwen2.5-0.5b",
+              "modified_at": "",
+              "size": "",
+              "digest": "",
+              "type": "model",
+              "description": "",
+              "tags": [
+                ""
+              ],
+              "capabilities": [
+                "completion"
+              ],
+              "parameters": "",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "",
+                "families": [
+                  ""
+                ],
+                "parameter_size": "",
+                "quantization_level": ""
+              }
+            }
+          ],
+          "object": "list",
+          "data": [
+            {
+              "id": "qwen2.5-0.5b",
+              "aliases": [
+                "qwen2.5-0.5b"
+              ],
+              "tags": [],
+              "object": "model",
+              "architecture": {
+                "input_modalities": [
+                  "text"
+                ],
+                "output_modalities": [
+                  "text"
+                ]
+              },
+              "created": 1796096653,
+              "owned_by": "llamacpp",
+              "meta": {
+                "vocab_type": 2,
+                "n_vocab": 151936,
+                "n_ctx": 2048,
+                "n_ctx_train": 32768,
+                "n_embd": 896,
+                "n_params": 630167424,
+                "size": 485452288,
+                "ftype": "Q4_K - Medium"
+              }
+            }
+          ]
+        }
+      ],
+      "commands": [
+        {
+          "exit": 0,
+          "json": {
+            "aliases": [],
+            "models": [
+              "qwen2.5-0.5b"
+            ],
+            "from_cache": false
+          },
+          "stderr": ""
+        },
+        {
+          "exit": 0,
+          "json": {
+            "aliases": [],
+            "models": [
+              "qwen2.5-0.5b"
+            ],
+            "from_cache": false
+          },
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "case": "cache_parallel",
+      "entries": 1,
+      "expected_entries": 2,
+      "actual_gateway_responses": [
+        {
+          "models": [
+            {
+              "name": "qwen2.5-0.5b",
+              "model": "qwen2.5-0.5b",
+              "modified_at": "",
+              "size": "",
+              "digest": "",
+              "type": "model",
+              "description": "",
+              "tags": [
+                ""
+              ],
+              "capabilities": [
+                "completion"
+              ],
+              "parameters": "",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "",
+                "families": [
+                  ""
+                ],
+                "parameter_size": "",
+                "quantization_level": ""
+              }
+            }
+          ],
+          "object": "list",
+          "data": [
+            {
+              "id": "qwen2.5-0.5b",
+              "aliases": [
+                "qwen2.5-0.5b"
+              ],
+              "tags": [],
+              "object": "model",
+              "architecture": {
+                "input_modalities": [
+                  "text"
+                ],
+                "output_modalities": [
+                  "text"
+                ]
+              },
+              "created": 1796096654,
+              "owned_by": "llamacpp",
+              "meta": {
+                "vocab_type": 2,
+                "n_vocab": 151936,
+                "n_ctx": 2048,
+                "n_ctx_train": 32768,
+                "n_embd": 896,
+                "n_params": 630167424,
+                "size": 485452288,
+                "ftype": "Q4_K - Medium"
+              }
+            }
+          ]
+        },
+        {
+          "models": [
+            {
+              "name": "qwen2.5-0.5b",
+              "model": "qwen2.5-0.5b",
+              "modified_at": "",
+              "size": "",
+              "digest": "",
+              "type": "model",
+              "description": "",
+              "tags": [
+                ""
+              ],
+              "capabilities": [
+                "completion"
+              ],
+              "parameters": "",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "",
+                "families": [
+                  ""
+                ],
+                "parameter_size": "",
+                "quantization_level": ""
+              }
+            }
+          ],
+          "object": "list",
+          "data": [
+            {
+              "id": "qwen2.5-0.5b",
+              "aliases": [
+                "qwen2.5-0.5b"
+              ],
+              "tags": [],
+              "object": "model",
+              "architecture": {
+                "input_modalities": [
+                  "text"
+                ],
+                "output_modalities": [
+                  "text"
+                ]
+              },
+              "created": 1796096654,
+              "owned_by": "llamacpp",
+              "meta": {
+                "vocab_type": 2,
+                "n_vocab": 151936,
+                "n_ctx": 2048,
+                "n_ctx_train": 32768,
+                "n_embd": 896,
+                "n_params": 630167424,
+                "size": 485452288,
+                "ftype": "Q4_K - Medium"
+              }
+            }
+          ]
+        }
+      ],
+      "commands": [
+        {
+          "exit": 0,
+          "json": {
+            "aliases": [],
+            "models": [
+              "qwen2.5-0.5b"
+            ],
+            "from_cache": false
+          },
+          "stderr": ""
+        },
+        {
+          "exit": 0,
+          "json": {
+            "aliases": [],
+            "models": [
+              "qwen2.5-0.5b"
+            ],
+            "from_cache": false
+          },
+          "stderr": ""
+        }
+      ]
+    }
+  ]
+}
