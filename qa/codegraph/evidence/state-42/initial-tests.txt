@@ -1,0 +1,43 @@
+=== RUN   TestResearchCouncilStateModel
+    research_council_state_test.go:109: STATE_CASES=192 REQUESTS=1197
+--- PASS: TestResearchCouncilStateModel (0.42s)
+=== RUN   TestResearchJSONErrorEnvelope
+=== RUN   TestResearchJSONErrorEnvelope/ask--max-output-tokens=-1
+    research_council_state_test.go:121: ROW code=1 stdout="" stderr="brain: --max-output-tokens 应为正整数\n"
+    research_council_state_test.go:124: JSON_ENVELOPE_MISSING
+=== RUN   TestResearchJSONErrorEnvelope/ask--extra-body=not-json
+    research_council_state_test.go:121: ROW code=1 stdout="" stderr="brain: not-json 不是合法的 JSON 对象: invalid character 'o' in literal null (expecting 'u')\n"
+    research_council_state_test.go:124: JSON_ENVELOPE_MISSING
+=== RUN   TestResearchJSONErrorEnvelope/compare--max-output-tokens=-1
+    research_council_state_test.go:121: ROW code=1 stdout="" stderr="brain: --max-output-tokens 应为正整数\n"
+    research_council_state_test.go:124: JSON_ENVELOPE_MISSING
+=== RUN   TestResearchJSONErrorEnvelope/compare--extra-body=not-json
+    research_council_state_test.go:121: ROW code=1 stdout="" stderr="brain: not-json 不是合法的 JSON 对象: invalid character 'o' in literal null (expecting 'u')\n"
+    research_council_state_test.go:124: JSON_ENVELOPE_MISSING
+=== RUN   TestResearchJSONErrorEnvelope/council--max-output-tokens=-1
+    research_council_state_test.go:121: ROW code=1 stdout="" stderr="brain: --max-output-tokens 应为正整数\n"
+    research_council_state_test.go:124: JSON_ENVELOPE_MISSING
+=== RUN   TestResearchJSONErrorEnvelope/council--extra-body=not-json
+    research_council_state_test.go:121: ROW code=1 stdout="" stderr="brain: not-json 不是合法的 JSON 对象: invalid character 'o' in literal null (expecting 'u')\n"
+    research_council_state_test.go:124: JSON_ENVELOPE_MISSING
+=== RUN   TestResearchJSONErrorEnvelope/--rounds=0
+    research_council_state_test.go:132: ROW code=1 stdout="" stderr="brain: --rounds 应为 ≥1（默认 2）\n"
+    research_council_state_test.go:134: JSON_ENVELOPE_MISSING
+=== RUN   TestResearchJSONErrorEnvelope/--order=invalid
+    research_council_state_test.go:132: ROW code=1 stdout="" stderr="brain: --order 仅支持 snake/rotate/fixed（当前 invalid）\n"
+    research_council_state_test.go:134: JSON_ENVELOPE_MISSING
+=== NAME  TestResearchJSONErrorEnvelope
+    research_council_state_test.go:147: config control ask 7 {"content":"","model":"","requested_model":"","usage":null,"latency_ms":0,"finish_reason":"","error":{"code":7,"type":"config_missing","message":"缺少 base_url，修复：brain config set base_url \u003chttps://your-gateway/v1\u003e","retryable":false}}
+         brain: 缺少 base_url，修复：brain config set base_url <https://your-gateway/v1>
+--- FAIL: TestResearchJSONErrorEnvelope (0.00s)
+    --- FAIL: TestResearchJSONErrorEnvelope/ask--max-output-tokens=-1 (0.00s)
+    --- FAIL: TestResearchJSONErrorEnvelope/ask--extra-body=not-json (0.00s)
+    --- FAIL: TestResearchJSONErrorEnvelope/compare--max-output-tokens=-1 (0.00s)
+    --- FAIL: TestResearchJSONErrorEnvelope/compare--extra-body=not-json (0.00s)
+    --- FAIL: TestResearchJSONErrorEnvelope/council--max-output-tokens=-1 (0.00s)
+    --- FAIL: TestResearchJSONErrorEnvelope/council--extra-body=not-json (0.00s)
+    --- FAIL: TestResearchJSONErrorEnvelope/--rounds=0 (0.00s)
+    --- FAIL: TestResearchJSONErrorEnvelope/--order=invalid (0.00s)
+FAIL
+FAIL	github.com/icheer/brain-cli/cmd	0.428s
+FAIL

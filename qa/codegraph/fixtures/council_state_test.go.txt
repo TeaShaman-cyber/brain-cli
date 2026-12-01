@@ -1,0 +1,154 @@
+package cmd
+
+import (
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"reflect"
+	"strings"
+	"sync/atomic"
+	"testing"
+)
+
+type researchSpeech struct {
+	Round   int
+	Speaker string
+	OK      bool
+}
+type researchUsage struct {
+	Prompt     int `json:"prompt_tokens"`
+	Completion int `json:"completion_tokens"`
+	Total      int `json:"total_tokens"`
+}
+type researchCouncil struct {
+	Status          string
+	RoundsCompleted int `json:"rounds_completed"`
+	Transcript      []researchSpeech
+	Usage           researchUsage
+}
+
+func referenceCouncil(drop [3]int, strategy string) (researchCouncil, int) {
+	var result researchCouncil
+	queue := []int{0, 1, 2}
+	active := map[int]bool{0: true, 1: true, 2: true}
+	success := 0
+	for round := 1; round <= 3; round++ {
+		for _, seat := range queue {
+			if !active[seat] {
+				continue
+			}
+			ok := drop[seat] != round
+			result.Transcript = append(result.Transcript, researchSpeech{round, fmt.Sprintf("m-%d", seat), ok})
+			result.RoundsCompleted = round
+			if ok {
+				success++
+				result.Usage.Prompt += 3
+				result.Usage.Completion += 2
+				result.Usage.Total += 5
+			} else {
+				delete(active, seat)
+			}
+		}
+		if len(active) < 2 {
+			break
+		}
+		switch strategy {
+		case "rotate":
+			queue = append(append([]int{}, queue[1:]...), queue[0])
+		case "snake":
+			queue = []int{queue[2], queue[1], queue[0]}
+		}
+	}
+	if success == 0 {
+		result.Status = "failed"
+		return result, 5
+	}
+	result.Status = "completed"
+	if result.RoundsCompleted < 3 {
+		result.Status = "partial"
+	}
+	return result, 0
+}
+func TestResearchCouncilStateModel(t *testing.T) {
+	var failures [3]int
+	srv, seen := fakeCouncilGateway(t, func(model, body string) int {
+		var seat int
+		if _, err := fmt.Sscanf(model, "m-%d", &seat); err != nil {
+			return 400
+		}
+		r := failures[seat]
+		if r != 0 && strings.Contains(body, fmt.Sprintf("这是第 %d/", r)) {
+			return 404
+		}
+		return 200
+	})
+	setupConfig(t, srv.URL+"/v1")
+	cases, calls := 0, 0
+	for a := 0; a <= 3; a++ {
+		for b := 0; b <= 3; b++ {
+			for c := 0; c <= 3; c++ {
+				for _, order := range []string{"fixed", "rotate", "snake"} {
+					failures = [3]int{a, b, c}
+					expected, exit := referenceCouncil(failures, order)
+					*seen = nil
+					code, out, errOut := runBrain("council", "-m", "m-0,m-1,m-2", "-r", "3", "--order", order, "--json", "问")
+					var got researchCouncil
+					if err := json.Unmarshal([]byte(out), &got); err != nil {
+						t.Fatalf("invalid JSON %v %s", err, out)
+					}
+					if code != exit || !reflect.DeepEqual(got, expected) || len(*seen) != len(expected.Transcript) {
+						t.Fatalf("drop=%v order=%s got=%+v expected=%+v exit=%d/%d calls=%d stderr=%s", failures, order, got, expected, code, exit, len(*seen), errOut)
+					}
+					cases++
+					calls += len(*seen)
+				}
+			}
+		}
+	}
+	t.Logf("STATE_CASES=%d REQUESTS=%d", cases, calls)
+}
+
+func TestResearchJSONErrorEnvelope(t *testing.T) {
+	var requests atomic.Int64
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { requests.Add(1); w.WriteHeader(500) }))
+	defer srv.Close()
+	setupConfig(t, srv.URL+"/v1")
+	for _, verb := range []string{"ask", "compare", "council"} {
+		for _, option := range []string{"--max-output-tokens=-1", "--extra-body=not-json"} {
+			t.Run(verb+option, func(t *testing.T) {
+				code, out, errOut := runBrain(verb, "--json", option, "fixture")
+				t.Logf("ROW code=%d stdout=%q stderr=%q", code, out, errOut)
+				var envelope struct{ Error *askJSONError }
+				if code != 1 || json.Unmarshal([]byte(out), &envelope) != nil || envelope.Error == nil || envelope.Error.Code != code {
+					t.Error("JSON_ENVELOPE_MISSING")
+				}
+			})
+		}
+	}
+	for _, option := range []string{"--rounds=0", "--order=invalid"} {
+		t.Run(option, func(t *testing.T) {
+			code, out, errOut := runBrain("council", "--json", option, "fixture")
+			t.Logf("ROW code=%d stdout=%q stderr=%q", code, out, errOut)
+			if code != 1 || !json.Valid([]byte(out)) {
+				t.Error("JSON_ENVELOPE_MISSING")
+			}
+		})
+	}
+	// Errors after envelope registration: configuration missing, no network.
+	writeConfig(t, "base_url: ''\napi_key: ''\n")
+	for _, verb := range []string{"ask", "compare", "council"} {
+		code, out, errOut := runBrain(verb, "--json", "fixture")
+		var envelope struct {
+			Status string
+			Error  *askJSONError
+		}
+		if code != 7 || json.Unmarshal([]byte(out), &envelope) != nil || envelope.Error == nil || envelope.Error.Code != code {
+			t.Fatalf("config control %s %d %s %s", verb, code, out, errOut)
+		}
+		t.Logf("CONFIG_CONTROL verb=%s code=%d status=%q", verb, code, envelope.Status)
+	}
+	if requests.Load() != 0 {
+		t.Fatal("unexpected network request")
+	}
+}
