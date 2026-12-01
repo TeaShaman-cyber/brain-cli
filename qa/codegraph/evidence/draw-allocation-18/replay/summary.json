@@ -1,0 +1,34 @@
+[
+  {
+    "unique": false,
+    "no_replace": false,
+    "cases": 20,
+    "violations": 12,
+    "mismatches": 12,
+    "duplicates": 6
+  },
+  {
+    "unique": false,
+    "no_replace": true,
+    "cases": 20,
+    "violations": 6,
+    "mismatches": 6,
+    "duplicates": 0
+  },
+  {
+    "unique": true,
+    "no_replace": false,
+    "cases": 20,
+    "violations": 18,
+    "mismatches": 18,
+    "duplicates": 18
+  },
+  {
+    "unique": true,
+    "no_replace": true,
+    "cases": 20,
+    "violations": 0,
+    "mismatches": 0,
+    "duplicates": 0
+  }
+]

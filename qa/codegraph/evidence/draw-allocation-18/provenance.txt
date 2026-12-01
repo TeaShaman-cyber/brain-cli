@@ -1,0 +1,4 @@
+go version go1.27.3 linux/amd64
+production_source=26c7465cf189a3cd6437c2a3e7d5ff3b729c6de3
+prior_research=dcd66fefefd66d992eb8b5e294dacdfd820b2f1d
+ext4

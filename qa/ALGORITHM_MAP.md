@@ -85,3 +85,12 @@ matrix. Upstream watch is manual-only per user clarification (#51,
 PR52 merged); do not introduce new recurring runs. Next: investigate
 exclusive allocation/unique temp ownership as a counterfactual, or
 apply deterministic schedule controls to other resource operations.
+
+#18 allocation counterfactual: qa/concurrency/replay_allocation.py,
+four variants x 20 schedules (80/80 model/native parity). Violation
+counts shared/replacing 12, shared/non-replacing 6, unique/replacing 18,
+unique/non-replacing 0. Existing file and exhaustion controls pass.
+Evidence codegraph/evidence/draw-allocation-18. No production patch;
+hard-link portability and cleanup-failure semantics remain unverified.
+Next: evaluate the same ownership/atomic-commit invariants for the
+models cache, keeping maintainer's earlier decision in view.

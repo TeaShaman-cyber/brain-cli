@@ -1,0 +1,237 @@
+package allocation
+
+import (
+	"encoding/json"
+	"errors"
+	"fmt"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+)
+
+// Experimental algorithm, not a production patch. Same-directory staging
+// file, then non-replacing publication with a hard link.
+func publish(temp, dir string, start, limit int, exclusive bool) (string, error) {
+	for i := start; i < limit; i++ {
+		p := filepath.Join(dir, fmt.Sprint(i))
+		if !exclusive {
+			return p, os.Rename(temp, p)
+		}
+		err := os.Link(temp, p)
+		if errors.Is(err, os.ErrExist) {
+			continue
+		}
+		if err != nil {
+			return "", err
+		}
+		if err = os.Remove(temp); err != nil {
+			return p, err
+		}
+		return p, nil
+	}
+	return "", fmt.Errorf("candidate names exhausted")
+}
+func stage(dir string, index int, data []byte, unique bool) (string, error) {
+	if !unique {
+		p := filepath.Join(dir, fmt.Sprintf("%d.tmp", index))
+		return p, os.WriteFile(p, data, 0600)
+	}
+	f, e := os.CreateTemp(dir, ".stage-*")
+	if e != nil {
+		return "", e
+	}
+	p := f.Name()
+	_, e = f.Write(data)
+	closeErr := f.Close()
+	if e == nil {
+		e = closeErr
+	}
+	if e != nil {
+		_ = os.Remove(p)
+		return "", e
+	}
+	return p, nil
+}
+
+type gate struct{ permit, done [3]chan struct{} }
+
+func TestAllocationSchedules(t *testing.T) {
+	for _, unique := range []bool{false, true} {
+		for _, exclusive := range []bool{false, true} {
+			for mask := 0; mask < 64; mask++ {
+				s := ""
+				for j := 0; j < 6; j++ {
+					if mask&(1<<j) != 0 {
+						s += "A"
+					} else {
+						s += "B"
+					}
+				}
+				if strings.Count(s, "A") != 3 {
+					continue
+				}
+				t.Run(fmt.Sprintf("%t/%t/%s", unique, exclusive, s), func(t *testing.T) {
+					root := t.TempDir()
+					main := filepath.Join(root, "main")
+					fallback := filepath.Join(root, "fallback")
+					for _, d := range []string{main, fallback} {
+						if e := os.Mkdir(d, 0700); e != nil {
+							t.Fatal(e)
+						}
+					}
+					var gates [2]gate
+					type result struct {
+						path string
+						err  error
+					}
+					var results [2]chan result
+					for i := range gates {
+						for j := 0; j < 3; j++ {
+							gates[i].permit[j] = make(chan struct{})
+							gates[i].done[j] = make(chan struct{})
+						}
+						results[i] = make(chan result, 1)
+						go func(i int) {
+							g := &gates[i]
+							data := []byte{byte('A' + i)}
+							<-g.permit[0]
+							index := 0
+							if _, e := os.Stat(filepath.Join(main, "0")); e == nil {
+								index = 1
+							}
+							close(g.done[0])
+							<-g.permit[1]
+							temp, e := stage(main, index, data, unique)
+							close(g.done[1])
+							<-g.permit[2]
+							var p string
+							if e == nil {
+								p, e = publish(temp, main, index, 2, exclusive)
+							}
+							// Match the prior finite model: a consumed shared temporary
+							// file causes a fresh write in the fallback directory.
+							if errors.Is(e, os.ErrNotExist) && !unique {
+								temp, e = stage(fallback, 0, data, unique)
+								if e == nil {
+									p, e = publish(temp, fallback, 0, 2, exclusive)
+								}
+							}
+							close(g.done[2])
+							results[i] <- result{p, e}
+						}(i)
+					}
+					count := [2]int{}
+					for _, a := range s {
+						i := int(a - 'A')
+						j := count[i]
+						count[i]++
+						close(gates[i].permit[j])
+						select {
+						case <-gates[i].done[j]:
+						case <-time.After(3 * time.Second):
+							t.Fatal("barrier timeout")
+						}
+					}
+					paths, contents := []string{}, []string{}
+					for _, ch := range results {
+						r := <-ch
+						if r.err != nil {
+							t.Fatal(r.err)
+						}
+						b, e := os.ReadFile(r.path)
+						if e != nil {
+							t.Fatal(e)
+						}
+						rel, e := filepath.Rel(root, r.path)
+						if e != nil {
+							t.Fatal(e)
+						}
+						paths = append(paths, rel)
+						contents = append(contents, string(b))
+					}
+					duplicates, mismatches := 0, 0
+					if paths[0] == paths[1] {
+						duplicates++
+					}
+					for i, c := range contents {
+						if c != string(rune('A'+i)) {
+							mismatches++
+						}
+					}
+					for _, d := range []string{main, fallback} {
+						entries, e := os.ReadDir(d)
+						if e != nil {
+							t.Fatal(e)
+						}
+						for _, f := range entries {
+							if strings.HasPrefix(f.Name(), ".stage-") || strings.HasSuffix(f.Name(), ".tmp") {
+								t.Fatal("staging residue", f.Name())
+							}
+						}
+					}
+					if unique && exclusive && duplicates+mismatches != 0 {
+						t.Fatal("candidate custody violated")
+					}
+					r := map[string]any{"schedule": s, "unique": unique, "no_replace": exclusive, "paths": paths, "contents": contents, "duplicates": duplicates, "mismatches": mismatches}
+					b, e := json.Marshal(r)
+					if e != nil {
+						t.Fatal(e)
+					}
+					fmt.Printf("ROW %s\n", b)
+				})
+			}
+		}
+	}
+}
+
+func TestPublicationControls(t *testing.T) {
+	d := t.TempDir()
+	original := filepath.Join(d, "0")
+	if e := os.WriteFile(original, []byte("existing"), 0600); e != nil {
+		t.Fatal(e)
+	}
+	temp, e := stage(d, 0, []byte("complete"), true)
+	if e != nil {
+		t.Fatal(e)
+	}
+	if _, e = os.Stat(filepath.Join(d, "1")); !errors.Is(e, os.ErrNotExist) {
+		t.Fatal("premature final visibility", e)
+	}
+	p, e := publish(temp, d, 0, 2, true)
+	if e != nil || p != filepath.Join(d, "1") {
+		t.Fatal(p, e)
+	}
+	for path, want := range map[string]string{original: "existing", p: "complete"} {
+		b, e := os.ReadFile(path)
+		if e != nil || string(b) != want {
+			t.Fatal(path, e, string(b))
+		}
+	}
+	if _, e = os.Stat(temp); !errors.Is(e, os.ErrNotExist) {
+		t.Fatal("staging residue", e)
+	}
+	temp, e = stage(d, 0, []byte("third"), true)
+	if e != nil {
+		t.Fatal(e)
+	}
+	p, e = publish(temp, d, 0, 2, true)
+	if e == nil || p != "" {
+		t.Fatal("false success on exhaustion", p, e)
+	}
+	// Caller retains ownership on failure and explicitly retires staging.
+	if e = os.Remove(temp); e != nil {
+		t.Fatal(e)
+	}
+	entries, e := os.ReadDir(d)
+	if e != nil || len(entries) != 2 {
+		t.Fatal(entries, e)
+	}
+	for path, want := range map[string]string{original: "existing", filepath.Join(d, "1"): "complete"} {
+		b, e := os.ReadFile(path)
+		if e != nil || string(b) != want {
+			t.Fatal(path, e, string(b))
+		}
+	}
+}

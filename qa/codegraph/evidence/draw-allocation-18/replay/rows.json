@@ -1,0 +1,1202 @@
+[
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "main/1"
+    ],
+    "schedule": "AAABBB",
+    "unique": false
+  },
+  {
+    "contents": [
+      "B",
+      "B"
+    ],
+    "duplicates": 1,
+    "mismatches": 1,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "main/0"
+    ],
+    "schedule": "AABABB",
+    "unique": false
+  },
+  {
+    "contents": [
+      "B",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 1,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "fallback/0"
+    ],
+    "schedule": "AABBAB",
+    "unique": false
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": false,
+    "paths": [
+      "fallback/0",
+      "main/0"
+    ],
+    "schedule": "AABBBA",
+    "unique": false
+  },
+  {
+    "contents": [
+      "B",
+      "B"
+    ],
+    "duplicates": 1,
+    "mismatches": 1,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "main/0"
+    ],
+    "schedule": "ABAABB",
+    "unique": false
+  },
+  {
+    "contents": [
+      "B",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 1,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "fallback/0"
+    ],
+    "schedule": "ABABAB",
+    "unique": false
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": false,
+    "paths": [
+      "fallback/0",
+      "main/0"
+    ],
+    "schedule": "ABABBA",
+    "unique": false
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "fallback/0"
+    ],
+    "schedule": "ABBAAB",
+    "unique": false
+  },
+  {
+    "contents": [
+      "A",
+      "A"
+    ],
+    "duplicates": 0,
+    "mismatches": 1,
+    "no_replace": false,
+    "paths": [
+      "fallback/0",
+      "main/0"
+    ],
+    "schedule": "ABBABA",
+    "unique": false
+  },
+  {
+    "contents": [
+      "A",
+      "A"
+    ],
+    "duplicates": 1,
+    "mismatches": 1,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "main/0"
+    ],
+    "schedule": "ABBBAA",
+    "unique": false
+  },
+  {
+    "contents": [
+      "B",
+      "B"
+    ],
+    "duplicates": 1,
+    "mismatches": 1,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "main/0"
+    ],
+    "schedule": "BAAABB",
+    "unique": false
+  },
+  {
+    "contents": [
+      "B",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 1,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "fallback/0"
+    ],
+    "schedule": "BAABAB",
+    "unique": false
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": false,
+    "paths": [
+      "fallback/0",
+      "main/0"
+    ],
+    "schedule": "BAABBA",
+    "unique": false
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "fallback/0"
+    ],
+    "schedule": "BABAAB",
+    "unique": false
+  },
+  {
+    "contents": [
+      "A",
+      "A"
+    ],
+    "duplicates": 0,
+    "mismatches": 1,
+    "no_replace": false,
+    "paths": [
+      "fallback/0",
+      "main/0"
+    ],
+    "schedule": "BABABA",
+    "unique": false
+  },
+  {
+    "contents": [
+      "A",
+      "A"
+    ],
+    "duplicates": 1,
+    "mismatches": 1,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "main/0"
+    ],
+    "schedule": "BABBAA",
+    "unique": false
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "fallback/0"
+    ],
+    "schedule": "BBAAAB",
+    "unique": false
+  },
+  {
+    "contents": [
+      "A",
+      "A"
+    ],
+    "duplicates": 0,
+    "mismatches": 1,
+    "no_replace": false,
+    "paths": [
+      "fallback/0",
+      "main/0"
+    ],
+    "schedule": "BBAABA",
+    "unique": false
+  },
+  {
+    "contents": [
+      "A",
+      "A"
+    ],
+    "duplicates": 1,
+    "mismatches": 1,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "main/0"
+    ],
+    "schedule": "BBABAA",
+    "unique": false
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": false,
+    "paths": [
+      "main/1",
+      "main/0"
+    ],
+    "schedule": "BBBAAA",
+    "unique": false
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "main/0",
+      "main/1"
+    ],
+    "schedule": "AAABBB",
+    "unique": false
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "main/0",
+      "main/1"
+    ],
+    "schedule": "AABABB",
+    "unique": false
+  },
+  {
+    "contents": [
+      "B",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 1,
+    "no_replace": true,
+    "paths": [
+      "main/0",
+      "fallback/0"
+    ],
+    "schedule": "AABBAB",
+    "unique": false
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "fallback/0",
+      "main/0"
+    ],
+    "schedule": "AABBBA",
+    "unique": false
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "main/0",
+      "main/1"
+    ],
+    "schedule": "ABAABB",
+    "unique": false
+  },
+  {
+    "contents": [
+      "B",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 1,
+    "no_replace": true,
+    "paths": [
+      "main/0",
+      "fallback/0"
+    ],
+    "schedule": "ABABAB",
+    "unique": false
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "fallback/0",
+      "main/0"
+    ],
+    "schedule": "ABABBA",
+    "unique": false
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "main/0",
+      "fallback/0"
+    ],
+    "schedule": "ABBAAB",
+    "unique": false
+  },
+  {
+    "contents": [
+      "A",
+      "A"
+    ],
+    "duplicates": 0,
+    "mismatches": 1,
+    "no_replace": true,
+    "paths": [
+      "fallback/0",
+      "main/0"
+    ],
+    "schedule": "ABBABA",
+    "unique": false
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "main/1",
+      "main/0"
+    ],
+    "schedule": "ABBBAA",
+    "unique": false
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "main/0",
+      "main/1"
+    ],
+    "schedule": "BAAABB",
+    "unique": false
+  },
+  {
+    "contents": [
+      "B",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 1,
+    "no_replace": true,
+    "paths": [
+      "main/0",
+      "fallback/0"
+    ],
+    "schedule": "BAABAB",
+    "unique": false
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "fallback/0",
+      "main/0"
+    ],
+    "schedule": "BAABBA",
+    "unique": false
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "main/0",
+      "fallback/0"
+    ],
+    "schedule": "BABAAB",
+    "unique": false
+  },
+  {
+    "contents": [
+      "A",
+      "A"
+    ],
+    "duplicates": 0,
+    "mismatches": 1,
+    "no_replace": true,
+    "paths": [
+      "fallback/0",
+      "main/0"
+    ],
+    "schedule": "BABABA",
+    "unique": false
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "main/1",
+      "main/0"
+    ],
+    "schedule": "BABBAA",
+    "unique": false
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "main/0",
+      "fallback/0"
+    ],
+    "schedule": "BBAAAB",
+    "unique": false
+  },
+  {
+    "contents": [
+      "A",
+      "A"
+    ],
+    "duplicates": 0,
+    "mismatches": 1,
+    "no_replace": true,
+    "paths": [
+      "fallback/0",
+      "main/0"
+    ],
+    "schedule": "BBAABA",
+    "unique": false
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "main/1",
+      "main/0"
+    ],
+    "schedule": "BBABAA",
+    "unique": false
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "main/1",
+      "main/0"
+    ],
+    "schedule": "BBBAAA",
+    "unique": false
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "main/1"
+    ],
+    "schedule": "AAABBB",
+    "unique": true
+  },
+  {
+    "contents": [
+      "B",
+      "B"
+    ],
+    "duplicates": 1,
+    "mismatches": 1,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "main/0"
+    ],
+    "schedule": "AABABB",
+    "unique": true
+  },
+  {
+    "contents": [
+      "B",
+      "B"
+    ],
+    "duplicates": 1,
+    "mismatches": 1,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "main/0"
+    ],
+    "schedule": "AABBAB",
+    "unique": true
+  },
+  {
+    "contents": [
+      "A",
+      "A"
+    ],
+    "duplicates": 1,
+    "mismatches": 1,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "main/0"
+    ],
+    "schedule": "AABBBA",
+    "unique": true
+  },
+  {
+    "contents": [
+      "B",
+      "B"
+    ],
+    "duplicates": 1,
+    "mismatches": 1,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "main/0"
+    ],
+    "schedule": "ABAABB",
+    "unique": true
+  },
+  {
+    "contents": [
+      "B",
+      "B"
+    ],
+    "duplicates": 1,
+    "mismatches": 1,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "main/0"
+    ],
+    "schedule": "ABABAB",
+    "unique": true
+  },
+  {
+    "contents": [
+      "A",
+      "A"
+    ],
+    "duplicates": 1,
+    "mismatches": 1,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "main/0"
+    ],
+    "schedule": "ABABBA",
+    "unique": true
+  },
+  {
+    "contents": [
+      "B",
+      "B"
+    ],
+    "duplicates": 1,
+    "mismatches": 1,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "main/0"
+    ],
+    "schedule": "ABBAAB",
+    "unique": true
+  },
+  {
+    "contents": [
+      "A",
+      "A"
+    ],
+    "duplicates": 1,
+    "mismatches": 1,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "main/0"
+    ],
+    "schedule": "ABBABA",
+    "unique": true
+  },
+  {
+    "contents": [
+      "A",
+      "A"
+    ],
+    "duplicates": 1,
+    "mismatches": 1,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "main/0"
+    ],
+    "schedule": "ABBBAA",
+    "unique": true
+  },
+  {
+    "contents": [
+      "B",
+      "B"
+    ],
+    "duplicates": 1,
+    "mismatches": 1,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "main/0"
+    ],
+    "schedule": "BAAABB",
+    "unique": true
+  },
+  {
+    "contents": [
+      "B",
+      "B"
+    ],
+    "duplicates": 1,
+    "mismatches": 1,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "main/0"
+    ],
+    "schedule": "BAABAB",
+    "unique": true
+  },
+  {
+    "contents": [
+      "A",
+      "A"
+    ],
+    "duplicates": 1,
+    "mismatches": 1,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "main/0"
+    ],
+    "schedule": "BAABBA",
+    "unique": true
+  },
+  {
+    "contents": [
+      "B",
+      "B"
+    ],
+    "duplicates": 1,
+    "mismatches": 1,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "main/0"
+    ],
+    "schedule": "BABAAB",
+    "unique": true
+  },
+  {
+    "contents": [
+      "A",
+      "A"
+    ],
+    "duplicates": 1,
+    "mismatches": 1,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "main/0"
+    ],
+    "schedule": "BABABA",
+    "unique": true
+  },
+  {
+    "contents": [
+      "A",
+      "A"
+    ],
+    "duplicates": 1,
+    "mismatches": 1,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "main/0"
+    ],
+    "schedule": "BABBAA",
+    "unique": true
+  },
+  {
+    "contents": [
+      "B",
+      "B"
+    ],
+    "duplicates": 1,
+    "mismatches": 1,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "main/0"
+    ],
+    "schedule": "BBAAAB",
+    "unique": true
+  },
+  {
+    "contents": [
+      "A",
+      "A"
+    ],
+    "duplicates": 1,
+    "mismatches": 1,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "main/0"
+    ],
+    "schedule": "BBAABA",
+    "unique": true
+  },
+  {
+    "contents": [
+      "A",
+      "A"
+    ],
+    "duplicates": 1,
+    "mismatches": 1,
+    "no_replace": false,
+    "paths": [
+      "main/0",
+      "main/0"
+    ],
+    "schedule": "BBABAA",
+    "unique": true
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": false,
+    "paths": [
+      "main/1",
+      "main/0"
+    ],
+    "schedule": "BBBAAA",
+    "unique": true
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "main/0",
+      "main/1"
+    ],
+    "schedule": "AAABBB",
+    "unique": true
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "main/0",
+      "main/1"
+    ],
+    "schedule": "AABABB",
+    "unique": true
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "main/0",
+      "main/1"
+    ],
+    "schedule": "AABBAB",
+    "unique": true
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "main/1",
+      "main/0"
+    ],
+    "schedule": "AABBBA",
+    "unique": true
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "main/0",
+      "main/1"
+    ],
+    "schedule": "ABAABB",
+    "unique": true
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "main/0",
+      "main/1"
+    ],
+    "schedule": "ABABAB",
+    "unique": true
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "main/1",
+      "main/0"
+    ],
+    "schedule": "ABABBA",
+    "unique": true
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "main/0",
+      "main/1"
+    ],
+    "schedule": "ABBAAB",
+    "unique": true
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "main/1",
+      "main/0"
+    ],
+    "schedule": "ABBABA",
+    "unique": true
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "main/1",
+      "main/0"
+    ],
+    "schedule": "ABBBAA",
+    "unique": true
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "main/0",
+      "main/1"
+    ],
+    "schedule": "BAAABB",
+    "unique": true
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "main/0",
+      "main/1"
+    ],
+    "schedule": "BAABAB",
+    "unique": true
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "main/1",
+      "main/0"
+    ],
+    "schedule": "BAABBA",
+    "unique": true
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "main/0",
+      "main/1"
+    ],
+    "schedule": "BABAAB",
+    "unique": true
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "main/1",
+      "main/0"
+    ],
+    "schedule": "BABABA",
+    "unique": true
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "main/1",
+      "main/0"
+    ],
+    "schedule": "BABBAA",
+    "unique": true
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "main/0",
+      "main/1"
+    ],
+    "schedule": "BBAAAB",
+    "unique": true
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "main/1",
+      "main/0"
+    ],
+    "schedule": "BBAABA",
+    "unique": true
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "main/1",
+      "main/0"
+    ],
+    "schedule": "BBABAA",
+    "unique": true
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "no_replace": true,
+    "paths": [
+      "main/1",
+      "main/0"
+    ],
+    "schedule": "BBBAAA",
+    "unique": true
+  }
+]

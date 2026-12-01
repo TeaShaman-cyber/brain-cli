@@ -1,0 +1,246 @@
+=== RUN   TestAllocationSchedules
+=== RUN   TestAllocationSchedules/false/false/AAABBB
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":false,"paths":["main/0","main/1"],"schedule":"AAABBB","unique":false}
+=== RUN   TestAllocationSchedules/false/false/AABABB
+ROW {"contents":["B","B"],"duplicates":1,"mismatches":1,"no_replace":false,"paths":["main/0","main/0"],"schedule":"AABABB","unique":false}
+=== RUN   TestAllocationSchedules/false/false/ABAABB
+ROW {"contents":["B","B"],"duplicates":1,"mismatches":1,"no_replace":false,"paths":["main/0","main/0"],"schedule":"ABAABB","unique":false}
+=== RUN   TestAllocationSchedules/false/false/BAAABB
+ROW {"contents":["B","B"],"duplicates":1,"mismatches":1,"no_replace":false,"paths":["main/0","main/0"],"schedule":"BAAABB","unique":false}
+=== RUN   TestAllocationSchedules/false/false/AABBAB
+ROW {"contents":["B","B"],"duplicates":0,"mismatches":1,"no_replace":false,"paths":["main/0","fallback/0"],"schedule":"AABBAB","unique":false}
+=== RUN   TestAllocationSchedules/false/false/ABABAB
+ROW {"contents":["B","B"],"duplicates":0,"mismatches":1,"no_replace":false,"paths":["main/0","fallback/0"],"schedule":"ABABAB","unique":false}
+=== RUN   TestAllocationSchedules/false/false/BAABAB
+ROW {"contents":["B","B"],"duplicates":0,"mismatches":1,"no_replace":false,"paths":["main/0","fallback/0"],"schedule":"BAABAB","unique":false}
+=== RUN   TestAllocationSchedules/false/false/ABBAAB
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":false,"paths":["main/0","fallback/0"],"schedule":"ABBAAB","unique":false}
+=== RUN   TestAllocationSchedules/false/false/BABAAB
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":false,"paths":["main/0","fallback/0"],"schedule":"BABAAB","unique":false}
+=== RUN   TestAllocationSchedules/false/false/BBAAAB
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":false,"paths":["main/0","fallback/0"],"schedule":"BBAAAB","unique":false}
+=== RUN   TestAllocationSchedules/false/false/AABBBA
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":false,"paths":["fallback/0","main/0"],"schedule":"AABBBA","unique":false}
+=== RUN   TestAllocationSchedules/false/false/ABABBA
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":false,"paths":["fallback/0","main/0"],"schedule":"ABABBA","unique":false}
+=== RUN   TestAllocationSchedules/false/false/BAABBA
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":false,"paths":["fallback/0","main/0"],"schedule":"BAABBA","unique":false}
+=== RUN   TestAllocationSchedules/false/false/ABBABA
+ROW {"contents":["A","A"],"duplicates":0,"mismatches":1,"no_replace":false,"paths":["fallback/0","main/0"],"schedule":"ABBABA","unique":false}
+=== RUN   TestAllocationSchedules/false/false/BABABA
+ROW {"contents":["A","A"],"duplicates":0,"mismatches":1,"no_replace":false,"paths":["fallback/0","main/0"],"schedule":"BABABA","unique":false}
+=== RUN   TestAllocationSchedules/false/false/BBAABA
+ROW {"contents":["A","A"],"duplicates":0,"mismatches":1,"no_replace":false,"paths":["fallback/0","main/0"],"schedule":"BBAABA","unique":false}
+=== RUN   TestAllocationSchedules/false/false/ABBBAA
+ROW {"contents":["A","A"],"duplicates":1,"mismatches":1,"no_replace":false,"paths":["main/0","main/0"],"schedule":"ABBBAA","unique":false}
+=== RUN   TestAllocationSchedules/false/false/BABBAA
+ROW {"contents":["A","A"],"duplicates":1,"mismatches":1,"no_replace":false,"paths":["main/0","main/0"],"schedule":"BABBAA","unique":false}
+=== RUN   TestAllocationSchedules/false/false/BBABAA
+ROW {"contents":["A","A"],"duplicates":1,"mismatches":1,"no_replace":false,"paths":["main/0","main/0"],"schedule":"BBABAA","unique":false}
+=== RUN   TestAllocationSchedules/false/false/BBBAAA
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":false,"paths":["main/1","main/0"],"schedule":"BBBAAA","unique":false}
+=== RUN   TestAllocationSchedules/false/true/AAABBB
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["main/0","main/1"],"schedule":"AAABBB","unique":false}
+=== RUN   TestAllocationSchedules/false/true/AABABB
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["main/0","main/1"],"schedule":"AABABB","unique":false}
+=== RUN   TestAllocationSchedules/false/true/ABAABB
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["main/0","main/1"],"schedule":"ABAABB","unique":false}
+=== RUN   TestAllocationSchedules/false/true/BAAABB
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["main/0","main/1"],"schedule":"BAAABB","unique":false}
+=== RUN   TestAllocationSchedules/false/true/AABBAB
+ROW {"contents":["B","B"],"duplicates":0,"mismatches":1,"no_replace":true,"paths":["main/0","fallback/0"],"schedule":"AABBAB","unique":false}
+=== RUN   TestAllocationSchedules/false/true/ABABAB
+ROW {"contents":["B","B"],"duplicates":0,"mismatches":1,"no_replace":true,"paths":["main/0","fallback/0"],"schedule":"ABABAB","unique":false}
+=== RUN   TestAllocationSchedules/false/true/BAABAB
+ROW {"contents":["B","B"],"duplicates":0,"mismatches":1,"no_replace":true,"paths":["main/0","fallback/0"],"schedule":"BAABAB","unique":false}
+=== RUN   TestAllocationSchedules/false/true/ABBAAB
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["main/0","fallback/0"],"schedule":"ABBAAB","unique":false}
+=== RUN   TestAllocationSchedules/false/true/BABAAB
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["main/0","fallback/0"],"schedule":"BABAAB","unique":false}
+=== RUN   TestAllocationSchedules/false/true/BBAAAB
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["main/0","fallback/0"],"schedule":"BBAAAB","unique":false}
+=== RUN   TestAllocationSchedules/false/true/AABBBA
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["fallback/0","main/0"],"schedule":"AABBBA","unique":false}
+=== RUN   TestAllocationSchedules/false/true/ABABBA
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["fallback/0","main/0"],"schedule":"ABABBA","unique":false}
+=== RUN   TestAllocationSchedules/false/true/BAABBA
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["fallback/0","main/0"],"schedule":"BAABBA","unique":false}
+=== RUN   TestAllocationSchedules/false/true/ABBABA
+ROW {"contents":["A","A"],"duplicates":0,"mismatches":1,"no_replace":true,"paths":["fallback/0","main/0"],"schedule":"ABBABA","unique":false}
+=== RUN   TestAllocationSchedules/false/true/BABABA
+ROW {"contents":["A","A"],"duplicates":0,"mismatches":1,"no_replace":true,"paths":["fallback/0","main/0"],"schedule":"BABABA","unique":false}
+=== RUN   TestAllocationSchedules/false/true/BBAABA
+ROW {"contents":["A","A"],"duplicates":0,"mismatches":1,"no_replace":true,"paths":["fallback/0","main/0"],"schedule":"BBAABA","unique":false}
+=== RUN   TestAllocationSchedules/false/true/ABBBAA
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["main/1","main/0"],"schedule":"ABBBAA","unique":false}
+=== RUN   TestAllocationSchedules/false/true/BABBAA
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["main/1","main/0"],"schedule":"BABBAA","unique":false}
+=== RUN   TestAllocationSchedules/false/true/BBABAA
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["main/1","main/0"],"schedule":"BBABAA","unique":false}
+=== RUN   TestAllocationSchedules/false/true/BBBAAA
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["main/1","main/0"],"schedule":"BBBAAA","unique":false}
+=== RUN   TestAllocationSchedules/true/false/AAABBB
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":false,"paths":["main/0","main/1"],"schedule":"AAABBB","unique":true}
+=== RUN   TestAllocationSchedules/true/false/AABABB
+ROW {"contents":["B","B"],"duplicates":1,"mismatches":1,"no_replace":false,"paths":["main/0","main/0"],"schedule":"AABABB","unique":true}
+=== RUN   TestAllocationSchedules/true/false/ABAABB
+ROW {"contents":["B","B"],"duplicates":1,"mismatches":1,"no_replace":false,"paths":["main/0","main/0"],"schedule":"ABAABB","unique":true}
+=== RUN   TestAllocationSchedules/true/false/BAAABB
+ROW {"contents":["B","B"],"duplicates":1,"mismatches":1,"no_replace":false,"paths":["main/0","main/0"],"schedule":"BAAABB","unique":true}
+=== RUN   TestAllocationSchedules/true/false/AABBAB
+ROW {"contents":["B","B"],"duplicates":1,"mismatches":1,"no_replace":false,"paths":["main/0","main/0"],"schedule":"AABBAB","unique":true}
+=== RUN   TestAllocationSchedules/true/false/ABABAB
+ROW {"contents":["B","B"],"duplicates":1,"mismatches":1,"no_replace":false,"paths":["main/0","main/0"],"schedule":"ABABAB","unique":true}
+=== RUN   TestAllocationSchedules/true/false/BAABAB
+ROW {"contents":["B","B"],"duplicates":1,"mismatches":1,"no_replace":false,"paths":["main/0","main/0"],"schedule":"BAABAB","unique":true}
+=== RUN   TestAllocationSchedules/true/false/ABBAAB
+ROW {"contents":["B","B"],"duplicates":1,"mismatches":1,"no_replace":false,"paths":["main/0","main/0"],"schedule":"ABBAAB","unique":true}
+=== RUN   TestAllocationSchedules/true/false/BABAAB
+ROW {"contents":["B","B"],"duplicates":1,"mismatches":1,"no_replace":false,"paths":["main/0","main/0"],"schedule":"BABAAB","unique":true}
+=== RUN   TestAllocationSchedules/true/false/BBAAAB
+ROW {"contents":["B","B"],"duplicates":1,"mismatches":1,"no_replace":false,"paths":["main/0","main/0"],"schedule":"BBAAAB","unique":true}
+=== RUN   TestAllocationSchedules/true/false/AABBBA
+ROW {"contents":["A","A"],"duplicates":1,"mismatches":1,"no_replace":false,"paths":["main/0","main/0"],"schedule":"AABBBA","unique":true}
+=== RUN   TestAllocationSchedules/true/false/ABABBA
+ROW {"contents":["A","A"],"duplicates":1,"mismatches":1,"no_replace":false,"paths":["main/0","main/0"],"schedule":"ABABBA","unique":true}
+=== RUN   TestAllocationSchedules/true/false/BAABBA
+ROW {"contents":["A","A"],"duplicates":1,"mismatches":1,"no_replace":false,"paths":["main/0","main/0"],"schedule":"BAABBA","unique":true}
+=== RUN   TestAllocationSchedules/true/false/ABBABA
+ROW {"contents":["A","A"],"duplicates":1,"mismatches":1,"no_replace":false,"paths":["main/0","main/0"],"schedule":"ABBABA","unique":true}
+=== RUN   TestAllocationSchedules/true/false/BABABA
+ROW {"contents":["A","A"],"duplicates":1,"mismatches":1,"no_replace":false,"paths":["main/0","main/0"],"schedule":"BABABA","unique":true}
+=== RUN   TestAllocationSchedules/true/false/BBAABA
+ROW {"contents":["A","A"],"duplicates":1,"mismatches":1,"no_replace":false,"paths":["main/0","main/0"],"schedule":"BBAABA","unique":true}
+=== RUN   TestAllocationSchedules/true/false/ABBBAA
+ROW {"contents":["A","A"],"duplicates":1,"mismatches":1,"no_replace":false,"paths":["main/0","main/0"],"schedule":"ABBBAA","unique":true}
+=== RUN   TestAllocationSchedules/true/false/BABBAA
+ROW {"contents":["A","A"],"duplicates":1,"mismatches":1,"no_replace":false,"paths":["main/0","main/0"],"schedule":"BABBAA","unique":true}
+=== RUN   TestAllocationSchedules/true/false/BBABAA
+ROW {"contents":["A","A"],"duplicates":1,"mismatches":1,"no_replace":false,"paths":["main/0","main/0"],"schedule":"BBABAA","unique":true}
+=== RUN   TestAllocationSchedules/true/false/BBBAAA
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":false,"paths":["main/1","main/0"],"schedule":"BBBAAA","unique":true}
+=== RUN   TestAllocationSchedules/true/true/AAABBB
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["main/0","main/1"],"schedule":"AAABBB","unique":true}
+=== RUN   TestAllocationSchedules/true/true/AABABB
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["main/0","main/1"],"schedule":"AABABB","unique":true}
+=== RUN   TestAllocationSchedules/true/true/ABAABB
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["main/0","main/1"],"schedule":"ABAABB","unique":true}
+=== RUN   TestAllocationSchedules/true/true/BAAABB
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["main/0","main/1"],"schedule":"BAAABB","unique":true}
+=== RUN   TestAllocationSchedules/true/true/AABBAB
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["main/0","main/1"],"schedule":"AABBAB","unique":true}
+=== RUN   TestAllocationSchedules/true/true/ABABAB
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["main/0","main/1"],"schedule":"ABABAB","unique":true}
+=== RUN   TestAllocationSchedules/true/true/BAABAB
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["main/0","main/1"],"schedule":"BAABAB","unique":true}
+=== RUN   TestAllocationSchedules/true/true/ABBAAB
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["main/0","main/1"],"schedule":"ABBAAB","unique":true}
+=== RUN   TestAllocationSchedules/true/true/BABAAB
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["main/0","main/1"],"schedule":"BABAAB","unique":true}
+=== RUN   TestAllocationSchedules/true/true/BBAAAB
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["main/0","main/1"],"schedule":"BBAAAB","unique":true}
+=== RUN   TestAllocationSchedules/true/true/AABBBA
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["main/1","main/0"],"schedule":"AABBBA","unique":true}
+=== RUN   TestAllocationSchedules/true/true/ABABBA
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["main/1","main/0"],"schedule":"ABABBA","unique":true}
+=== RUN   TestAllocationSchedules/true/true/BAABBA
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["main/1","main/0"],"schedule":"BAABBA","unique":true}
+=== RUN   TestAllocationSchedules/true/true/ABBABA
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["main/1","main/0"],"schedule":"ABBABA","unique":true}
+=== RUN   TestAllocationSchedules/true/true/BABABA
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["main/1","main/0"],"schedule":"BABABA","unique":true}
+=== RUN   TestAllocationSchedules/true/true/BBAABA
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["main/1","main/0"],"schedule":"BBAABA","unique":true}
+=== RUN   TestAllocationSchedules/true/true/ABBBAA
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["main/1","main/0"],"schedule":"ABBBAA","unique":true}
+=== RUN   TestAllocationSchedules/true/true/BABBAA
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["main/1","main/0"],"schedule":"BABBAA","unique":true}
+=== RUN   TestAllocationSchedules/true/true/BBABAA
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["main/1","main/0"],"schedule":"BBABAA","unique":true}
+=== RUN   TestAllocationSchedules/true/true/BBBAAA
+ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"no_replace":true,"paths":["main/1","main/0"],"schedule":"BBBAAA","unique":true}
+--- PASS: TestAllocationSchedules (0.09s)
+    --- PASS: TestAllocationSchedules/false/false/AAABBB (0.00s)
+    --- PASS: TestAllocationSchedules/false/false/AABABB (0.00s)
+    --- PASS: TestAllocationSchedules/false/false/ABAABB (0.00s)
+    --- PASS: TestAllocationSchedules/false/false/BAAABB (0.00s)
+    --- PASS: TestAllocationSchedules/false/false/AABBAB (0.00s)
+    --- PASS: TestAllocationSchedules/false/false/ABABAB (0.00s)
+    --- PASS: TestAllocationSchedules/false/false/BAABAB (0.00s)
+    --- PASS: TestAllocationSchedules/false/false/ABBAAB (0.00s)
+    --- PASS: TestAllocationSchedules/false/false/BABAAB (0.00s)
+    --- PASS: TestAllocationSchedules/false/false/BBAAAB (0.00s)
+    --- PASS: TestAllocationSchedules/false/false/AABBBA (0.00s)
+    --- PASS: TestAllocationSchedules/false/false/ABABBA (0.00s)
+    --- PASS: TestAllocationSchedules/false/false/BAABBA (0.00s)
+    --- PASS: TestAllocationSchedules/false/false/ABBABA (0.00s)
+    --- PASS: TestAllocationSchedules/false/false/BABABA (0.00s)
+    --- PASS: TestAllocationSchedules/false/false/BBAABA (0.00s)
+    --- PASS: TestAllocationSchedules/false/false/ABBBAA (0.00s)
+    --- PASS: TestAllocationSchedules/false/false/BABBAA (0.00s)
+    --- PASS: TestAllocationSchedules/false/false/BBABAA (0.00s)
+    --- PASS: TestAllocationSchedules/false/false/BBBAAA (0.00s)
+    --- PASS: TestAllocationSchedules/false/true/AAABBB (0.00s)
+    --- PASS: TestAllocationSchedules/false/true/AABABB (0.00s)
+    --- PASS: TestAllocationSchedules/false/true/ABAABB (0.00s)
+    --- PASS: TestAllocationSchedules/false/true/BAAABB (0.00s)
+    --- PASS: TestAllocationSchedules/false/true/AABBAB (0.00s)
+    --- PASS: TestAllocationSchedules/false/true/ABABAB (0.00s)
+    --- PASS: TestAllocationSchedules/false/true/BAABAB (0.00s)
+    --- PASS: TestAllocationSchedules/false/true/ABBAAB (0.00s)
+    --- PASS: TestAllocationSchedules/false/true/BABAAB (0.00s)
+    --- PASS: TestAllocationSchedules/false/true/BBAAAB (0.00s)
+    --- PASS: TestAllocationSchedules/false/true/AABBBA (0.00s)
+    --- PASS: TestAllocationSchedules/false/true/ABABBA (0.00s)
+    --- PASS: TestAllocationSchedules/false/true/BAABBA (0.00s)
+    --- PASS: TestAllocationSchedules/false/true/ABBABA (0.00s)
+    --- PASS: TestAllocationSchedules/false/true/BABABA (0.00s)
+    --- PASS: TestAllocationSchedules/false/true/BBAABA (0.00s)
+    --- PASS: TestAllocationSchedules/false/true/ABBBAA (0.00s)
+    --- PASS: TestAllocationSchedules/false/true/BABBAA (0.00s)
+    --- PASS: TestAllocationSchedules/false/true/BBABAA (0.00s)
+    --- PASS: TestAllocationSchedules/false/true/BBBAAA (0.00s)
+    --- PASS: TestAllocationSchedules/true/false/AAABBB (0.00s)
+    --- PASS: TestAllocationSchedules/true/false/AABABB (0.00s)
+    --- PASS: TestAllocationSchedules/true/false/ABAABB (0.00s)
+    --- PASS: TestAllocationSchedules/true/false/BAAABB (0.00s)
+    --- PASS: TestAllocationSchedules/true/false/AABBAB (0.00s)
+    --- PASS: TestAllocationSchedules/true/false/ABABAB (0.00s)
+    --- PASS: TestAllocationSchedules/true/false/BAABAB (0.00s)
+    --- PASS: TestAllocationSchedules/true/false/ABBAAB (0.00s)
+    --- PASS: TestAllocationSchedules/true/false/BABAAB (0.00s)
+    --- PASS: TestAllocationSchedules/true/false/BBAAAB (0.00s)
+    --- PASS: TestAllocationSchedules/true/false/AABBBA (0.00s)
+    --- PASS: TestAllocationSchedules/true/false/ABABBA (0.00s)
+    --- PASS: TestAllocationSchedules/true/false/BAABBA (0.00s)
+    --- PASS: TestAllocationSchedules/true/false/ABBABA (0.00s)
+    --- PASS: TestAllocationSchedules/true/false/BABABA (0.00s)
+    --- PASS: TestAllocationSchedules/true/false/BBAABA (0.00s)
+    --- PASS: TestAllocationSchedules/true/false/ABBBAA (0.00s)
+    --- PASS: TestAllocationSchedules/true/false/BABBAA (0.00s)
+    --- PASS: TestAllocationSchedules/true/false/BBABAA (0.00s)
+    --- PASS: TestAllocationSchedules/true/false/BBBAAA (0.00s)
+    --- PASS: TestAllocationSchedules/true/true/AAABBB (0.00s)
+    --- PASS: TestAllocationSchedules/true/true/AABABB (0.00s)
+    --- PASS: TestAllocationSchedules/true/true/ABAABB (0.00s)
+    --- PASS: TestAllocationSchedules/true/true/BAAABB (0.00s)
+    --- PASS: TestAllocationSchedules/true/true/AABBAB (0.00s)
+    --- PASS: TestAllocationSchedules/true/true/ABABAB (0.00s)
+    --- PASS: TestAllocationSchedules/true/true/BAABAB (0.00s)
+    --- PASS: TestAllocationSchedules/true/true/ABBAAB (0.00s)
+    --- PASS: TestAllocationSchedules/true/true/BABAAB (0.00s)
+    --- PASS: TestAllocationSchedules/true/true/BBAAAB (0.00s)
+    --- PASS: TestAllocationSchedules/true/true/AABBBA (0.00s)
+    --- PASS: TestAllocationSchedules/true/true/ABABBA (0.00s)
+    --- PASS: TestAllocationSchedules/true/true/BAABBA (0.00s)
+    --- PASS: TestAllocationSchedules/true/true/ABBABA (0.00s)
+    --- PASS: TestAllocationSchedules/true/true/BABABA (0.00s)
+    --- PASS: TestAllocationSchedules/true/true/BBAABA (0.00s)
+    --- PASS: TestAllocationSchedules/true/true/ABBBAA (0.00s)
+    --- PASS: TestAllocationSchedules/true/true/BABBAA (0.00s)
+    --- PASS: TestAllocationSchedules/true/true/BBABAA (0.00s)
+    --- PASS: TestAllocationSchedules/true/true/BBBAAA (0.00s)
+=== RUN   TestPublicationControls
+--- PASS: TestPublicationControls (0.00s)
+PASS
+ok  	command-line-arguments	1.104s

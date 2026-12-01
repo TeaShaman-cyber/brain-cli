@@ -1,0 +1,16 @@
+test_baseline (test_allocation.AllocationTest.test_baseline) ... ok
+test_both (test_allocation.AllocationTest.test_both) ... ok
+test_invalid (test_allocation.AllocationTest.test_invalid) ... ok
+test_publish_alone (test_allocation.AllocationTest.test_publish_alone) ... ok
+test_unique_alone (test_allocation.AllocationTest.test_unique_alone) ... ok
+test_exact_census_and_tamper (test_allocation.ReceiptTest.test_exact_census_and_tamper) ... ok
+test_both_success_overwrite (test_model.ModelTest.test_both_success_overwrite) ... ok
+test_census (test_model.ModelTest.test_census) ... ok
+test_invalid (test_model.ModelTest.test_invalid) ... ok
+test_serial (test_model.ModelTest.test_serial) ... ok
+test_shared_temp_cross_contamination (test_model.ModelTest.test_shared_temp_cross_contamination) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.015s
+
+OK
