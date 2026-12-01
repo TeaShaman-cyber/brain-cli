@@ -1,0 +1,169 @@
+package cmd
+
+import (
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"sync/atomic"
+	"testing"
+)
+
+func TestResearchMultiModelFailureMatrix(t *testing.T) {
+	type arm struct {
+		name   string
+		status int
+		stream string
+		code   int
+		typ    string
+	}
+	content := "data: {\"choices\":[{\"delta\":{\"content\":\"neutral\"}}]}\n\n"
+	finish := "data: {\"choices\":[{\"delta\":{},\"finish_reason\":\"stop\"}]}\n\n"
+	done := "data: [DONE]\n\n"
+	arms := []arm{
+		{"complete", 200, content + finish + done, 0, ""},
+		{"cut", 200, content + done, 5, "incomplete"},
+		{"auth", 401, "", 2, "auth"},
+		{"rate", 429, "", 3, "rate_limited"},
+		{"missing", 404, "", 5, "model_not_found"},
+		{"upstream", 500, "", 5, "upstream"},
+	}
+	rank := map[int]int{2: 0, 3: 1, 5: 2}
+	cases := 0
+	for _, verb := range []string{"compare", "council"} {
+		for _, a := range arms {
+			for _, b := range arms {
+				var count atomic.Int64
+				srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+					var req struct{ Model string }
+					_ = json.NewDecoder(r.Body).Decode(&req)
+					count.Add(1)
+					x := a
+					if req.Model == "m-b" {
+						x = b
+					}
+					if x.status != 200 {
+						w.WriteHeader(x.status)
+						fmt.Fprint(w, "fixture failure")
+						return
+					}
+					w.Header().Set("Content-Type", "text/event-stream")
+					fmt.Fprint(w, x.stream)
+				}))
+				setupConfig(t, srv.URL+"/v1")
+				args := []string{verb, "-m", "m-a,m-b", "--json", "fixture"}
+				if verb == "council" {
+					args = append(args, "-r", "1")
+				}
+				code, out, errOut := runBrain(args...)
+				srv.Close()
+				var payload struct {
+					Responses []struct {
+						OK      bool
+						Content string
+						Error   *askJSONError
+					}
+					Transcript []struct {
+						OK      bool
+						Content string
+						Error   *askJSONError
+					}
+					Error *askJSONError
+				}
+				if err := json.Unmarshal([]byte(out), &payload); err != nil {
+					t.Fatalf("%s %s/%s invalid JSON %v: %s", verb, a.name, b.name, err, out)
+				}
+				rows := payload.Responses
+				if verb == "council" {
+					rows = payload.Transcript
+				}
+				want := 0
+				if a.code != 0 && b.code != 0 {
+					want = a.code
+					if rank[b.code] < rank[a.code] {
+						want = b.code
+					}
+				}
+				if code != want || len(rows) != 2 || count.Load() != 2 {
+					t.Fatalf("%s %s/%s code=%d want=%d rows=%d requests=%d stderr=%s", verb, a.name, b.name, code, want, len(rows), count.Load(), errOut)
+				}
+				if (want == 0 && payload.Error != nil) || (want != 0 && (payload.Error == nil || payload.Error.Code != want)) {
+					t.Fatal("aggregate error mismatch", out)
+				}
+				for i, x := range []arm{a, b} {
+					row := rows[i]
+					if x.code == 0 {
+						if !row.OK || row.Content != "neutral" || row.Error != nil {
+							t.Fatal("successful response lost", out)
+						}
+					} else {
+						if row.OK || row.Content != "" || row.Error == nil || row.Error.Code != x.code || row.Error.Type != x.typ {
+							t.Fatalf("%s %s/%s row=%d expected=%s: %s", verb, a.name, b.name, i, x.typ, out)
+						}
+					}
+				}
+				cases++
+			}
+		}
+	}
+	t.Logf("FAILURE_MATRIX_CASES=%d REQUESTS=%d", cases, cases*2)
+}
+
+func TestResearchBlindMetadata(t *testing.T) {
+	for _, verb := range []string{"compare", "council"} {
+		for _, scenario := range []string{"success", "mixed-named", "all-generic"} {
+			for _, blind := range []bool{false, true} {
+				t.Run(fmt.Sprintf("%s/%s/%t", verb, scenario, blind), func(t *testing.T) {
+					const a, b = "vendorA/fixture-alpha", "vendorB/fixture-beta"
+					srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+						var req struct{ Model string }
+						_ = json.NewDecoder(r.Body).Decode(&req)
+						if scenario == "all-generic" {
+							w.WriteHeader(401)
+							fmt.Fprint(w, "generic authentication failure")
+							return
+						}
+						if scenario == "mixed-named" && req.Model == b {
+							w.WriteHeader(404)
+							fmt.Fprint(w, "model "+b+" not found")
+							return
+						}
+						w.Header().Set("Content-Type", "text/event-stream")
+						fmt.Fprint(w, "data: {\"choices\":[{\"delta\":{\"content\":\"neutral\"}}]}\n\ndata: {\"choices\":[{\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n")
+					}))
+					defer srv.Close()
+					setupConfig(t, srv.URL+"/v1")
+					args := []string{verb, "-m", a + "," + b, "--json", "fixture"}
+					if verb == "council" {
+						args = append(args, "-r", "1")
+					}
+					if blind {
+						args = append(args, "--blind")
+					}
+					code, out, errOut := runBrain(args...)
+					var payload struct{ Error *askJSONError }
+					want := 0
+					if scenario == "all-generic" {
+						want = 2
+					}
+					if code != want || json.Unmarshal([]byte(out), &payload) != nil {
+						t.Fatalf("invalid result %d %s %s", code, out, errOut)
+					}
+					leak := strings.Contains(out, a) || strings.Contains(out, b)
+					var attempted []string
+					if payload.Error != nil {
+						attempted = payload.Error.AttemptedModels
+					}
+					t.Logf("ROW verb=%s scenario=%s blind=%t identity_in_json=%t attempted_models=%v", verb, scenario, blind, leak, attempted)
+					if blind && leak {
+						t.Error("BLIND_JSON_IDENTITY")
+					}
+					if !blind && !leak {
+						t.Fatal("normal control missing model IDs")
+					}
+				})
+			}
+		}
+	}
+}

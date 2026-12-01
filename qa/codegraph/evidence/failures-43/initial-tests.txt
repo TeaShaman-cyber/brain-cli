@@ -1,0 +1,15 @@
+=== RUN   TestResearchMultiModelFailureMatrix
+    research_multimodel_test.go:110: FAILURE_MATRIX_CASES=72 REQUESTS=144
+--- PASS: TestResearchMultiModelFailureMatrix (0.27s)
+=== RUN   TestResearchCompareBlindMetadata
+=== RUN   TestResearchCompareBlindMetadata/false
+    research_multimodel_test.go:132: ROW blind=false identity_in_json=true attempted_models=[vendorA/fixture-alpha vendorB/fixture-beta]
+=== RUN   TestResearchCompareBlindMetadata/true
+    research_multimodel_test.go:132: ROW blind=true identity_in_json=true attempted_models=[vendorA/fixture-alpha vendorB/fixture-beta]
+    research_multimodel_test.go:134: BLIND_AGGREGATE_IDENTITY
+--- FAIL: TestResearchCompareBlindMetadata (0.01s)
+    --- PASS: TestResearchCompareBlindMetadata/false (0.00s)
+    --- FAIL: TestResearchCompareBlindMetadata/true (0.01s)
+FAIL
+FAIL	github.com/icheer/brain-cli/cmd	0.295s
+FAIL

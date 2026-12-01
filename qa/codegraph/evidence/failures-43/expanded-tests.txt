@@ -1,0 +1,47 @@
+=== RUN   TestResearchMultiModelFailureMatrix
+    research_multimodel_test.go:110: FAILURE_MATRIX_CASES=72 REQUESTS=144
+--- PASS: TestResearchMultiModelFailureMatrix (0.24s)
+=== RUN   TestResearchBlindMetadata
+=== RUN   TestResearchBlindMetadata/compare/success/false
+    research_multimodel_test.go:158: ROW verb=compare scenario=success blind=false identity_in_json=true attempted_models=[]
+=== RUN   TestResearchBlindMetadata/compare/success/true
+    research_multimodel_test.go:158: ROW verb=compare scenario=success blind=true identity_in_json=false attempted_models=[]
+=== RUN   TestResearchBlindMetadata/compare/mixed-named/false
+    research_multimodel_test.go:158: ROW verb=compare scenario=mixed-named blind=false identity_in_json=true attempted_models=[]
+=== RUN   TestResearchBlindMetadata/compare/mixed-named/true
+    research_multimodel_test.go:158: ROW verb=compare scenario=mixed-named blind=true identity_in_json=true attempted_models=[]
+    research_multimodel_test.go:160: BLIND_JSON_IDENTITY
+=== RUN   TestResearchBlindMetadata/compare/all-generic/false
+    research_multimodel_test.go:158: ROW verb=compare scenario=all-generic blind=false identity_in_json=true attempted_models=[vendorA/fixture-alpha vendorB/fixture-beta]
+=== RUN   TestResearchBlindMetadata/compare/all-generic/true
+    research_multimodel_test.go:158: ROW verb=compare scenario=all-generic blind=true identity_in_json=true attempted_models=[vendorA/fixture-alpha vendorB/fixture-beta]
+    research_multimodel_test.go:160: BLIND_JSON_IDENTITY
+=== RUN   TestResearchBlindMetadata/council/success/false
+    research_multimodel_test.go:158: ROW verb=council scenario=success blind=false identity_in_json=true attempted_models=[]
+=== RUN   TestResearchBlindMetadata/council/success/true
+    research_multimodel_test.go:158: ROW verb=council scenario=success blind=true identity_in_json=false attempted_models=[]
+=== RUN   TestResearchBlindMetadata/council/mixed-named/false
+    research_multimodel_test.go:158: ROW verb=council scenario=mixed-named blind=false identity_in_json=true attempted_models=[]
+=== RUN   TestResearchBlindMetadata/council/mixed-named/true
+    research_multimodel_test.go:158: ROW verb=council scenario=mixed-named blind=true identity_in_json=true attempted_models=[]
+    research_multimodel_test.go:160: BLIND_JSON_IDENTITY
+=== RUN   TestResearchBlindMetadata/council/all-generic/false
+    research_multimodel_test.go:158: ROW verb=council scenario=all-generic blind=false identity_in_json=true attempted_models=[]
+=== RUN   TestResearchBlindMetadata/council/all-generic/true
+    research_multimodel_test.go:158: ROW verb=council scenario=all-generic blind=true identity_in_json=false attempted_models=[]
+--- FAIL: TestResearchBlindMetadata (0.04s)
+    --- PASS: TestResearchBlindMetadata/compare/success/false (0.00s)
+    --- PASS: TestResearchBlindMetadata/compare/success/true (0.00s)
+    --- PASS: TestResearchBlindMetadata/compare/mixed-named/false (0.00s)
+    --- FAIL: TestResearchBlindMetadata/compare/mixed-named/true (0.00s)
+    --- PASS: TestResearchBlindMetadata/compare/all-generic/false (0.00s)
+    --- FAIL: TestResearchBlindMetadata/compare/all-generic/true (0.00s)
+    --- PASS: TestResearchBlindMetadata/council/success/false (0.00s)
+    --- PASS: TestResearchBlindMetadata/council/success/true (0.00s)
+    --- PASS: TestResearchBlindMetadata/council/mixed-named/false (0.00s)
+    --- FAIL: TestResearchBlindMetadata/council/mixed-named/true (0.00s)
+    --- PASS: TestResearchBlindMetadata/council/all-generic/false (0.00s)
+    --- PASS: TestResearchBlindMetadata/council/all-generic/true (0.00s)
+FAIL
+FAIL	github.com/icheer/brain-cli/cmd	0.293s
+FAIL
