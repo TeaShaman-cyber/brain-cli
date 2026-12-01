@@ -1,0 +1,18 @@
+=== RUN   TestResearchCacheTTLBoundary
+=== RUN   TestResearchCacheTTLBoundary/60
+    research_cache_ttl_boundary_test.go:35: ROW ttl=60 invocation=1 exit=0 from_cache=false requests=1
+    research_cache_ttl_boundary_test.go:35: ROW ttl=60 invocation=2 exit=0 from_cache=true requests=1
+=== RUN   TestResearchCacheTTLBoundary/9223372036
+    research_cache_ttl_boundary_test.go:35: ROW ttl=9223372036 invocation=1 exit=0 from_cache=false requests=1
+    research_cache_ttl_boundary_test.go:35: ROW ttl=9223372036 invocation=2 exit=0 from_cache=true requests=1
+=== RUN   TestResearchCacheTTLBoundary/9223372037
+    research_cache_ttl_boundary_test.go:35: ROW ttl=9223372037 invocation=1 exit=0 from_cache=false requests=1
+    research_cache_ttl_boundary_test.go:35: ROW ttl=9223372037 invocation=2 exit=0 from_cache=false requests=2
+    research_cache_ttl_boundary_test.go:40: POSITIVE_TTL_EXPIRED_IMMEDIATELY
+--- FAIL: TestResearchCacheTTLBoundary (0.02s)
+    --- PASS: TestResearchCacheTTLBoundary/60 (0.01s)
+    --- PASS: TestResearchCacheTTLBoundary/9223372036 (0.00s)
+    --- FAIL: TestResearchCacheTTLBoundary/9223372037 (0.00s)
+FAIL
+FAIL	github.com/icheer/brain-cli/cmd	0.029s
+FAIL

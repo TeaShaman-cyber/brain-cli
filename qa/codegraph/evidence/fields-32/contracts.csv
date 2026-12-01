@@ -1,0 +1,5 @@
+function,slot,field,index,bits,type,lo,hi,possible_success_returns,scope
+github.com/icheer/brain-cli/internal/config.Load,0,TimeoutSeconds,3,64,*github.com/icheer/brain-cli/internal/config.Config,1,9223372036854775807,1,NORMAL_NIL_ERROR_CONTRACT
+github.com/icheer/brain-cli/internal/config.Load,0,MaxInputBytes,4,64,*github.com/icheer/brain-cli/internal/config.Config,1,9223372036854775807,1,NORMAL_NIL_ERROR_CONTRACT
+github.com/icheer/brain-cli/internal/config.Load,0,RetryMax,5,64,*github.com/icheer/brain-cli/internal/config.Config,0,9223372036854775807,1,NORMAL_NIL_ERROR_CONTRACT
+github.com/icheer/brain-cli/internal/config.Load,0,ModelsCacheTTLSeconds,6,64,*github.com/icheer/brain-cli/internal/config.Config,1,9223372036854775807,1,NORMAL_NIL_ERROR_CONTRACT

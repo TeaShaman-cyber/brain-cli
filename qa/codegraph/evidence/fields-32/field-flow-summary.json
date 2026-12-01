@@ -1,0 +1,15 @@
+{
+  "operations": 171,
+  "may_wrap": 157,
+  "sinks": 34,
+  "positive_sinks": 14,
+  "loads": 4,
+  "rd_linked_loads": 2,
+  "call_results": 40,
+  "narrow_call_results": 28,
+  "contexts": 48,
+  "fallbacks": 0,
+  "worklist_steps": 15072,
+  "widened_values": 498,
+  "postfixpoint": "PASS"
+}

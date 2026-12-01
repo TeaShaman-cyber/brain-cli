@@ -1,0 +1,46 @@
+=== RUN   TestResearchConfigFieldBounds
+=== RUN   TestResearchConfigFieldBounds/-9223372036854775808/false
+    research_config_field_bounds_test.go:29: ROW value=-9223372036854775808 env=false timeout=300 input=1048576 retry=0 ttl=86400
+=== RUN   TestResearchConfigFieldBounds/-9223372036854775808/true
+    research_config_field_bounds_test.go:29: ROW value=-9223372036854775808 env=true timeout=300 input=1048576 retry=0 ttl=86400
+=== RUN   TestResearchConfigFieldBounds/-1/false
+    research_config_field_bounds_test.go:29: ROW value=-1 env=false timeout=300 input=1048576 retry=0 ttl=86400
+=== RUN   TestResearchConfigFieldBounds/-1/true
+    research_config_field_bounds_test.go:29: ROW value=-1 env=true timeout=300 input=1048576 retry=0 ttl=86400
+=== RUN   TestResearchConfigFieldBounds/0/false
+    research_config_field_bounds_test.go:29: ROW value=0 env=false timeout=300 input=1048576 retry=0 ttl=86400
+=== RUN   TestResearchConfigFieldBounds/0/true
+    research_config_field_bounds_test.go:29: ROW value=0 env=true timeout=300 input=1048576 retry=0 ttl=86400
+=== RUN   TestResearchConfigFieldBounds/1/false
+    research_config_field_bounds_test.go:29: ROW value=1 env=false timeout=1 input=1 retry=1 ttl=1
+=== RUN   TestResearchConfigFieldBounds/1/true
+    research_config_field_bounds_test.go:29: ROW value=1 env=true timeout=1 input=1 retry=1 ttl=1
+=== RUN   TestResearchConfigFieldBounds/9223372036/false
+    research_config_field_bounds_test.go:29: ROW value=9223372036 env=false timeout=9223372036 input=9223372036 retry=9223372036 ttl=9223372036
+=== RUN   TestResearchConfigFieldBounds/9223372036/true
+    research_config_field_bounds_test.go:29: ROW value=9223372036 env=true timeout=9223372036 input=9223372036 retry=9223372036 ttl=9223372036
+=== RUN   TestResearchConfigFieldBounds/9223372037/false
+    research_config_field_bounds_test.go:29: ROW value=9223372037 env=false timeout=9223372037 input=9223372037 retry=9223372037 ttl=9223372037
+=== RUN   TestResearchConfigFieldBounds/9223372037/true
+    research_config_field_bounds_test.go:29: ROW value=9223372037 env=true timeout=9223372037 input=9223372037 retry=9223372037 ttl=9223372037
+=== RUN   TestResearchConfigFieldBounds/9223372036854775807/false
+    research_config_field_bounds_test.go:29: ROW value=9223372036854775807 env=false timeout=9223372036854775807 input=9223372036854775807 retry=9223372036854775807 ttl=9223372036854775807
+=== RUN   TestResearchConfigFieldBounds/9223372036854775807/true
+    research_config_field_bounds_test.go:29: ROW value=9223372036854775807 env=true timeout=9223372036854775807 input=9223372036854775807 retry=9223372036854775807 ttl=9223372036854775807
+--- PASS: TestResearchConfigFieldBounds (0.01s)
+    --- PASS: TestResearchConfigFieldBounds/-9223372036854775808/false (0.00s)
+    --- PASS: TestResearchConfigFieldBounds/-9223372036854775808/true (0.00s)
+    --- PASS: TestResearchConfigFieldBounds/-1/false (0.00s)
+    --- PASS: TestResearchConfigFieldBounds/-1/true (0.00s)
+    --- PASS: TestResearchConfigFieldBounds/0/false (0.00s)
+    --- PASS: TestResearchConfigFieldBounds/0/true (0.00s)
+    --- PASS: TestResearchConfigFieldBounds/1/false (0.00s)
+    --- PASS: TestResearchConfigFieldBounds/1/true (0.00s)
+    --- PASS: TestResearchConfigFieldBounds/9223372036/false (0.00s)
+    --- PASS: TestResearchConfigFieldBounds/9223372036/true (0.00s)
+    --- PASS: TestResearchConfigFieldBounds/9223372037/false (0.00s)
+    --- PASS: TestResearchConfigFieldBounds/9223372037/true (0.00s)
+    --- PASS: TestResearchConfigFieldBounds/9223372036854775807/false (0.00s)
+    --- PASS: TestResearchConfigFieldBounds/9223372036854775807/true (0.00s)
+PASS
+ok  	github.com/icheer/brain-cli/internal/config	1.023s

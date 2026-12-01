@@ -1,0 +1,7 @@
+source_commit=26c7465cf189a3cd6437c2a3e7d5ff3b729c6de3
+extractor_commit=eea2f9034b7cfe1255bd3b20b6f47111a66a16db
+go version go1.27.3 linux/amd64
+v1.5.5 (Variegata) d8cdaa33fd
+linux
+amd64
+9b711e0418506e2bd8ee4f0b6a6a68381a88ed05
