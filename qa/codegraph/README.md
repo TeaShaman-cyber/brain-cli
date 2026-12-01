@@ -76,3 +76,49 @@ No production patch or upstream report in this pilot.
 
 Useful small reproducible research projection; not adopted as a mandatory
 CI gate or full static analyzer. Keep existing QA/metric history separate.
+
+## Interprocedural state pilot: DuckDB + Wolfram (#10)
+
+Use the snapshot built above for the exact source and extractor revisions in
+`evidence/cache-interproc/provenance.txt`:
+
+```sh
+python3 qa/codegraph/interproc.py /tmp/brain-graph-new/codegraph.duckdb /tmp/brain-slice-new
+python3 qa/codegraph/wolfram_verify.py /tmp/brain-slice-new/slice.json /tmp/brain-wolfram-new
+(cd qa/codegraph/evidence/cache-interproc && sha256sum -c SHA256SUMS)
+cmp /tmp/brain-slice-new/slice.json qa/codegraph/evidence/cache-interproc/slice.json
+```
+
+The second command uses the existing governed exe.dev MCPorter launcher for
+Wolfram Language, not a local Wolfram kernel. It transmits only a public-code
+derived integer graph, selected vertex indices and a synthetic state model.
+It compares the independent Wolfram output with the Python oracle and fails
+if graph counts, any graph answer or any schedule outcome disagrees.
+
+The slice contains 160 instruction vertices and 174 edges across FetchModels,
+readCache, ListModels and writeCache. Three unique static call sites are
+expanded to callee entry and matched normal returns. Other calls remain
+opaque; exceptional returns, memory aliasing, branch feasibility, dynamic
+dispatch and general interprocedural dataflow are not modeled.
+
+Eight structural reachability checks agree (including three vertex-deletion
+tests): snapshot read, remote fetch, and map update each dominate the
+modeled rename site on the expanded normal-flow graph. This is not a proof
+that every runtime path is feasible. Source inspection connects these
+operations to the shared cache snapshot; the actual cross-process fixture
+in #9 independently demonstrates the lost update.
+
+Two abstract processes each perform read, fetch, commit in order, with
+initially empty cache, distinct keys and successful writes. All 20 possible
+interleavings were independently enumerated in Python and Wolfram:
+- snapshot replacement: 2 preserve both keys, 18 lose one;
+- atomic merge with the current state: all 20 preserve both keys.
+
+All 20 schedule/outcome triples agree exactly, not just totals. This is an
+exhaustive result within the model, not an estimate of incident probability.
+Atomic merge is a proposed semantic invariant, not an implemented fix; a
+non-atomic reread/merge/rename sequence would not establish it.
+
+A clean-checkout replay of the exact source and original extractor yielded
+byte-identical slice.json. The small evidence files and Wolfram receipt are
+versioned; the generated DuckDB and temporary worktrees are not committed.
