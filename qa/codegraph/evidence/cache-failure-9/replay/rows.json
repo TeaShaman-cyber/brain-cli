@@ -1,0 +1,101 @@
+[
+  {
+    "kind": "kill",
+    "phase": "locked",
+    "exit": -9,
+    "state": "old",
+    "orphan_temps": 0,
+    "lock_released": true,
+    "recovery": true,
+    "stdout": "CHECKPOINT locked\n",
+    "recovery_stdout": "RETURNED\nPASS\n"
+  },
+  {
+    "kind": "kill",
+    "phase": "created",
+    "exit": -9,
+    "state": "old",
+    "orphan_temps": 1,
+    "lock_released": true,
+    "recovery": true,
+    "stdout": "CHECKPOINT created\n",
+    "recovery_stdout": "RETURNED\nPASS\n"
+  },
+  {
+    "kind": "kill",
+    "phase": "written",
+    "exit": -9,
+    "state": "old",
+    "orphan_temps": 1,
+    "lock_released": true,
+    "recovery": true,
+    "stdout": "CHECKPOINT written\n",
+    "recovery_stdout": "RETURNED\nPASS\n"
+  },
+  {
+    "kind": "kill",
+    "phase": "closed",
+    "exit": -9,
+    "state": "old",
+    "orphan_temps": 1,
+    "lock_released": true,
+    "recovery": true,
+    "stdout": "CHECKPOINT closed\n",
+    "recovery_stdout": "RETURNED\nPASS\n"
+  },
+  {
+    "kind": "kill",
+    "phase": "renamed",
+    "exit": -9,
+    "state": "new",
+    "orphan_temps": 0,
+    "lock_released": true,
+    "recovery": true,
+    "stdout": "CHECKPOINT renamed\n",
+    "recovery_stdout": "RETURNED\nPASS\n"
+  },
+  {
+    "kind": "error",
+    "phase": "write",
+    "exit": 0,
+    "state": "old",
+    "orphan_temps": 0,
+    "lock_released": true,
+    "recovery": true,
+    "stdout": "INJECTED write\nRETURNED\nPASS\n",
+    "recovery_stdout": "RETURNED\nPASS\n"
+  },
+  {
+    "kind": "error",
+    "phase": "close",
+    "exit": 0,
+    "state": "old",
+    "orphan_temps": 0,
+    "lock_released": true,
+    "recovery": true,
+    "stdout": "INJECTED close\nRETURNED\nPASS\n",
+    "recovery_stdout": "RETURNED\nPASS\n"
+  },
+  {
+    "kind": "error",
+    "phase": "rename",
+    "exit": 0,
+    "state": "old",
+    "orphan_temps": 0,
+    "lock_released": true,
+    "recovery": true,
+    "stdout": "INJECTED rename\nRETURNED\nPASS\n",
+    "recovery_stdout": "RETURNED\nPASS\n"
+  },
+  {
+    "kind": "normal",
+    "phase": "none",
+    "exit": 0,
+    "state": "new",
+    "orphan_temps": 0,
+    "lock_released": true,
+    "recovery": true,
+    "stdout": "RETURNED\nPASS\n",
+    "recovery_stdout": "RETURNED\nPASS\n"
+  }
+]

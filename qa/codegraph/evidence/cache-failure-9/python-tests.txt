@@ -1,0 +1,25 @@
+test_baseline (test_allocation.AllocationTest.test_baseline) ... ok
+test_both (test_allocation.AllocationTest.test_both) ... ok
+test_invalid (test_allocation.AllocationTest.test_invalid) ... ok
+test_publish_alone (test_allocation.AllocationTest.test_publish_alone) ... ok
+test_unique_alone (test_allocation.AllocationTest.test_unique_alone) ... ok
+test_exact_census_and_tamper (test_allocation.ReceiptTest.test_exact_census_and_tamper) ... ok
+test_census (test_cache_commit.CacheCommitTest.test_census) ... ok
+test_controls (test_cache_commit.CacheCommitTest.test_controls) ... ok
+test_invalid (test_cache_commit.CacheCommitTest.test_invalid) ... ok
+test_receipt (test_cache_commit.CacheCommitTest.test_receipt) ... ok
+test_reread_not_enough (test_cache_commit.CacheCommitTest.test_reread_not_enough) ... ok
+test_serialized (test_cache_commit.CacheCommitTest.test_serialized) ... ok
+test_commit_boundary (test_cache_failure.FailureModel.test_commit_boundary) ... ok
+test_errors (test_cache_failure.FailureModel.test_errors) ... ok
+test_invalid (test_cache_failure.FailureModel.test_invalid) ... ok
+test_both_success_overwrite (test_model.ModelTest.test_both_success_overwrite) ... ok
+test_census (test_model.ModelTest.test_census) ... ok
+test_invalid (test_model.ModelTest.test_invalid) ... ok
+test_serial (test_model.ModelTest.test_serial) ... ok
+test_shared_temp_cross_contamination (test_model.ModelTest.test_shared_temp_cross_contamination) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.012s
+
+OK

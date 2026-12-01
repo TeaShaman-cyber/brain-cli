@@ -1,0 +1,38 @@
+package app
+import ("encoding/json";"os";"path/filepath")
+func researchWriteCache(c modelsCache, h *failureHook) {
+	p, err := cachePath()
+	if err != nil {
+		return
+	}
+	dir := filepath.Dir(p)
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return
+	}
+	data, err := json.Marshal(c)
+	if err != nil {
+		return
+	}
+	// 临时文件 + Rename 原子落盘（防并发写入半截 JSON），缓存不含敏感信息 0644 即可
+	f, err := os.CreateTemp(dir, "models-*.tmp")
+	if err != nil {
+		return
+	}
+	tmp := f.Name()
+ h.checkpoint("created")
+	if _, werr := h.write(f,data); werr != nil {
+		_ = f.Close()
+		_ = os.Remove(tmp)
+		return
+	}
+	h.checkpoint("written")
+ _ = f.Chmod(0o644)
+	if cerr := h.close(f); cerr != nil {
+		_ = os.Remove(tmp)
+		return
+	}
+	h.checkpoint("closed")
+ if err := h.rename(tmp, p); err != nil {
+		_ = os.Remove(tmp)
+ } else { h.checkpoint("renamed") }
+}

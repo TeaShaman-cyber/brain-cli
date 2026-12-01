@@ -1,0 +1,19 @@
+test_cache_failure (unittest.loader._FailedTest.test_cache_failure) ... ERROR
+
+======================================================================
+ERROR: test_cache_failure (unittest.loader._FailedTest.test_cache_failure)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_cache_failure
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/exedev/work/brain-cli-qa/qa/concurrency/test_cache_failure.py", line 2, in <module>
+    from cache_failure import generate, expected
+ModuleNotFoundError: No module named 'cache_failure'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

@@ -102,3 +102,10 @@ flock controls pass, unrelated seed preserved. Evidence
 codegraph/evidence/cache-commit-9. Upstream #2 declined, do not reopen
 without real workload evidence. Linux research-only, lock failure,
 deadlines, same-key freshness and portability remain open.
+
+#9 cache failure custody: qa/concurrency/replay_cache_failure.py.
+Five real SIGKILL boundaries, three injected I/O errors, one normal
+control. Seven old / two new valid states, three orphan staging cases,
+nine successful lock-release and recovery controls. Evidence
+codegraph/evidence/cache-failure-9. Process death != power-loss durability.
+No production patch or new upstream report; manual replay only.

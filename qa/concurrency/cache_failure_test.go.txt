@@ -1,0 +1,55 @@
+//go:build linux
+
+package app
+
+import (
+ "fmt"
+ "os"
+ "path/filepath"
+ "syscall"
+ "testing"
+ "time"
+)
+
+type failureHook struct{ kind,phase string }
+func (h *failureHook) checkpoint(phase string){
+ if h.kind=="kill"&&h.phase==phase{
+  fmt.Println("CHECKPOINT",phase)
+  // Parent sends SIGKILL only after observing this barrier.
+  for {time.Sleep(time.Second)}
+ }
+}
+func (h *failureHook) write(f *os.File,data []byte)(int,error){
+ if h.kind=="error"&&h.phase=="write"{
+  n,e:=f.Write(data[:len(data)/2]);if e!=nil{return n,e}
+  fmt.Println("INJECTED write")
+  return n,syscall.EIO
+ }
+ return f.Write(data)
+}
+func (h *failureHook) close(f *os.File)error{
+ e:=f.Close()
+ if e==nil&&h.kind=="error"&&h.phase=="close"{fmt.Println("INJECTED close");return syscall.EIO}
+ return e
+}
+func (h *failureHook) rename(a,b string)error{
+ if h.kind=="error"&&h.phase=="rename"{fmt.Println("INJECTED rename");return syscall.EIO}
+ return os.Rename(a,b)
+}
+func TestResearchCacheFailureChild(t *testing.T){
+ kind:=os.Getenv("RESEARCH_FAILURE_KIND")
+ if kind==""{return}
+ h:=&failureHook{kind,os.Getenv("RESEARCH_FAILURE_PHASE")}
+ p,e:=cachePath();if e!=nil{t.Fatal(e)}
+ f,e:=os.OpenFile(filepath.Join(filepath.Dir(p),"models.lock"),os.O_CREATE|os.O_RDWR,0600)
+ if e!=nil{t.Fatal(e)}
+ defer f.Close()
+ if e=syscall.Flock(int(f.Fd()),syscall.LOCK_EX);e!=nil{t.Fatal(e)}
+ defer syscall.Flock(int(f.Fd()),syscall.LOCK_UN)
+ h.checkpoint("locked")
+ c:=readCache()
+ if c.Entries==nil{t.Fatal("initial cache missing")}
+ c.Entries["new"]=modelsCacheEntry{FetchedAt:time.Unix(2,0).UTC(),Models:[]string{"fixture-new"}}
+ researchWriteCache(c,h)
+ fmt.Println("RETURNED")
+}
