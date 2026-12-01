@@ -1,0 +1,19 @@
+{
+  "rule": {
+    "key": "go:S8208",
+    "name": "HTTP response bodies should be closed to prevent resource leaks",
+    "status": "READY",
+    "type": "BUG",
+    "sysTags": [
+      "http",
+      "resource-leak"
+    ],
+    "impacts": [
+      {
+        "softwareQuality": "RELIABILITY",
+        "severity": "HIGH"
+      }
+    ]
+  },
+  "active_in_core": true
+}

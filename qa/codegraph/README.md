@@ -273,3 +273,47 @@ go test ./cmd -run '^TestResearchDrawExhaustedNames$' -count=1 -v
 Control passes, regression fails with FALSE_SAVE_SUCCESS exit=0 on the
 unmodified source. Synthetic high-collision case using the existing loopback
 gateway and isolated dirs; no real inference or production changes.
+
+## Sonar rule-inspired graph queries (#17)
+
+Source: live SonarCloud API /api/rules/show, organization teashaman-cyber.
+96 Go rules available; 52 active in Sonar way core for this project.
+Selected S8261 (existence check then non-atomic creation), S8208 (HTTP body
+closure), S5445 (unsafe temporary file creation); all active. Metadata and
+profile evidence in evidence/sonar-17. These SQL views are independent
+research adaptations, not ports of proprietary analyzer implementations or
+claims of identical rule semantics.
+
+- S8261-inspired: os.Stat path and os.Rename destination share an SSA
+  instruction definition; a CFG path connects the calls. This extends
+  the existence-check principle to publication via rename. Does not
+  establish feasibility, synchronization absence, or alias equality
+  for separately computed paths. Static ancestor join exposes impact
+  across callers, not interprocedural alias analysis.
+- S8208-inspired: trace HTTP Client.Do response tuple slot 0 to Body field,
+  load and specific Close receiver. Distinguishes direct and deferred
+  closure. A matched Close is evidence, NOT proof all success paths close,
+  and unmatched is review only (helpers/aliases may be unmodeled).
+- S5445-inspired: typed WriteFile first operand comes from SSA string
+  concatenation of a literal .tmp suffix. Review predictable temp paths;
+  not a claim of exploitability. Unique CreateTemp is outside this pattern.
+
+All rules use existing SSA/call/def-use/CFG tables. The actual Go fixture
+test covers 7 source functions, including an unrelated path, a different
+response body, and unique temp allocation. Run:
+    cd qa/codegraph && python3 -B -m unittest test_sonar_rules
+
+Real pinned source: 3 Stat->Rename candidates (2 rollback paths in
+runUpdate requiring separate context review; 1 saveImage); 7/7 direct
+HTTP Do calls match Close on the returned body; 2 fixed suffix writes
+(saveImage, config.Save). Five HTTP closings are deferred, two explicit.
+No leak established. No security exploit claimed for temp paths.
+saveImage parallel test on unmodified source: three runs x 24 saves,
+all return success; mismatches 3,1,2 and duplicate paths 0,1,1;
+sequential controls clean. See #18; different from exhaustion #16.
+Fixture uses synthetic byte payloads, private directories, no model calls.
+
+The previous Sonar main analysis was on 2ddcdbb, not the current source
+75b882f. Its two S4036 findings are historical comparison only; cannot
+infer current Sonar false negatives. No quality profile changes made.
+No production edits or upstream publication.

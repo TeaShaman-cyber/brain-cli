@@ -1,0 +1,24 @@
+{
+  "rule": {
+    "key": "go:S8261",
+    "name": "File existence checks followed by file creation should use atomic operations",
+    "status": "READY",
+    "type": "VULNERABILITY",
+    "sysTags": [
+      "cwe",
+      "race-condition",
+      "toctou"
+    ],
+    "impacts": [
+      {
+        "softwareQuality": "SECURITY",
+        "severity": "MEDIUM"
+      },
+      {
+        "softwareQuality": "RELIABILITY",
+        "severity": "MEDIUM"
+      }
+    ]
+  },
+  "active_in_core": true
+}

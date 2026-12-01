@@ -1,0 +1,18 @@
+{
+  "rule": {
+    "key": "go:S5445",
+    "name": "Insecure temporary file creation methods should not be used",
+    "status": "READY",
+    "type": "VULNERABILITY",
+    "sysTags": [
+      "cwe"
+    ],
+    "impacts": [
+      {
+        "softwareQuality": "SECURITY",
+        "severity": "HIGH"
+      }
+    ]
+  },
+  "active_in_core": true
+}

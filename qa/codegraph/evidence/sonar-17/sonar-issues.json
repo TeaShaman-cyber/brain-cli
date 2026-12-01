@@ -1,0 +1,17 @@
+{
+  "total": 2,
+  "issues": [
+    {
+      "rule": "go:S4036",
+      "component": "TeaShaman-cyber_brain-cli:cmd/update.go",
+      "line": 171,
+      "status": "OPEN"
+    },
+    {
+      "rule": "go:S4036",
+      "component": "TeaShaman-cyber_brain-cli:cmd/update.go",
+      "line": 469,
+      "status": "OPEN"
+    }
+  ]
+}

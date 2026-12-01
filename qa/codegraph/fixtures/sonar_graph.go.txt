@@ -1,0 +1,21 @@
+package fixture
+import ("os"; "path/filepath"; "net/http")
+func checkedRename(dir string) {
+ p:=filepath.Join(dir,"target")
+ if _,err:=os.Stat(p);err!=nil { _=os.Rename(p+".tmp",p) }
+}
+func unrelatedRename(dir string) {
+ p:=filepath.Join(dir,"target"); q:=filepath.Join(dir,"other")
+ if _,err:=os.Stat(p);err!=nil { _=os.Rename(q+".tmp",q) }
+}
+func temporary(dir string) { p:=filepath.Join(dir,"target"); _=os.WriteFile(p+".tmp",nil,0600) }
+func uniqueTemporary(dir string) { f,err:=os.CreateTemp(dir,"tmp-*"); if err==nil {f.Close()} }
+func closeGood(c *http.Client, r *http.Request) {
+ resp,err:=c.Do(r);if err!=nil{return};defer resp.Body.Close()
+}
+func closeMissing(c *http.Client, r *http.Request) {
+ resp,err:=c.Do(r);if err!=nil{return};_ = resp.StatusCode
+}
+func closeOther(c *http.Client, r *http.Request, other *http.Response) {
+ resp,err:=c.Do(r);if err!=nil{return};_ = resp.StatusCode;other.Body.Close()
+}

@@ -1,0 +1,43 @@
+package cmd
+import (
+ "fmt"
+ "io"
+ "os"
+ "sync"
+ "testing"
+)
+func TestResearchParallelImageSave(t *testing.T) {
+ const n=24
+ type result struct { path string; err error; data string }
+ for _,parallel:=range []bool{false,true} {
+  t.Run(fmt.Sprintf("parallel=%t",parallel),func(t *testing.T){
+   t.Chdir(t.TempDir())
+   t.Setenv("TMPDIR",t.TempDir())
+   rows:=make([]result,n)
+   start:=make(chan struct{})
+   var wg sync.WaitGroup
+   save:=func(i int){
+    data:=fmt.Sprintf("fixture-%02d",i)
+    p,e:=saveImage([]byte(data),"image/png",io.Discard)
+    rows[i]=result{p,e,data}
+   }
+   for i:=range rows {
+    if !parallel {save(i);continue}
+    wg.Add(1);go func(i int){defer wg.Done();<-start;save(i)}(i)
+   }
+   close(start);wg.Wait()
+   seen:=map[string]bool{}
+   successes,duplicates,mismatch,failures:=0,0,0,0
+   for _,r:=range rows {
+    if r.err!=nil {failures++;continue}
+    successes++
+    if seen[r.path] {duplicates++};seen[r.path]=true
+    b,e:=os.ReadFile(r.path)
+    if e!=nil || string(b)!=r.data {mismatch++}
+   }
+   t.Logf("success=%d failure=%d duplicate_success_paths=%d mismatched_success_contents=%d",successes,failures,duplicates,mismatch)
+   if duplicates+mismatch>0 {t.Fatal("PARALLEL_SAVE_INVARIANT violated")}
+   if !parallel && failures!=0 {t.Fatal("sequential control failed")}
+  })
+ }
+}
