@@ -43,3 +43,7 @@ python3 -B "$tool_dir/intervals.py" "$out/numeric_projection.jsonl" "$out/interv
 (cd "$tool_dir/.." && ~/.elan/bin/lean SignedBounds.lean) | tee "$out/signed-bounds.txt"
 python3 -B "$tool_dir/interval_flow.py" "$out" "$out/interval-flow"
 (cd "$out" && duckdb -bail codegraph.duckdb < "$tool_dir/interval_flow.sql") | tee "$out/interval-flow-report.txt"
+cmp "$out/field_projection.jsonl" "$out/dependency-dispatch/field_projection.jsonl"
+python3 -B "$tool_dir/field_contracts.py" "$out" "$out/fields"
+python3 -B "$tool_dir/interval_flow.py" "$out" "$out/interval-field-flow" --field-seeds "$out/fields/seeds.json"
+(cd "$out" && duckdb -bail codegraph.duckdb < "$tool_dir/field_contracts.sql") | tee "$out/field-contracts-report.txt"

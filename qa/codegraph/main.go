@@ -353,5 +353,6 @@ func main() {
 	exportProvenance(out, funcs, ids)
 	exportLimitArithmetic(out, funcs, ids, pos)
 	exportNumeric(out, funcs, ids, pos)
+	exportFieldFacts(out, funcs, ids)
 	fmt.Printf("source functions=%d packages=%d\n", len(funcs), len(pkgs))
 }

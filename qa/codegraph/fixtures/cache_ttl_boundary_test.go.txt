@@ -1,0 +1,45 @@
+package cmd
+
+import (
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"strconv"
+	"sync/atomic"
+	"testing"
+)
+
+func TestResearchCacheTTLBoundary(t *testing.T) {
+	if strconv.IntSize != 64 {
+		t.Skip("native amd64 fixture")
+	}
+	for _, seconds := range []int64{60, 9223372036, 9223372037} {
+		t.Run(fmt.Sprint(seconds), func(t *testing.T) {
+			var hits atomic.Int64
+			srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				hits.Add(1)
+				fmt.Fprint(w, `{"data":[{"id":"fixture"}]}`)
+			}))
+			defer srv.Close()
+			writeConfig(t, fmt.Sprintf("base_url: %s/v1\napi_key: fixture\nmodels_cache_ttl_seconds: %d\n", srv.URL, seconds))
+			for i := 0; i < 2; i++ {
+				code, out, stderr := runBrain("models", "--json")
+				var res struct {
+					FromCache bool     `json:"from_cache"`
+					Models    []string `json:"models"`
+				}
+				if code != 0 || json.Unmarshal([]byte(out), &res) != nil || len(res.Models) != 1 || res.Models[0] != "fixture" {
+					t.Fatalf("invalid result %d %s %s", code, out, stderr)
+				}
+				t.Logf("ROW ttl=%d invocation=%d exit=%d from_cache=%t requests=%d", seconds, i+1, code, res.FromCache, hits.Load())
+				if i == 0 && (res.FromCache || hits.Load() != 1) {
+					t.Fatal("cold control")
+				}
+				if i == 1 && (!res.FromCache || hits.Load() != 1) {
+					t.Error("POSITIVE_TTL_EXPIRED_IMMEDIATELY")
+				}
+			}
+		})
+	}
+}

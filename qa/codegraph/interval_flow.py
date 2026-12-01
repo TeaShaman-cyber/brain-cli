@@ -19,7 +19,7 @@ def rows(path):
         return list(csv.DictReader(f))
 
 
-def load_projection(root):
+def load_projection(root,field_seeds=None):
     fs={f['function']:f for f in map(json.loads,(root/'numeric_projection.jsonl').read_text().splitlines())}
     memory={(r['function_id'],r['cell'].rsplit('|',1)[1],int(r['block']),int(r['ordinal']),r['kind'])
             for r in rows(root/'memory_events.csv')}
@@ -64,6 +64,14 @@ def load_projection(root):
                         assert origin==expected,(name,p,v,origin)
                     elif v.startswith('c:'):
                         assert origin=='constant'
+    if field_seeds is not None:
+        for name,seeds in field_seeds.items():
+            f=fs[name]
+            for v,r in seeds.items():
+                n=f['nodes'][v]
+                assert n['op']=='top' and n['block']>=0
+                assert len(r)==2 and r[0]<=r[1] and contains(machine_range(n['bits']),r)
+            f['field_seeds']={v:tuple(r) for v,r in seeds.items()}
     return fs
 
 
@@ -167,7 +175,7 @@ class Analyzer:
                         env[v]=self.call(n,env,stack)
                         if emit:
                             r=env[v];call_results.append(dict(function=name,value=v,block=b,ordinal=n['ordinal'],callee=n['callee'],slot=n['result_slot'],bits=n['bits'],lo=r[0],hi=r[1],status='NARROWER_THAN_TYPE' if r!=tops[v] else 'FULL_TYPE_RANGE'))
-                    else:env[v]=tops[v]
+                    else:env[v]=f.get('field_seeds',{}).get(v,tops[v])
                 elif kind==1:
                     key='mem:'+v
                     if n['kind']=='alloc':env[key]=(0,0)
@@ -247,8 +255,8 @@ class Analyzer:
         return result
 
 
-def run(root,out):
-    analyzer=Analyzer(load_projection(root))
+def run(root,out,field_seeds=None):
+    analyzer=Analyzer(load_projection(root,field_seeds))
     result=analyzer.run()
     out.mkdir()
     for name,rs in result.items():
@@ -264,4 +272,10 @@ def run(root,out):
     print(json.dumps(summary))
 
 
-if __name__=='__main__':run(Path(sys.argv[1]),Path(sys.argv[2]))
+if __name__=='__main__':
+    import argparse
+    p=argparse.ArgumentParser()
+    p.add_argument('root',type=Path);p.add_argument('out',type=Path)
+    p.add_argument('--field-seeds',type=Path)
+    a=p.parse_args()
+    run(a.root,a.out,json.loads(a.field_seeds.read_text()) if a.field_seeds else None)
