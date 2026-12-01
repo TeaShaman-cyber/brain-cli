@@ -1,0 +1,64 @@
+{
+  "labels": [
+    "context_create",
+    "error_construct",
+    "error_inspect",
+    "file_close",
+    "file_metadata",
+    "file_read",
+    "file_remove",
+    "file_rename",
+    "file_write",
+    "http_request",
+    "opaque_external",
+    "process_launch",
+    "unmodeled_local",
+    "unresolved_dispatch"
+  ],
+  "seed_callsites": 1075,
+  "seed_facts": 286,
+  "layers": {
+    "static": {
+      "facts": 566,
+      "worklist_updates": 138,
+      "digest": "60b59fbf734cc68a0842e1a64864cb7ae14c2deb18159fcf949a97932adfa6b3",
+      "counts": {
+        "context_create": 14,
+        "error_construct": 55,
+        "error_inspect": 59,
+        "file_close": 19,
+        "file_metadata": 38,
+        "file_read": 33,
+        "file_remove": 15,
+        "file_rename": 14,
+        "file_write": 12,
+        "http_request": 34,
+        "opaque_external": 195,
+        "process_launch": 4,
+        "unresolved_dispatch": 74
+      },
+      "wolfram": "MATCH"
+    },
+    "possible": {
+      "facts": 599,
+      "worklist_updates": 164,
+      "digest": "a5021859fabe2456e256d3b5cbee57f32df7451319cbfb3a51f844f619bd7a99",
+      "counts": {
+        "context_create": 17,
+        "error_construct": 58,
+        "error_inspect": 65,
+        "file_close": 19,
+        "file_metadata": 48,
+        "file_read": 33,
+        "file_remove": 15,
+        "file_rename": 14,
+        "file_write": 12,
+        "http_request": 40,
+        "opaque_external": 200,
+        "process_launch": 4,
+        "unresolved_dispatch": 74
+      },
+      "wolfram": "MATCH"
+    }
+  }
+}

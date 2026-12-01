@@ -1,0 +1,20 @@
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('effect fixed-point parity PASS') ELSE "error"('effect fixed point mismatch') END │
+│                                                         varchar                                                         │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ effect fixed-point parity PASS                                                                                          │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌────────────────┬───────────────┬───────┬────────┬──────────────────────────────────────────┐
+│      name      │     path      │ line  │  crap  │                 effects                  │
+│    varchar     │    varchar    │ int64 │ double │                varchar[]                 │
+├────────────────┼───────────────┼───────┼────────┼──────────────────────────────────────────┤
+│ runDraw        │ cmd/draw.go   │   168 │  69.87 │ [file_metadata, file_rename, file_write] │
+│ runInit        │ cmd/init.go   │    66 │  47.63 │ [file_metadata, file_rename, file_write] │
+│ runModels      │ cmd/models.go │    54 │  14.08 │ [file_metadata, file_rename, file_write] │
+│ saveImage      │ cmd/draw.go   │   504 │  11.95 │ [file_metadata, file_rename, file_write] │
+│ newModelsCmd$1 │ cmd/models.go │    39 │   NULL │ [file_metadata, file_rename, file_write] │
+│ newConfigCmd$5 │ cmd/config.go │   123 │   NULL │ [file_metadata, file_rename, file_write] │
+│ newDrawCmd$1   │ cmd/draw.go   │   111 │   NULL │ [file_metadata, file_rename, file_write] │
+│ newConfigCmd$3 │ cmd/config.go │    79 │   NULL │ [file_metadata, file_rename, file_write] │
+│ newInitCmd$1   │ cmd/init.go   │    56 │   NULL │ [file_metadata, file_rename, file_write] │
+└────────────────┴───────────────┴───────┴────────┴──────────────────────────────────────────┘
