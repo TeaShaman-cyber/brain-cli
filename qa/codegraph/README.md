@@ -554,3 +554,20 @@ immediately rejected after a nonblocking writer opened without data.
 No API calls. The subprocess fixture has bounded waits and cleans up.
 The experiment establishes a blocking window and its release mechanism,
 not a measured infinite duration. See fixtures/image_fifo.py.
+
+## Unit-step loop invariants (#35)
+
+A separate inductive layer identifies signed SSA phi recurrences with
+constant entries and direct +1 updates on all natural backedges. It uses
+entry dominators, then edge-split dominators in a single iteration (latch
+edges terminate rather than reenter the header). Mandatory pre/post
+numeric guards bound each returning update; the maximum entry/latch cap
+and minimum entry define the header invariant. The increment itself must
+be representable before any post-guard can justify a next header value.
+Other direct +1 uses can use the same invariant only within the dominated
+iteration and with their own exact pre-guards. No iteration limit is used.
+The independent checker reconstructs graph membership and mandatory guard
+edges using reachability cuts rather than the generator's dominator sets.
+Generic arithmetic and finite induction lemmas are checked in LoopBounds.lean;
+this is not a formal proof of the exporter/checker or complete Go semantics.
+Prior abstract witnesses are retained; no new application defect is claimed.
