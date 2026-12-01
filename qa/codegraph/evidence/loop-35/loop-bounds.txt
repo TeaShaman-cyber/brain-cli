@@ -1,0 +1,4 @@
+'LoopBounds.increment_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopBounds.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopBounds.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopBounds.any_iteration_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
