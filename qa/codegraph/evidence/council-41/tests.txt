@@ -1,0 +1,30 @@
+=== RUN   TestResearchCouncilPermutation
+    research_council_contracts_test.go:47: PERMUTATION_CASES=6237
+--- PASS: TestResearchCouncilPermutation (0.00s)
+=== RUN   TestResearchCouncilRotateBoundary
+=== RUN   TestResearchCouncilRotateBoundary/2
+    research_council_contracts_test.go:80: ROW seats=2 serial_boundary_repeats=2 speeches=8
+    research_council_contracts_test.go:82: ROTATE_BACK_TO_BACK
+=== RUN   TestResearchCouncilRotateBoundary/3
+    research_council_contracts_test.go:80: ROW seats=3 serial_boundary_repeats=0 speeches=12
+=== RUN   TestResearchCouncilRotateBoundary/4
+    research_council_contracts_test.go:80: ROW seats=4 serial_boundary_repeats=0 speeches=16
+=== RUN   TestResearchCouncilRotateBoundary/5
+    research_council_contracts_test.go:80: ROW seats=5 serial_boundary_repeats=0 speeches=20
+--- FAIL: TestResearchCouncilRotateBoundary (0.02s)
+    --- FAIL: TestResearchCouncilRotateBoundary/2 (0.01s)
+    --- PASS: TestResearchCouncilRotateBoundary/3 (0.00s)
+    --- PASS: TestResearchCouncilRotateBoundary/4 (0.00s)
+    --- PASS: TestResearchCouncilRotateBoundary/5 (0.01s)
+=== RUN   TestResearchCouncilBlindError
+=== RUN   TestResearchCouncilBlindError/false
+    research_council_contracts_test.go:134: ROW fail=false status=completed identity_in_json=false output={"status":"completed","models":["Model_A","Model_B"],"rounds":2,"rounds_completed":2,"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0},"transcript":[{"round":1,"speaker":"Model_A","ok":true,"content":"neutral","usage":null,"latency_ms":0,"finish_reason":"stop"},{"round":1,"speaker":"Model_B","ok":true,"content":"neutral","usage":null,"latency_ms":0,"finish_reason":"stop"},{"round":2,"speaker":"Model_B","ok":true,"content":"neutral","usage":null,"latency_ms":0,"finish_reason":"stop"},{"round":2,"speaker":"Model_A","ok":true,"content":"neutral","usage":null,"latency_ms":0,"finish_reason":"stop"}],"error":null}
+=== RUN   TestResearchCouncilBlindError/true
+    research_council_contracts_test.go:134: ROW fail=true status=partial identity_in_json=true output={"status":"partial","models":["Model_A","Model_B"],"rounds":2,"rounds_completed":1,"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0},"transcript":[{"round":1,"speaker":"Model_A","ok":true,"content":"neutral","usage":null,"latency_ms":0,"finish_reason":"stop"},{"round":1,"speaker":"Model_B","ok":false,"usage":null,"latency_ms":0,"error":{"code":5,"type":"model_not_found","message":"网关返回 HTTP 404: {\"error\":{\"message\":\"model vendorB/fixture-beta not found\"}}","retryable":false,"upstream_status":404}}],"error":null}
+    research_council_contracts_test.go:136: BLIND_DIAGNOSTIC_IDENTITY
+--- FAIL: TestResearchCouncilBlindError (0.00s)
+    --- PASS: TestResearchCouncilBlindError/false (0.00s)
+    --- FAIL: TestResearchCouncilBlindError/true (0.00s)
+FAIL
+FAIL	github.com/icheer/brain-cli/cmd	0.030s
+FAIL

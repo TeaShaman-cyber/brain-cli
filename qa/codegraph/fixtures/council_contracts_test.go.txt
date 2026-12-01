@@ -1,0 +1,140 @@
+package cmd
+
+import (
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"testing"
+)
+
+func TestResearchCouncilPermutation(t *testing.T) {
+	cases := 0
+	for n := 2; n <= 64; n++ {
+		seats := make([]string, n)
+		pos := make([][]int, n)
+		for i := range pos {
+			pos[i] = make([]int, n)
+		}
+		for r := 1; r <= n; r++ {
+			for _, order := range []string{"fixed", "snake", "rotate"} {
+				row := seatOrder(seats, r, order)
+				if len(row) != n {
+					t.Fatal("length")
+				}
+				seen := make([]bool, n)
+				for p, s := range row {
+					if s < 0 || s >= n || seen[s] {
+						t.Fatalf("invalid permutation %d %d %s %v", n, r, order, row)
+					}
+					seen[s] = true
+					if order == "rotate" {
+						pos[s][p]++
+					}
+				}
+				cases++
+			}
+		}
+		for _, row := range pos {
+			for _, c := range row {
+				if c != 1 {
+					t.Fatal("unbalanced complete rotation")
+				}
+			}
+		}
+	}
+	t.Logf("PERMUTATION_CASES=%d", cases)
+}
+
+func TestResearchCouncilRotateBoundary(t *testing.T) {
+	for _, n := range []int{2, 3, 4, 5} {
+		t.Run(fmt.Sprint(n), func(t *testing.T) {
+			srv, _ := fakeCouncilGateway(t, nil)
+			setupConfig(t, srv.URL+"/v1")
+			names := []string{}
+			for i := 0; i < n; i++ {
+				names = append(names, fmt.Sprintf("seat-%d", i))
+			}
+			code, out, errOut := runBrain("council", "-m", strings.Join(names, ","), "-r", "4", "--order", "rotate", "--json", "fixture")
+			var got struct {
+				Status     string
+				Transcript []struct {
+					Round   int
+					Speaker string
+					OK      bool
+				}
+			}
+			if code != 0 || json.Unmarshal([]byte(out), &got) != nil || got.Status != "completed" || len(got.Transcript) != 4*n {
+				t.Fatalf("invalid result %d %s %s", code, out, errOut)
+			}
+			repeats := 0
+			for i, s := range got.Transcript {
+				if !s.OK {
+					t.Fatal("unexpected failed speech")
+				}
+				if i > 0 && s.Round >= 3 && got.Transcript[i-1].Speaker == s.Speaker {
+					repeats++
+				}
+			}
+			t.Logf("ROW seats=%d serial_boundary_repeats=%d speeches=%d", n, repeats, len(got.Transcript))
+			if repeats != 0 {
+				t.Error("ROTATE_BACK_TO_BACK")
+			}
+		})
+	}
+}
+
+func TestResearchCouncilBlindError(t *testing.T) {
+	for _, fail := range []bool{false, true} {
+		t.Run(fmt.Sprint(fail), func(t *testing.T) {
+			const realA = "vendorA/fixture-alpha"
+			const realB = "vendorB/fixture-beta"
+			srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				var req struct{ Model string }
+				_ = json.NewDecoder(r.Body).Decode(&req)
+				if fail && req.Model == realB {
+					w.WriteHeader(404)
+					_ = json.NewEncoder(w).Encode(map[string]any{"error": map[string]string{"message": "model " + realB + " not found"}})
+					return
+				}
+				w.Header().Set("Content-Type", "text/event-stream")
+				fmt.Fprint(w, "data: {\"choices\":[{\"delta\":{\"content\":\"neutral\"}}]}\n\ndata: {\"choices\":[{\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n")
+			}))
+			defer srv.Close()
+			setupConfig(t, srv.URL+"/v1")
+			code, out, errOut := runBrain("council", "-m", realA+","+realB, "--blind", "--json", "-r", "2", "fixture")
+			var got struct {
+				Status     string
+				Transcript []struct {
+					Speaker string
+					OK      bool
+					Error   *askJSONError
+				}
+			}
+			if code != 0 || json.Unmarshal([]byte(out), &got) != nil {
+				t.Fatalf("invalid result %d %s %s", code, out, errOut)
+			}
+			if !strings.Contains(errOut, "Model_B="+realB) {
+				t.Fatal("missing stderr mapping")
+			}
+			wantStatus, wantCount := "completed", 4
+			if fail {
+				wantStatus, wantCount = "partial", 2
+			}
+			if got.Status != wantStatus || len(got.Transcript) != wantCount {
+				t.Fatalf("bad transcript %s", out)
+			}
+			for _, s := range got.Transcript {
+				if s.Speaker != "Model_A" && s.Speaker != "Model_B" {
+					t.Fatal("unmasked seat")
+				}
+			}
+			leak := strings.Contains(out, realA) || strings.Contains(out, realB)
+			t.Logf("ROW fail=%t status=%s identity_in_json=%t output=%s", fail, got.Status, leak, out)
+			if leak {
+				t.Error("BLIND_DIAGNOSTIC_IDENTITY")
+			}
+		})
+	}
+}
