@@ -66,3 +66,10 @@ Known failures require exact markers; new fix and regression classified
 separately, incomplete runs fail closed. Evidence codegraph/evidence/regression-47.
 Next: integrate older practical arithmetic and resource counterexamples
 without duplicating existing fixtures; then consider hosted CI trigger.
+
+#48 boundary regression extension: 325 rows, 294 PASS/31 KNOWN_FAIL;
+all 195 #47 statuses match. Earlier arithmetic/resource checks integrated;
+74 stdout rows, 18 input arms and native resource checks pass. Timing-
+dependent stress fixtures remain separate. Evidence codegraph/evidence/boundary-48.
+Hosted validation on qa/boundary-regression uses pinned upstream source;
+see qa/regression/README.md.

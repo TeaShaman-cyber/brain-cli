@@ -41,3 +41,18 @@ Self-test:
 ```sh
 (cd qa/regression && python3 -B -m unittest -v test_matrix)
 ```
+
+## Boundary extension (#48)
+
+The current matrix includes 325 named rows (baseline 294 PASS, 31
+KNOWN_FAIL). The original 195 rows remain unchanged; 130 additions reuse
+earlier arithmetic and resource counterexamples, including generated
+integer boundaries, 74 output-matrix rows, 18 input-limit arms and native
+/dev/full and oversized HTTP/PNG controls. Adapted fixtures are in
+qa/regression/fixtures; original research files and receipts are unchanged.
+Some earlier tests express implementation-specific assumptions: a different
+valid fix may require review. The matrix treats a different failure as
+a regression/error, not an expected failure. Timing-dependent stress
+fixtures (FIFO, concurrent image/cache writes, filename exhaustion)
+remain separate. A branch-scoped GitHub Actions workflow verifies the
+exact pinned baseline, not a recurring schedule or default-branch gate.

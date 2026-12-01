@@ -59,4 +59,29 @@ class Classifier(unittest.TestCase):
         self.assertEqual(disposition({'a':'KNOWN_FAIL'}),0)
         self.assertEqual(disposition({'a':'REGRESSION'}),1)
         self.assertEqual(disposition({'a':'ERROR'}),2)
+
+class BoundaryClassifier(unittest.TestCase):
+    def test_native_stdout(self):
+        from matrix import classify_resource
+        raw="--dry-run: control=0 ENOSPC=1 stderr='write failed'\n--json: control=0 ENOSPC=0 stderr=''\ntext: control=0 ENOSPC=1 stderr='write failed'\nrequests=4 false_successes=1\n"
+        self.assertEqual(classify_resource('stdout_failure',raw,1),{'--dry-run':'PASS','--json':'REGRESSION','text':'PASS'})
+        self.assertRaises(ValueError,classify_resource,'stdout_failure',raw,0)
+        self.assertRaises(ValueError,classify_resource,'stdout_failure',raw.replace('text:','--json:'),1)
+    def test_native_bounded(self):
+        from matrix import classify_resource
+        import json
+        rows=[dict(command=c,mode=m,exit=0 if m=='small' else 5) for c in ('models','draw') for m in ('small','large')]
+        raw=lambda: '\n'.join(map(json.dumps,rows))
+        self.assertEqual(set(classify_resource('bounded_response',raw(),0).values()),{'PASS'})
+        rows[1]['exit']=0
+        self.assertEqual(classify_resource('bounded_response',raw(),1)['models/large'],'REGRESSION')
+        rows.pop()
+        self.assertRaises(ValueError,classify_resource,'bounded_response',raw(),1)
+    def test_boundary_plan(self):
+        from matrix import go_plan
+        plan=go_plan()
+        self.assertEqual(plan['cmd']['TestResearchDurationBoundary/timeout-9223372037'],'POSITIVE_TIMEOUT_WRAPPED')
+        self.assertIsNone(plan['cmd']['TestResearchOutputMatrix/ask-json/partial'])
+        self.assertIsNone(plan['cmd']['TestResearchInputLimitBoundary/ask/9223372036854775807'])
+
 if __name__=='__main__':unittest.main()

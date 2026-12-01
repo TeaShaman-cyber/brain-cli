@@ -23,7 +23,7 @@ def classify_go(events, rc, expected):
     runs=collections.Counter()
     ends=collections.defaultdict(list)
     diagnostics=collections.defaultdict(list)
-    allowed_log=('ROW ','EDIT_GRAPH_PARITY=','PERMUTATION_CASES=','STATE_CASES=','CONFIG_CONTROL ','FAILURE_MATRIX_CASES=')
+    allowed_log=('ROW ','EDIT_GRAPH_PARITY=','PERMUTATION_CASES=','STATE_CASES=','CONFIG_CONTROL ','FAILURE_MATRIX_CASES=','transport read error=','ERROR_PRECEDENCE PASS')
     for e in events:
         a,t=e['Action'],e.get('Test','')
         if a=='run':runs[t]+=1
@@ -82,7 +82,54 @@ def go_plan():
     add('TestResearchJSONErrorEnvelope',options,options,'JSON_ENVELOPE_MISSING')
     blind=['/'.join(x) for x in itertools.product(('compare','council'),('success','mixed-named','all-generic'),('false','true'))]
     add('TestResearchBlindMetadata',blind,['compare/mixed-named/true','compare/all-generic/true','council/mixed-named/true'],'BLIND_JSON_IDENTITY')
+    for name in ('TestResearchRetryDateMargin','TestResearchBackoffLoopBounds','TestResearchGeneratedBackoff'):
+        app[name]='SATURATED_HTTP_DATE_BYPASSES_BUDGET_CHECK' if name=='TestResearchRetryDateMargin' else None
+    app['TestResearchGeneratedBackoff/9223372036754775807']=None
+    app['TestResearchGeneratedBackoff/9223372036754775808']='INFEASIBLE_BACKOFF_ADMITTED'
+    for name in ('TestResearchDurationBoundary','TestResearchCacheTTLBoundary','TestResearchGeneratedVersion','TestResearchOversizedHTTPStatus','TestResearchInputLimitBoundary','TestResearchBoundedDecideUpdate','TestResearchUpdateReadError','TestResearchOutputMatrix','TestResearchHumanBytesBounds'):
+        cmd[name]=None
+    for kind,values,bad,marker in (
+        ('timeout',('5','9223372036','9223372037'),'9223372037','POSITIVE_TIMEOUT_WRAPPED'),
+        ('retry-after',('9223372036','9223372037'),'9223372037','RETRY_AFTER_BUDGET_NOT_HONORED')):
+        for value in values:cmd['TestResearchDurationBoundary/'+kind+'-'+value]=marker if value==bad else None
+    add('TestResearchCacheTTLBoundary',['60','9223372036','9223372037'],['9223372037'],'POSITIVE_TTL_EXPIRED_IMMEDIATELY')
+    add('TestResearchGeneratedVersion',['v9223372036854775807.0.0','v9223372036854775808.0.0'],['v9223372036854775808.0.0'],'NEWER_NUMERIC_VERSION_MISORDERED')
+    statuses=['/'.join(x) for x in itertools.product(('models','decide'),('401','429'),('false','true'))]
+    add('TestResearchOversizedHTTPStatus',statuses,[x for x in statuses if x.endswith('/true')],'STATUS_LOST')
+    for mode in ('ask','compare','council','decide','draw','ask-file'):
+        cmd['TestResearchInputLimitBoundary/'+mode]=None
+        add('TestResearchInputLimitBoundary/'+mode,['4096','9223372036854775806','9223372036854775807'],[],None)
+    for mode in ('decide','update'):
+        cmd['TestResearchBoundedDecideUpdate/'+mode]=None
+        add('TestResearchBoundedDecideUpdate/'+mode,['small','exact','oversized'],[],None)
+    add('TestResearchUpdateReadError',['truncated=false','truncated=true'],[],None)
+    modes=('ask-text','ask-json','ask-stream','ask-dry','compare-text','compare-json','compare-dry','council-text','council-json','council-dry','decide-text','decide-json','decide-dry','draw-path','draw-json','draw-dry','models-text','models-json','ping-text','ping-json','config-path','config-get','config-list','update-check')
+    for mode in modes:
+        cmd['TestResearchOutputMatrix/'+mode]=None
+        add('TestResearchOutputMatrix/'+mode,['normal','zero','partial'],[],None)
+    add('TestResearchOutputMatrix',['stderr-control','error-precedence'],[],None)
     return {'internal/app':app,'cmd':cmd}
+
+def classify_resource(name, raw, rc):
+    if name=='bounded_response':
+        rows=[json.loads(line) for line in raw.splitlines()]
+        expected={(c,m) for c in ('models','draw') for m in ('small','large')}
+        ids=[(r['command'],r['mode']) for r in rows]
+        if len(ids)!=len(expected) or set(ids)!=expected:raise ValueError('resource census mismatch')
+        if rc!=int(any(r['mode']=='large' and r['exit']==0 for r in rows)):
+            raise ValueError('resource fixture exit mismatch')
+        return {'/'.join(k):'PASS' if row['exit']==(0 if k[1]=='small' else 5) else 'REGRESSION' for k,row in zip(ids,rows)}
+    if name=='stdout_failure':
+        lines=raw.splitlines()
+        rows=[re.fullmatch(r'(--dry-run|--json|text): control=(\d+) ENOSPC=(\d+) stderr=.*',line) for line in lines[:-1]]
+        if len(rows)!=3 or not all(rows) or {r[1] for r in rows}!={'--dry-run','--json','text'}:
+            raise ValueError('stdout census mismatch')
+        if any(r[2]!='0' for r in rows):raise ValueError('stdout control failure')
+        bad=sum(r[3]=='0' for r in rows)
+        if lines[-1]!=f'requests=4 false_successes={bad}' or rc!=int(bool(bad)):
+            raise ValueError('stdout fixture exit/count mismatch')
+        return {r[1]:'PASS' if r[3]=='1' else 'REGRESSION' for r in rows}
+    raise ValueError('unknown resource fixture')
 
 def python_plan():
     return [
@@ -133,11 +180,28 @@ def main():
             'suggest_cli_test.go.txt':'cmd/research_suggest_cli_test.go',
             'council_contracts_test.go.txt':'cmd/research_council_contracts_test.go',
             'council_state_test.go.txt':'cmd/research_council_state_test.go',
-            'multimodel_failures_test.go.txt':'cmd/research_multimodel_test.go'
+            'multimodel_failures_test.go.txt':'cmd/research_multimodel_test.go',
+            'duration_boundary_test.go.txt':'cmd/research_duration_boundary_test.go',
+            'cache_ttl_boundary_test.go.txt':'cmd/research_cache_ttl_boundary_test.go',
+            'oversized_status_test.go.txt':'cmd/research_oversized_status_test.go',
+            'input_limit_boundary_test.go.txt':'cmd/research_input_limit_boundary_test.go',
+            'bounded_decide_update_test.go.txt':'cmd/research_bounded_decide_update_test.go',
+            'update_read_error_test.go.txt':'cmd/research_update_read_error_test.go',
+            'output_matrix_test.go.txt':'cmd/research_output_matrix_test.go',
+            'retry_date_margin_test.go.txt':'internal/app/research_retry_date_test.go',
+            'backoff_loop_bounds_test.go.txt':'internal/app/research_backoff_loop_test.go',
+            'human_bytes_bounds_test.go.txt':'cmd/research_human_bytes_test.go',
+            'backoff_boundary_test.go.in':'internal/app/research_backoff_boundary_test.go',
+            'version_boundary_test.go.in':'cmd/research_version_boundary_test.go'
         }.items():
             target=source/dst
             if target.exists():raise ValueError('fixture collision '+dst)
-            shutil.copyfile(FIX/f,target)
+            adapted=ROOT/'qa/regression/fixtures'/f
+            template=adapted if adapted.is_file() else FIX/f
+            if f.endswith('.in'):
+                low,high=('9223372036754775807','9223372036754775808') if f.startswith('backoff') else ('9223372036854775807','9223372036854775808')
+                target.write_text(template.read_text().replace('@SAFE@',low).replace('@UNSAFE@',high))
+            else:shutil.copyfile(template,target)
         for pkg,expected in go_plan().items():
             name=pkg.replace('/','-')
             try:
@@ -165,6 +229,15 @@ def main():
                     classified=classify_rows(read_jsonl(log),expected,keys,warnings)
                     results.update({fixture+'/'+k:v for k,v in classified.items()})
                 except (ValueError,OSError,subprocess.TimeoutExpired,KeyError) as e:
+                    results[fixture+'/harness']='ERROR'
+                    (output/(fixture+'.error')).write_text(str(e))
+            for fixture in ('stdout_failure','bounded_response'):
+                try:
+                    log=output/(fixture+'.log')
+                    rc=run_logged([sys.executable,'-B',str(FIX/(fixture+'.py')),str(binary)],source,log,180)
+                    classified=classify_resource(fixture,log.read_text(),rc)
+                    results.update({fixture+'/'+k:v for k,v in classified.items()})
+                except (ValueError,OSError,subprocess.TimeoutExpired,KeyError,IndexError) as e:
                     results[fixture+'/harness']='ERROR'
                     (output/(fixture+'.error')).write_text(str(e))
     summary=dict(provenance=provenance,counts=dict(collections.Counter(results.values())),results=results,exit=disposition(results))

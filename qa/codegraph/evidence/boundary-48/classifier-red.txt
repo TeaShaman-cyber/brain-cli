@@ -1,0 +1,47 @@
+test_boundary_plan (test_matrix.BoundaryClassifier.test_boundary_plan) ... ERROR
+test_native_bounded (test_matrix.BoundaryClassifier.test_native_bounded) ... ERROR
+test_native_stdout (test_matrix.BoundaryClassifier.test_native_stdout) ... ERROR
+test_baseline_hash (test_matrix.Classifier.test_baseline_hash) ... ok
+test_disposition (test_matrix.Classifier.test_disposition) ... ok
+test_duplicate (test_matrix.Classifier.test_duplicate) ... ok
+test_exact_known (test_matrix.Classifier.test_exact_known) ... ok
+test_fixed (test_matrix.Classifier.test_fixed) ... ok
+test_missing_terminal (test_matrix.Classifier.test_missing_terminal) ... ok
+test_parent_extra_failure (test_matrix.Classifier.test_parent_extra_failure) ... ok
+test_race_not_known (test_matrix.Classifier.test_race_not_known) ... ok
+test_rows (test_matrix.Classifier.test_rows) ... ok
+test_rows_missing_duplicate (test_matrix.Classifier.test_rows_missing_duplicate) ... ok
+test_unexpected_case (test_matrix.Classifier.test_unexpected_case) ... ok
+test_unknown_status_fails_closed (test_matrix.Classifier.test_unknown_status_fails_closed) ... ok
+test_wrong_exit (test_matrix.Classifier.test_wrong_exit) ... ok
+test_wrong_failure (test_matrix.Classifier.test_wrong_failure) ... ok
+
+======================================================================
+ERROR: test_boundary_plan (test_matrix.BoundaryClassifier.test_boundary_plan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/exedev/work/brain-cli-qa/qa/regression/test_matrix.py", line 84, in test_boundary_plan
+    self.assertEqual(plan['cmd']['TestResearchDurationBoundary/timeout-9223372037'],'POSITIVE_TIMEOUT_WRAPPED')
+                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'TestResearchDurationBoundary/timeout-9223372037'
+
+======================================================================
+ERROR: test_native_bounded (test_matrix.BoundaryClassifier.test_native_bounded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/exedev/work/brain-cli-qa/qa/regression/test_matrix.py", line 72, in test_native_bounded
+    from matrix import classify_resource
+ImportError: cannot import name 'classify_resource' from 'matrix' (/home/exedev/work/brain-cli-qa/qa/regression/matrix.py)
+
+======================================================================
+ERROR: test_native_stdout (test_matrix.BoundaryClassifier.test_native_stdout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/exedev/work/brain-cli-qa/qa/regression/test_matrix.py", line 66, in test_native_stdout
+    from matrix import classify_resource
+ImportError: cannot import name 'classify_resource' from 'matrix' (/home/exedev/work/brain-cli-qa/qa/regression/matrix.py)
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.003s
+
+FAILED (errors=3)

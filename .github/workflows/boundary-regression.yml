@@ -1,0 +1,50 @@
+name: Practical regression baseline
+on:
+  push:
+    branches: [qa/boundary-regression]
+    paths:
+      - 'qa/regression/**'
+      - 'qa/codegraph/fixtures/**'
+      - '.github/workflows/boundary-regression.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+        with:
+          go-version: '1.27.3'
+          cache: false
+      - name: Fetch exact upstream source
+        run: |
+          git fetch --no-tags --depth=1 https://github.com/icheer/brain-cli.git 26c7465cf189a3cd6437c2a3e7d5ff3b729c6de3
+          test "$(git rev-parse FETCH_HEAD)" = 26c7465cf189a3cd6437c2a3e7d5ff3b729c6de3
+      - name: Classifier self-tests
+        run: cd qa/regression && python3 -B -m unittest -v test_matrix
+      - name: Replay pinned baseline
+        run: python3 -B qa/regression/matrix.py . 26c7465cf189a3cd6437c2a3e7d5ff3b729c6de3 "$RUNNER_TEMP/brain-regression"
+      - name: Compare exact classifications with local receipt
+        run: |
+          python3 -B - <<'PY'
+          import json, os
+          from pathlib import Path
+          local=json.loads(Path('qa/codegraph/evidence/boundary-48/replay/summary.json').read_text())
+          hosted=json.loads((Path(os.environ['RUNNER_TEMP'])/'brain-regression/summary.json').read_text())
+          assert hosted['provenance']['source_commit']==local['provenance']['source_commit']
+          assert hosted['results']==local['results']
+          assert hosted['counts']=={'PASS':294,'KNOWN_FAIL':31}
+          assert hosted['exit']==0
+          print('EXACT_CLASSIFICATION_PARITY',len(hosted['results']))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: practical-regression-${{ github.sha }}
+          path: ${{ runner.temp }}/brain-regression
+          retention-days: 14
+          if-no-files-found: warn
