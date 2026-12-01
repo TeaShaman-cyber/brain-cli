@@ -1,0 +1,4 @@
+replay	Classifier self-tests	2026-12-01T20:22:36.6950275Z Ran 17 tests in 0.003s
+replay	Replay pinned baseline	2026-12-01T20:24:19.8454170Z {"counts": {"KNOWN_FAIL": 31, "PASS": 294}, "exit": 0, "provenance": {"baseline_sha256": {"interrupt-44": "7a221f0a68f9d695c95859e1280a8af4c887e2e04f56a86ea543204eff453683", "mixed-45": "346e3297c14e3fbe618c17d69a6d570941e8908f1ff9b2bf95fb8fd8dc6c37e6", "retry-46": "c797ab1652aca1ff9fe91d64d8b47651974dcc25fc97e0aa9ca97ff5468e3b29"}, "go_version": "go version go1.27.3 linux/amd64", "source_commit": "26c7465cf189a3cd6437c2a3e7d5ff3b729c6de3"}}
+replay	Compare exact classifications with local receipt	2026-12-01T20:24:19.8567547Z ^[[36;1mprint('EXACT_CLASSIFICATION_PARITY',len(hosted['results']))^[[0m
+replay	Compare exact classifications with local receipt	2026-12-01T20:24:19.8948468Z EXACT_CLASSIFICATION_PARITY 325

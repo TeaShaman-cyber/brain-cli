@@ -30,3 +30,9 @@ remain separate research/stress fixtures; they are not represented as
 deterministic regression rows here. No new upstream notification, no
 paid calls. Branch-scoped hosted validation is configured separately;
 it does not establish a scheduled/default-branch gate.
+
+Hosted verification: GitHub Actions run 46736954675 SUCCESS, exact head
+dd524c3f02d286197ce5a23a3ad3a6882fb0aca6. Downloaded named artifact
+and independently compared complete source provenance and all 325
+classifications to local receipt; identical. Raw hosted logs retained.
+No schedule/default-branch promotion.
