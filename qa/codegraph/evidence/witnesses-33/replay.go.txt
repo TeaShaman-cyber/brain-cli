@@ -1,0 +1,3973 @@
+package main
+import ("fmt";"math/big")
+func main(){
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 0")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 0")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 0")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 1")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 1")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 1")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 2")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 2")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 2")}
+}
+{
+a,b:=int64(1),int64(1); got:=a - b
+if int64(got)!=int64(0){panic("wrapped row 3")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="0"{panic("exact row 3")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 3")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a - b
+if int64(got)!=int64(9223372036854775806){panic("wrapped row 4")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775806"{panic("exact row 4")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 4")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 5")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 5")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 5")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 6")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 6")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 6")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 7")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 7")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 7")}
+}
+{
+a,b:=int64(-9223372036854775808),int64(2); got:=a * b
+if int64(got)!=int64(0){panic("wrapped row 8")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-18446744073709551616"{panic("exact row 8")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 8")}
+}
+{
+a,b:=int64(9223372036854775807),int64(2); got:=a * b
+if int64(got)!=int64(-2){panic("wrapped row 9")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="18446744073709551614"{panic("exact row 9")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 9")}
+}
+{
+a,b:=int64(-4611686018427387904),int64(2); got:=a * b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 10")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854775808"{panic("exact row 10")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 10")}
+}
+{
+a,b:=int64(-4611686018427387905),int64(2); got:=a * b
+if int64(got)!=int64(9223372036854775806){panic("wrapped row 11")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854775810"{panic("exact row 11")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 11")}
+}
+{
+a,b:=int64(4611686018427387903),int64(2); got:=a * b
+if int64(got)!=int64(9223372036854775806){panic("wrapped row 12")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775806"{panic("exact row 12")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 12")}
+}
+{
+a,b:=int64(4611686018427387904),int64(2); got:=a * b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 13")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 13")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 13")}
+}
+{
+a,b:=int64(0),int64(1); got:=a + b
+if int64(got)!=int64(1){panic("wrapped row 14")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="1"{panic("exact row 14")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 14")}
+}
+{
+a,b:=int64(2),int64(1); got:=a + b
+if int64(got)!=int64(3){panic("wrapped row 15")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="3"{panic("exact row 15")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 15")}
+}
+{
+a,b:=int64(9223372036854775807),int64(100000000); got:=a + b
+if int64(got)!=int64(-9223372036754775809){panic("wrapped row 16")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036954775807"{panic("exact row 16")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 16")}
+}
+{
+a,b:=int64(9223372036754775807),int64(100000000); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 17")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 17")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 17")}
+}
+{
+a,b:=int64(9223372036754775808),int64(100000000); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 18")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 18")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 18")}
+}
+{
+a,b:=int64(1),int64(1000000000); got:=a * b
+if int64(got)!=int64(1000000000){panic("wrapped row 19")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="1000000000"{panic("exact row 19")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 19")}
+}
+{
+a,b:=int64(2),int64(1000000000); got:=a * b
+if int64(got)!=int64(2000000000){panic("wrapped row 20")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="2000000000"{panic("exact row 20")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 20")}
+}
+{
+a,b:=int64(9223372036854775807),int64(100000000); got:=a + b
+if int64(got)!=int64(-9223372036754775809){panic("wrapped row 21")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036954775807"{panic("exact row 21")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 21")}
+}
+{
+a,b:=int64(9223372036754775807),int64(100000000); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 22")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 22")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 22")}
+}
+{
+a,b:=int64(9223372036754775808),int64(100000000); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 23")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 23")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 23")}
+}
+{
+a,b:=int64(1),int64(1); got:=a + b
+if int64(got)!=int64(2){panic("wrapped row 24")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="2"{panic("exact row 24")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 24")}
+}
+{
+a,b:=int64(2),int64(1); got:=a + b
+if int64(got)!=int64(3){panic("wrapped row 25")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="3"{panic("exact row 25")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 25")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 26")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 26")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 26")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 27")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 27")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 27")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 28")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 28")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 28")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 29")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 29")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 29")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 30")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 30")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 30")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 31")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 31")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 31")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 32")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 32")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 32")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 33")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 33")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 33")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 34")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 34")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 34")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 35")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 35")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 35")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 36")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 36")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 36")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 37")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 37")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 37")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 38")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 38")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 38")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 39")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 39")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 39")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 40")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 40")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 40")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 41")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 41")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 41")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 42")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 42")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 42")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 43")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 43")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 43")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 44")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 44")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 44")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 45")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 45")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 45")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 46")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 46")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 46")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 47")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 47")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 47")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 48")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 48")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 48")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 49")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 49")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 49")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 50")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 50")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 50")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 51")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 51")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 51")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 52")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 52")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 52")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 53")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 53")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 53")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 54")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 54")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 54")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 55")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 55")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 55")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 56")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 56")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 56")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 57")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 57")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 57")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 58")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 58")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 58")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 59")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 59")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 59")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 60")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 60")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 60")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 61")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 61")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 61")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 62")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 62")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 62")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 63")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 63")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 63")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 64")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 64")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 64")}
+}
+{
+a,b:=int64(1),int64(9223372036854775807); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 65")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 65")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 65")}
+}
+{
+a,b:=int64(1),int64(9223372036854775806); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 66")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 66")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 66")}
+}
+{
+a,b:=int64(1),int64(9223372036854775807); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 67")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 67")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 67")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 68")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 68")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 68")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 69")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 69")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 69")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 70")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 70")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 70")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 71")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 71")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 71")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 72")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 72")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 72")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 73")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 73")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 73")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 74")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 74")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 74")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 75")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 75")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 75")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 76")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 76")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 76")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 77")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 77")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 77")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 78")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 78")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 78")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 79")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 79")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 79")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 80")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 80")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 80")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 81")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 81")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 81")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 82")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 82")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 82")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 83")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 83")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 83")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 84")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 84")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 84")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 85")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 85")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 85")}
+}
+{
+a,b:=int64(-9223372036854775808),int64(10); got:=a * b
+if int64(got)!=int64(0){panic("wrapped row 86")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-92233720368547758080"{panic("exact row 86")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 86")}
+}
+{
+a,b:=int64(9223372036854775807),int64(10); got:=a * b
+if int64(got)!=int64(-10){panic("wrapped row 87")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="92233720368547758070"{panic("exact row 87")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 87")}
+}
+{
+a,b:=int64(-922337203685477580),int64(10); got:=a * b
+if int64(got)!=int64(-9223372036854775800){panic("wrapped row 88")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854775800"{panic("exact row 88")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 88")}
+}
+{
+a,b:=int64(-922337203685477581),int64(10); got:=a * b
+if int64(got)!=int64(9223372036854775806){panic("wrapped row 89")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854775810"{panic("exact row 89")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 89")}
+}
+{
+a,b:=int64(922337203685477580),int64(10); got:=a * b
+if int64(got)!=int64(9223372036854775800){panic("wrapped row 90")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775800"{panic("exact row 90")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 90")}
+}
+{
+a,b:=int64(922337203685477581),int64(10); got:=a * b
+if int64(got)!=int64(-9223372036854775806){panic("wrapped row 91")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775810"{panic("exact row 91")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 91")}
+}
+{
+a,b:=int32(48),int32(48); got:=a - b
+if int64(got)!=int64(0){panic("wrapped row 92")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="0"{panic("exact row 92")}
+overflow:=z.Cmp(big.NewInt(-2147483648))<0||z.Cmp(big.NewInt(2147483647))>0
+if overflow!=false{panic("overflow row 92")}
+}
+{
+a,b:=int32(57),int32(48); got:=a - b
+if int64(got)!=int64(9){panic("wrapped row 93")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9"{panic("exact row 93")}
+overflow:=z.Cmp(big.NewInt(-2147483648))<0||z.Cmp(big.NewInt(2147483647))>0
+if overflow!=false{panic("overflow row 93")}
+}
+{
+a,b:=int64(9223372036854775807),int64(9); got:=a + b
+if int64(got)!=int64(-9223372036854775800){panic("wrapped row 94")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775816"{panic("exact row 94")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 94")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 95")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 95")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 95")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 96")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 96")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 96")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 97")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 97")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 97")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 98")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 98")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 98")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 99")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 99")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 99")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 100")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 100")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 100")}
+}
+{
+a,b:=int64(0),int64(1); got:=a + b
+if int64(got)!=int64(1){panic("wrapped row 101")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="1"{panic("exact row 101")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 101")}
+}
+{
+a,b:=int64(2),int64(1); got:=a + b
+if int64(got)!=int64(3){panic("wrapped row 102")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="3"{panic("exact row 102")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 102")}
+}
+{
+a,b:=int64(1),int64(1000000000); got:=a * b
+if int64(got)!=int64(1000000000){panic("wrapped row 103")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="1000000000"{panic("exact row 103")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 103")}
+}
+{
+a,b:=int64(2),int64(1000000000); got:=a * b
+if int64(got)!=int64(2000000000){panic("wrapped row 104")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="2000000000"{panic("exact row 104")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 104")}
+}
+{
+a,b:=int64(0),int64(1); got:=a + b
+if int64(got)!=int64(1){panic("wrapped row 105")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="1"{panic("exact row 105")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 105")}
+}
+{
+a,b:=int64(2),int64(1); got:=a + b
+if int64(got)!=int64(3){panic("wrapped row 106")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="3"{panic("exact row 106")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 106")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 107")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 107")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 107")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 108")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 108")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 108")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 109")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 109")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 109")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 110")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 110")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 110")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 111")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 111")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 111")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 112")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 112")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 112")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 113")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 113")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 113")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 114")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 114")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 114")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 115")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 115")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 115")}
+}
+{
+a,b:=int64(9223372036854775807),int64(9223372036854775807); got:=a + b
+if int64(got)!=int64(-2){panic("wrapped row 116")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="18446744073709551614"{panic("exact row 116")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 116")}
+}
+{
+a,b:=int64(9223372036854775807),int64(9223372036854775807); got:=a + b
+if int64(got)!=int64(-2){panic("wrapped row 117")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="18446744073709551614"{panic("exact row 117")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 117")}
+}
+{
+a,b:=int64(-9223372036854775808),int64(1); got:=a - b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 118")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854775809"{panic("exact row 118")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 118")}
+}
+{
+a,b:=int64(-9223372036854775807),int64(1); got:=a - b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 119")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854775808"{panic("exact row 119")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 119")}
+}
+{
+a,b:=int64(-9223372036854775808),int64(1); got:=a - b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 120")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854775809"{panic("exact row 120")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 120")}
+}
+{
+a,b:=int64(9223372036854775807),int64(9223372036854775807); got:=a + b
+if int64(got)!=int64(-2){panic("wrapped row 121")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="18446744073709551614"{panic("exact row 121")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 121")}
+}
+{
+a,b:=int64(9223372036854775807),int64(9223372036854775807); got:=a + b
+if int64(got)!=int64(-2){panic("wrapped row 122")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="18446744073709551614"{panic("exact row 122")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 122")}
+}
+{
+a,b:=int64(-9223372036854775808),int64(1); got:=a - b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 123")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854775809"{panic("exact row 123")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 123")}
+}
+{
+a,b:=int64(-9223372036854775807),int64(1); got:=a - b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 124")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854775808"{panic("exact row 124")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 124")}
+}
+{
+a,b:=int64(-9223372036854775808),int64(1); got:=a - b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 125")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854775809"{panic("exact row 125")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 125")}
+}
+{
+a,b:=int64(-9223372036854775808),int64(1024); got:=a * b
+if int64(got)!=int64(0){panic("wrapped row 126")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9444732965739290427392"{panic("exact row 126")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 126")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1024); got:=a * b
+if int64(got)!=int64(-1024){panic("wrapped row 127")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9444732965739290426368"{panic("exact row 127")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 127")}
+}
+{
+a,b:=int64(-9007199254740992),int64(1024); got:=a * b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 128")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854775808"{panic("exact row 128")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 128")}
+}
+{
+a,b:=int64(-9007199254740993),int64(1024); got:=a * b
+if int64(got)!=int64(9223372036854774784){panic("wrapped row 129")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854776832"{panic("exact row 129")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 129")}
+}
+{
+a,b:=int64(9007199254740991),int64(1024); got:=a * b
+if int64(got)!=int64(9223372036854774784){panic("wrapped row 130")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854774784"{panic("exact row 130")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 130")}
+}
+{
+a,b:=int64(9007199254740992),int64(1024); got:=a * b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 131")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 131")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 131")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 132")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 132")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 132")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 133")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 133")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 133")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 134")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 134")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 134")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 135")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 135")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 135")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 136")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 136")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 136")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 137")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 137")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 137")}
+}
+{
+a,b:=int64(0),int64(40); got:=a - b
+if int64(got)!=int64(-40){panic("wrapped row 138")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-40"{panic("exact row 138")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 138")}
+}
+{
+a,b:=int64(9223372036854775807),int64(40); got:=a - b
+if int64(got)!=int64(9223372036854775767){panic("wrapped row 139")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775767"{panic("exact row 139")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 139")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 140")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 140")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 140")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 141")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 141")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 141")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 142")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 142")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 142")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 143")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 143")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 143")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 144")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 144")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 144")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 145")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 145")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 145")}
+}
+{
+a,b:=int64(0),int64(4); got:=a - b
+if int64(got)!=int64(-4){panic("wrapped row 146")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-4"{panic("exact row 146")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 146")}
+}
+{
+a,b:=int64(9223372036854775807),int64(4); got:=a - b
+if int64(got)!=int64(9223372036854775803){panic("wrapped row 147")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775803"{panic("exact row 147")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 147")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 148")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 148")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 148")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 149")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 149")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 149")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 150")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 150")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 150")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 151")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 151")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 151")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 152")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 152")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 152")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 153")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 153")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 153")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 154")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 154")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 154")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 155")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 155")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 155")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 156")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 156")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 156")}
+}
+{
+a,b:=int64(1),int64(1); got:=a - b
+if int64(got)!=int64(0){panic("wrapped row 157")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="0"{panic("exact row 157")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 157")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a - b
+if int64(got)!=int64(9223372036854775806){panic("wrapped row 158")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775806"{panic("exact row 158")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 158")}
+}
+{
+a,b:=int64(-9223372036854775808),int64(1000000000); got:=a * b
+if int64(got)!=int64(0){panic("wrapped row 159")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854775808000000000"{panic("exact row 159")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 159")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1000000000); got:=a * b
+if int64(got)!=int64(-1000000000){panic("wrapped row 160")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807000000000"{panic("exact row 160")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 160")}
+}
+{
+a,b:=int64(-9223372036),int64(1000000000); got:=a * b
+if int64(got)!=int64(-9223372036000000000){panic("wrapped row 161")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036000000000"{panic("exact row 161")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 161")}
+}
+{
+a,b:=int64(-9223372037),int64(1000000000); got:=a * b
+if int64(got)!=int64(9223372036709551616){panic("wrapped row 162")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372037000000000"{panic("exact row 162")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 162")}
+}
+{
+a,b:=int64(9223372036),int64(1000000000); got:=a * b
+if int64(got)!=int64(9223372036000000000){panic("wrapped row 163")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036000000000"{panic("exact row 163")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 163")}
+}
+{
+a,b:=int64(9223372037),int64(1000000000); got:=a * b
+if int64(got)!=int64(-9223372036709551616){panic("wrapped row 164")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372037000000000"{panic("exact row 164")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 164")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 165")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 165")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 165")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 166")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 166")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 166")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 167")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 167")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 167")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 168")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 168")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 168")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 169")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 169")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 169")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 170")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 170")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 170")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 171")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 171")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 171")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 172")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 172")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 172")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 173")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 173")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 173")}
+}
+{
+a,b:=int64(0),int64(96); got:=a - b
+if int64(got)!=int64(-96){panic("wrapped row 174")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-96"{panic("exact row 174")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 174")}
+}
+{
+a,b:=int64(9223372036854775807),int64(96); got:=a - b
+if int64(got)!=int64(9223372036854775711){panic("wrapped row 175")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775711"{panic("exact row 175")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 175")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 176")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 176")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 176")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 177")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 177")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 177")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 178")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 178")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 178")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 179")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 179")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 179")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 180")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 180")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 180")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 181")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 181")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 181")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1000000000); got:=a * b
+if int64(got)!=int64(-1000000000){panic("wrapped row 182")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807000000000"{panic("exact row 182")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 182")}
+}
+{
+a,b:=int64(9223372036),int64(1000000000); got:=a * b
+if int64(got)!=int64(9223372036000000000){panic("wrapped row 183")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036000000000"{panic("exact row 183")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 183")}
+}
+{
+a,b:=int64(9223372037),int64(1000000000); got:=a * b
+if int64(got)!=int64(-9223372036709551616){panic("wrapped row 184")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372037000000000"{panic("exact row 184")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 184")}
+}
+{
+a,b:=int64(9223372036854775807),int64(9223372036854775807); got:=a + b
+if int64(got)!=int64(-2){panic("wrapped row 185")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="18446744073709551614"{panic("exact row 185")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 185")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 186")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 186")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 186")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 187")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 187")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 187")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 188")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 188")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 188")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1000000000); got:=a * b
+if int64(got)!=int64(-1000000000){panic("wrapped row 189")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807000000000"{panic("exact row 189")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 189")}
+}
+{
+a,b:=int64(9223372036),int64(1000000000); got:=a * b
+if int64(got)!=int64(9223372036000000000){panic("wrapped row 190")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036000000000"{panic("exact row 190")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 190")}
+}
+{
+a,b:=int64(9223372037),int64(1000000000); got:=a * b
+if int64(got)!=int64(-9223372036709551616){panic("wrapped row 191")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372037000000000"{panic("exact row 191")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 191")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 192")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 192")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 192")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 193")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 193")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 193")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 194")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 194")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 194")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 195")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 195")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 195")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 196")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 196")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 196")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 197")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 197")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 197")}
+}
+{
+a,b:=int64(65),int64(9223372036854775807); got:=a + b
+if int64(got)!=int64(-9223372036854775744){panic("wrapped row 198")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775872"{panic("exact row 198")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 198")}
+}
+{
+a,b:=int64(65),int64(9223372036854775742); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 199")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 199")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 199")}
+}
+{
+a,b:=int64(65),int64(9223372036854775743); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 200")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 200")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 200")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 201")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 201")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 201")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 202")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 202")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 202")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 203")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 203")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 203")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 204")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 204")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 204")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 205")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 205")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 205")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 206")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 206")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 206")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 207")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 207")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 207")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 208")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 208")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 208")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 209")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 209")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 209")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 210")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 210")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 210")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 211")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 211")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 211")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 212")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 212")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 212")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 213")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 213")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 213")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 214")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 214")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 214")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 215")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 215")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 215")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 216")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 216")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 216")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 217")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 217")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 217")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 218")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 218")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 218")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 219")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 219")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 219")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 220")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 220")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 220")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 221")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 221")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 221")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 222")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 222")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 222")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 223")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 223")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 223")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 224")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 224")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 224")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 225")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 225")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 225")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 226")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 226")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 226")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 227")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 227")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 227")}
+}
+{
+a,b:=int64(65),int64(9223372036854775807); got:=a + b
+if int64(got)!=int64(-9223372036854775744){panic("wrapped row 228")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775872"{panic("exact row 228")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 228")}
+}
+{
+a,b:=int64(65),int64(9223372036854775742); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 229")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 229")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 229")}
+}
+{
+a,b:=int64(65),int64(9223372036854775743); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 230")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 230")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 230")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 231")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 231")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 231")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 232")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 232")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 232")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 233")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 233")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 233")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 234")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 234")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 234")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 235")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 235")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 235")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 236")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 236")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 236")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 237")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 237")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 237")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 238")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 238")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 238")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 239")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 239")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 239")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 240")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 240")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 240")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 241")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 241")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 241")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 242")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 242")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 242")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1000000000); got:=a * b
+if int64(got)!=int64(-1000000000){panic("wrapped row 243")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807000000000"{panic("exact row 243")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 243")}
+}
+{
+a,b:=int64(9223372036),int64(1000000000); got:=a * b
+if int64(got)!=int64(9223372036000000000){panic("wrapped row 244")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036000000000"{panic("exact row 244")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 244")}
+}
+{
+a,b:=int64(9223372037),int64(1000000000); got:=a * b
+if int64(got)!=int64(-9223372036709551616){panic("wrapped row 245")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372037000000000"{panic("exact row 245")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 245")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 246")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 246")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 246")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 247")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 247")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 247")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 248")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 248")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 248")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 249")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 249")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 249")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 250")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 250")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 250")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 251")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 251")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 251")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 252")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 252")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 252")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 253")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 253")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 253")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 254")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 254")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 254")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 255")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 255")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 255")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 256")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 256")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 256")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 257")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 257")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 257")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 258")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 258")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 258")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 259")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 259")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 259")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 260")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 260")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 260")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 261")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 261")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 261")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 262")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 262")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 262")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 263")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 263")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 263")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 264")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 264")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 264")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 265")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 265")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 265")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 266")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 266")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 266")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 267")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 267")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 267")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 268")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 268")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 268")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 269")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 269")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 269")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 270")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 270")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 270")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 271")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 271")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 271")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 272")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 272")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 272")}
+}
+{
+a,b:=int64(-9223372036854775808),int64(-9223372036854775808); got:=a + b
+if int64(got)!=int64(0){panic("wrapped row 273")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-18446744073709551616"{panic("exact row 273")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 273")}
+}
+{
+a,b:=int64(9223372036854775807),int64(9223372036854775807); got:=a + b
+if int64(got)!=int64(-2){panic("wrapped row 274")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="18446744073709551614"{panic("exact row 274")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 274")}
+}
+{
+a,b:=int64(-9223372036854775808),int64(-9223372036854775808); got:=a + b
+if int64(got)!=int64(0){panic("wrapped row 275")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-18446744073709551616"{panic("exact row 275")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 275")}
+}
+{
+a,b:=int64(9223372036854775807),int64(9223372036854775807); got:=a + b
+if int64(got)!=int64(-2){panic("wrapped row 276")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="18446744073709551614"{panic("exact row 276")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 276")}
+}
+{
+a,b:=int64(-9223372036854775808),int64(-9223372036854775808); got:=a + b
+if int64(got)!=int64(0){panic("wrapped row 277")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-18446744073709551616"{panic("exact row 277")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 277")}
+}
+{
+a,b:=int64(9223372036854775807),int64(9223372036854775807); got:=a + b
+if int64(got)!=int64(-2){panic("wrapped row 278")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="18446744073709551614"{panic("exact row 278")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 278")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 279")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 279")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 279")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 280")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 280")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 280")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 281")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 281")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 281")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 282")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 282")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 282")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 283")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 283")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 283")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 284")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 284")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 284")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 285")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 285")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 285")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 286")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 286")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 286")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 287")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 287")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 287")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 288")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 288")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 288")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 289")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 289")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 289")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 290")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 290")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 290")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 291")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 291")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 291")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 292")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 292")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 292")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 293")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 293")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 293")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 294")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 294")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 294")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 295")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 295")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 295")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 296")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 296")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 296")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 297")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 297")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 297")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 298")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 298")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 298")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 299")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 299")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 299")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1000000000); got:=a * b
+if int64(got)!=int64(-1000000000){panic("wrapped row 300")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807000000000"{panic("exact row 300")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 300")}
+}
+{
+a,b:=int64(9223372036),int64(1000000000); got:=a * b
+if int64(got)!=int64(9223372036000000000){panic("wrapped row 301")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036000000000"{panic("exact row 301")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 301")}
+}
+{
+a,b:=int64(9223372037),int64(1000000000); got:=a * b
+if int64(got)!=int64(-9223372036709551616){panic("wrapped row 302")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372037000000000"{panic("exact row 302")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 302")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1000000000); got:=a * b
+if int64(got)!=int64(-1000000000){panic("wrapped row 303")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807000000000"{panic("exact row 303")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 303")}
+}
+{
+a,b:=int64(9223372036),int64(1000000000); got:=a * b
+if int64(got)!=int64(9223372036000000000){panic("wrapped row 304")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036000000000"{panic("exact row 304")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 304")}
+}
+{
+a,b:=int64(9223372037),int64(1000000000); got:=a * b
+if int64(got)!=int64(-9223372036709551616){panic("wrapped row 305")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372037000000000"{panic("exact row 305")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 305")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 306")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 306")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 306")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 307")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 307")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 307")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 308")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 308")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 308")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 309")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 309")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 309")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 310")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 310")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 310")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 311")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 311")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 311")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1000000000); got:=a * b
+if int64(got)!=int64(-1000000000){panic("wrapped row 312")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807000000000"{panic("exact row 312")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 312")}
+}
+{
+a,b:=int64(9223372036),int64(1000000000); got:=a * b
+if int64(got)!=int64(9223372036000000000){panic("wrapped row 313")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036000000000"{panic("exact row 313")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 313")}
+}
+{
+a,b:=int64(9223372037),int64(1000000000); got:=a * b
+if int64(got)!=int64(-9223372036709551616){panic("wrapped row 314")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372037000000000"{panic("exact row 314")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 314")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1000000000); got:=a * b
+if int64(got)!=int64(-1000000000){panic("wrapped row 315")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807000000000"{panic("exact row 315")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 315")}
+}
+{
+a,b:=int64(9223372036),int64(1000000000); got:=a * b
+if int64(got)!=int64(9223372036000000000){panic("wrapped row 316")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036000000000"{panic("exact row 316")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 316")}
+}
+{
+a,b:=int64(9223372037),int64(1000000000); got:=a * b
+if int64(got)!=int64(-9223372036709551616){panic("wrapped row 317")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372037000000000"{panic("exact row 317")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 317")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 318")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 318")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 318")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 319")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 319")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 319")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 320")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 320")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 320")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1000000000); got:=a * b
+if int64(got)!=int64(-1000000000){panic("wrapped row 321")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807000000000"{panic("exact row 321")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 321")}
+}
+{
+a,b:=int64(9223372036),int64(1000000000); got:=a * b
+if int64(got)!=int64(9223372036000000000){panic("wrapped row 322")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036000000000"{panic("exact row 322")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 322")}
+}
+{
+a,b:=int64(9223372037),int64(1000000000); got:=a * b
+if int64(got)!=int64(-9223372036709551616){panic("wrapped row 323")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372037000000000"{panic("exact row 323")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 323")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 324")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 324")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 324")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 325")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 325")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 325")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 326")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 326")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 326")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 327")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 327")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 327")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 328")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 328")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 328")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 329")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 329")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 329")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 330")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 330")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 330")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 331")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 331")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 331")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 332")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 332")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 332")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 333")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 333")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 333")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 334")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 334")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 334")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 335")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 335")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 335")}
+}
+{
+a,b:=int64(-9223372036854775808),int64(1000000000); got:=a * b
+if int64(got)!=int64(0){panic("wrapped row 336")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854775808000000000"{panic("exact row 336")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 336")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1000000000); got:=a * b
+if int64(got)!=int64(-1000000000){panic("wrapped row 337")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807000000000"{panic("exact row 337")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 337")}
+}
+{
+a,b:=int64(-9223372036),int64(1000000000); got:=a * b
+if int64(got)!=int64(-9223372036000000000){panic("wrapped row 338")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036000000000"{panic("exact row 338")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 338")}
+}
+{
+a,b:=int64(-9223372037),int64(1000000000); got:=a * b
+if int64(got)!=int64(9223372036709551616){panic("wrapped row 339")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372037000000000"{panic("exact row 339")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 339")}
+}
+{
+a,b:=int64(9223372036),int64(1000000000); got:=a * b
+if int64(got)!=int64(9223372036000000000){panic("wrapped row 340")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036000000000"{panic("exact row 340")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 340")}
+}
+{
+a,b:=int64(9223372037),int64(1000000000); got:=a * b
+if int64(got)!=int64(-9223372036709551616){panic("wrapped row 341")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372037000000000"{panic("exact row 341")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 341")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 342")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 342")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 342")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 343")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 343")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 343")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 344")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 344")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 344")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 345")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 345")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 345")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 346")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 346")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 346")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 347")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 347")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 347")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 348")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 348")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 348")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 349")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 349")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 349")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 350")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 350")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 350")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 351")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 351")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 351")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 352")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 352")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 352")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 353")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 353")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 353")}
+}
+{
+a,b:=int64(-9223372036854775808),int64(1); got:=a - b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 354")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854775809"{panic("exact row 354")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 354")}
+}
+{
+a,b:=int64(-9223372036854775807),int64(1); got:=a - b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 355")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854775808"{panic("exact row 355")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 355")}
+}
+{
+a,b:=int64(-9223372036854775808),int64(1); got:=a - b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 356")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854775809"{panic("exact row 356")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 356")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 357")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 357")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 357")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 358")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 358")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 358")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 359")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 359")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 359")}
+}
+{
+a,b:=int64(-9223372036854775808),int64(-9223372036854775808); got:=a + b
+if int64(got)!=int64(0){panic("wrapped row 360")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-18446744073709551616"{panic("exact row 360")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 360")}
+}
+{
+a,b:=int64(9223372036854775807),int64(9223372036854775807); got:=a + b
+if int64(got)!=int64(-2){panic("wrapped row 361")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="18446744073709551614"{panic("exact row 361")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 361")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 362")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 362")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 362")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 363")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 363")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 363")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 364")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 364")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 364")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 365")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 365")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 365")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 366")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 366")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 366")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 367")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 367")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 367")}
+}
+{
+a,b:=int64(0),int64(1); got:=a - b
+if int64(got)!=int64(-1){panic("wrapped row 368")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-1"{panic("exact row 368")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 368")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a - b
+if int64(got)!=int64(9223372036854775806){panic("wrapped row 369")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775806"{panic("exact row 369")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 369")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 370")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 370")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 370")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 371")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 371")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 371")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 372")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 372")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 372")}
+}
+{
+a,b:=int64(-9223372036854775808),int64(1); got:=a - b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 373")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854775809"{panic("exact row 373")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 373")}
+}
+{
+a,b:=int64(-9223372036854775807),int64(1); got:=a - b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 374")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854775808"{panic("exact row 374")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 374")}
+}
+{
+a,b:=int64(-9223372036854775808),int64(1); got:=a - b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 375")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854775809"{panic("exact row 375")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 375")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 376")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 376")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 376")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 377")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 377")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 377")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 378")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 378")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 378")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 379")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 379")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 379")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 380")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 380")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 380")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 381")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 381")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 381")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 382")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 382")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 382")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 383")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 383")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 383")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 384")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 384")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 384")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 385")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 385")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 385")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 386")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 386")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 386")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 387")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 387")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 387")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 388")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 388")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 388")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 389")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 389")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 389")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 390")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 390")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 390")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 391")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 391")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 391")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 392")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 392")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 392")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 393")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 393")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 393")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 394")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 394")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 394")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 395")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 395")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 395")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 396")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 396")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 396")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 397")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 397")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 397")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 398")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 398")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 398")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 399")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 399")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 399")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 400")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 400")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 400")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 401")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 401")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 401")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 402")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 402")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 402")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 403")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 403")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 403")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 404")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 404")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 404")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 405")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 405")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 405")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 406")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 406")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 406")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 407")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 407")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 407")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 408")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 408")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 408")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 409")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 409")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 409")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 410")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 410")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 410")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 411")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 411")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 411")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 412")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 412")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 412")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 413")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 413")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 413")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 414")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 414")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 414")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 415")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 415")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 415")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 416")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 416")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 416")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 417")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 417")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 417")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 418")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 418")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 418")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 419")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 419")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 419")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 420")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 420")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 420")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 421")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 421")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 421")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 422")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 422")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 422")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 423")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 423")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 423")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 424")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 424")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 424")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 425")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 425")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 425")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 426")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 426")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 426")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 427")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 427")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 427")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 428")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 428")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 428")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 429")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 429")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 429")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 430")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 430")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 430")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 431")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 431")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 431")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 432")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 432")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 432")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 433")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 433")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 433")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 434")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 434")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 434")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 435")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 435")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 435")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 436")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 436")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 436")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 437")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 437")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 437")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 438")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 438")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 438")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 439")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 439")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 439")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 440")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 440")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 440")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 441")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 441")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 441")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 442")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 442")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 442")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 443")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 443")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 443")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 444")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 444")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 444")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 445")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 445")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 445")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 446")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 446")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 446")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 447")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 447")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 447")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 448")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 448")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 448")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 449")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 449")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 449")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 450")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 450")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 450")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 451")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 451")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 451")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 452")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 452")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 452")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 453")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 453")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 453")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 454")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 454")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 454")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 455")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 455")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 455")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 456")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 456")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 456")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 457")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 457")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 457")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 458")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 458")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 458")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 459")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 459")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 459")}
+}
+{
+a,b:=int64(-9223372036854775808),int64(1); got:=a - b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 460")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854775809"{panic("exact row 460")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 460")}
+}
+{
+a,b:=int64(-9223372036854775807),int64(1); got:=a - b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 461")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854775808"{panic("exact row 461")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 461")}
+}
+{
+a,b:=int64(-9223372036854775808),int64(1); got:=a - b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 462")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854775809"{panic("exact row 462")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 462")}
+}
+{
+a,b:=int64(-9223372036854775808),int64(1); got:=a - b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 463")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854775809"{panic("exact row 463")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 463")}
+}
+{
+a,b:=int64(-9223372036854775807),int64(1); got:=a - b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 464")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854775808"{panic("exact row 464")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 464")}
+}
+{
+a,b:=int64(-9223372036854775808),int64(1); got:=a - b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 465")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854775809"{panic("exact row 465")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 465")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 466")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 466")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 466")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 467")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 467")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 467")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 468")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 468")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 468")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 469")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 469")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 469")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 470")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 470")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 470")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 471")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 471")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 471")}
+}
+{
+a,b:=int64(-9223372036854775808),int64(1); got:=a - b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 472")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854775809"{panic("exact row 472")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 472")}
+}
+{
+a,b:=int64(-9223372036854775807),int64(1); got:=a - b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 473")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854775808"{panic("exact row 473")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 473")}
+}
+{
+a,b:=int64(-9223372036854775808),int64(1); got:=a - b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 474")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854775809"{panic("exact row 474")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 474")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 475")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 475")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 475")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 476")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 476")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 476")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 477")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 477")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 477")}
+}
+{
+a,b:=int64(-9223372036854775808),int64(1); got:=a - b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 478")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854775809"{panic("exact row 478")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 478")}
+}
+{
+a,b:=int64(-9223372036854775807),int64(1); got:=a - b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 479")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854775808"{panic("exact row 479")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 479")}
+}
+{
+a,b:=int64(-9223372036854775808),int64(1); got:=a - b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 480")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="-9223372036854775809"{panic("exact row 480")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 480")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 481")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 481")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 481")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 482")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 482")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 482")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 483")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 483")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 483")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 484")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 484")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 484")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 485")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 485")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 485")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 486")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 486")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 486")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 487")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 487")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 487")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1000000000); got:=a * b
+if int64(got)!=int64(-1000000000){panic("wrapped row 488")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807000000000"{panic("exact row 488")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 488")}
+}
+{
+a,b:=int64(9223372036),int64(1000000000); got:=a * b
+if int64(got)!=int64(9223372036000000000){panic("wrapped row 489")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036000000000"{panic("exact row 489")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 489")}
+}
+{
+a,b:=int64(9223372037),int64(1000000000); got:=a * b
+if int64(got)!=int64(-9223372036709551616){panic("wrapped row 490")}
+z:=new(big.Int).Mul(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372037000000000"{panic("exact row 490")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 490")}
+}
+{
+a,b:=int64(1),int64(1); got:=a - b
+if int64(got)!=int64(0){panic("wrapped row 491")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="0"{panic("exact row 491")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 491")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a - b
+if int64(got)!=int64(9223372036854775806){panic("wrapped row 492")}
+z:=new(big.Int).Sub(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775806"{panic("exact row 492")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 492")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 493")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 493")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 493")}
+}
+{
+a,b:=int64(9223372036854775806),int64(1); got:=a + b
+if int64(got)!=int64(9223372036854775807){panic("wrapped row 494")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775807"{panic("exact row 494")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=false{panic("overflow row 494")}
+}
+{
+a,b:=int64(9223372036854775807),int64(1); got:=a + b
+if int64(got)!=int64(-9223372036854775808){panic("wrapped row 495")}
+z:=new(big.Int).Add(big.NewInt(int64(a)),big.NewInt(int64(b)))
+if z.String()!="9223372036854775808"{panic("exact row 495")}
+overflow:=z.Cmp(big.NewInt(-9223372036854775808))<0||z.Cmp(big.NewInt(9223372036854775807))>0
+if overflow!=true{panic("overflow row 495")}
+}
+fmt.Println("VERIFIED 496 arithmetic replay cases")
+}

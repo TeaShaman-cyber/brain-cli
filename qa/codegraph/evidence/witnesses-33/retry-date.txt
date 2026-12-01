@@ -1,0 +1,8 @@
+=== RUN   TestResearchRetryDateMargin
+    research_retry_date_test.go:20: ROW case=ordinary_date positive=true admitted=false wait=0
+    research_retry_date_test.go:27: ROW case=saturated_date delay=9223372036854775807 admitted=true wait=9223372036854775807
+    research_retry_date_test.go:32: SATURATED_HTTP_DATE_BYPASSES_BUDGET_CHECK
+--- FAIL: TestResearchRetryDateMargin (0.00s)
+FAIL
+FAIL	github.com/icheer/brain-cli/internal/app	0.034s
+FAIL

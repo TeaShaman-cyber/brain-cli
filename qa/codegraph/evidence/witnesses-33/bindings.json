@@ -1,0 +1,70 @@
+{
+  "ask": {
+    "function": "github.com/icheer/brain-cli/cmd.runAsk",
+    "value": "i:46:3",
+    "line": "284",
+    "op": "mul",
+    "bits": "64",
+    "type": "time.Duration",
+    "fixed_side": "rhs",
+    "fixed": "1000000000",
+    "safe": "9223372036",
+    "unsafe": "9223372037",
+    "scope": "EXACT_AFFINE_BOUNDARY_IN_RECTANGLE"
+  },
+  "retry_after": {
+    "function": "github.com/icheer/brain-cli/internal/gateway.RetryAfter",
+    "value": "i:3:1",
+    "line": "195",
+    "op": "mul",
+    "bits": "64",
+    "type": "time.Duration",
+    "fixed_side": "rhs",
+    "fixed": "1000000000",
+    "safe": "9223372036",
+    "unsafe": "9223372037",
+    "scope": "EXACT_AFFINE_BOUNDARY_IN_RECTANGLE"
+  },
+  "ttl": {
+    "function": "github.com/icheer/brain-cli/cmd.runModels",
+    "value": "i:7:11",
+    "line": "72",
+    "op": "mul",
+    "bits": "64",
+    "type": "time.Duration",
+    "fixed_side": "rhs",
+    "fixed": "1000000000",
+    "safe": "9223372036",
+    "unsafe": "9223372037",
+    "scope": "EXACT_AFFINE_BOUNDARY_IN_RECTANGLE"
+  },
+  "backoff_margin": {
+    "function": "(*github.com/icheer/brain-cli/internal/app.AskEngine).backoff",
+    "value": "i:10:1",
+    "line": "150",
+    "op": "add",
+    "bits": "64",
+    "type": "time.Duration",
+    "fixed_side": "rhs",
+    "fixed": "100000000",
+    "safe": "9223372036754775807",
+    "unsafe": "9223372036754775808",
+    "scope": "EXACT_AFFINE_BOUNDARY_IN_RECTANGLE"
+  },
+  "version_prefix": {
+    "function": "github.com/icheer/brain-cli/cmd.cmpVersion$1",
+    "value": "i:7:0",
+    "line": "390",
+    "op": "mul",
+    "bits": "64",
+    "type": "int",
+    "fixed_side": "rhs",
+    "fixed": "10",
+    "safe": "922337203685477580",
+    "unsafe": "922337203685477581",
+    "scope": "EXACT_AFFINE_BOUNDARY_IN_RECTANGLE"
+  },
+  "version_safe": "9223372036854775807",
+  "version_unsafe": "9223372036854775808",
+  "adapter_scope": "REVIEWED_SOURCE_BOUND_APPLICATION_ADAPTERS"
+}

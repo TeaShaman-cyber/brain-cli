@@ -1,0 +1,23 @@
+package app
+
+import (
+ "context"
+ "fmt"
+ "testing"
+ "time"
+
+ "github.com/icheer/brain-cli/internal/gateway"
+)
+
+func TestResearchGeneratedBackoff(t *testing.T) {
+ for _,d:=range []time.Duration{9223372036754775807,9223372036754775808} {
+  t.Run(fmt.Sprint(int64(d)),func(t *testing.T){
+   ctx,cancel:=context.WithTimeout(context.Background(),5*time.Second)
+   defer cancel()
+   e:=&AskEngine{}
+   wait,ok:=e.backoff(&gateway.StatusError{Status:429,RetryAfter:d},0,ctx)
+   t.Logf("ROW delay=%d wait=%d admitted=%t",d,wait,ok)
+   if ok {t.Error("INFEASIBLE_BACKOFF_ADMITTED")}
+  })
+ }
+}

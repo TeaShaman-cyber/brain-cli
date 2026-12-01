@@ -1,0 +1,24 @@
+package cmd
+
+import (
+ "strings"
+ "testing"
+)
+
+func TestResearchGeneratedVersion(t *testing.T) {
+ for _,tag:=range []string{"v9223372036854775807.0.0","v9223372036854775808.0.0"} {
+  t.Run(tag,func(t *testing.T){
+   t.Setenv("GH_TOKEN","")
+   t.Setenv("GITHUB_TOKEN","")
+   env:=setupUpdateEnv(t,tag,"#!/bin/bash\nexit 97\n")
+   updateExePathFn=func()(string,error){return env.binPath,nil}
+   updateVersionFn=func()string{return "1.0.0"}
+   comparison:=cmpVersion("1.0.0",tag)
+   code,out,errStr:=runBrain("update","--check")
+   available:=strings.Contains(out,"update available")||strings.Contains(out,"有新版本")
+   t.Logf("ROW tag=%s compare=%d exit=%d available=%t",tag,comparison,code,available)
+   if code!=0{t.Fatal(errStr)}
+   if comparison>=0||!available{t.Error("NEWER_NUMERIC_VERSION_MISORDERED")}
+  })
+ }
+}
