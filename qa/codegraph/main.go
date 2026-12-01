@@ -155,6 +155,10 @@ func main() {
 	defer cfg.close()
 	defer inst.close()
 	defer calls.close()
+	errRows := openTable(out, "error_results", "caller", "block", "ordinal", "callee", "resolution", "slot", "path", "line", "status")
+	forwards := openTable(out, "error_forwards", "caller", "block", "ordinal", "callee", "slot", "return_slot", "return_block", "return_ordinal")
+	defer errRows.close()
+	defer forwards.close()
 	for _, f := range funcs {
 		id := ids[f]
 		p, start := pos(f.Syntax().Pos())
@@ -206,6 +210,43 @@ func main() {
 						kind = "builtin"
 					}
 					calls.row(id, n(b.Index), n(i), strings.TrimSpace(name), kind, p, l)
+					if call, ok := x.(*ssa.Call); ok {
+						for _, slot := range errorSlots(call) {
+							values := []ssa.Value{}
+							if call.Common().Signature().Results().Len() == 1 {
+								values = append(values, call)
+							} else if refs := call.Referrers(); refs != nil {
+								for _, r := range *refs {
+									if ex, ok := r.(*ssa.Extract); ok && ex.Index == slot {
+										values = append(values, ex)
+									}
+								}
+							}
+							status := "UNUSED"
+							for _, v := range values {
+								if refs := v.Referrers(); refs != nil {
+									for _, r := range *refs {
+										if _, ok := r.(*ssa.DebugRef); ok {
+											continue
+										}
+										if status == "UNUSED" {
+											status = "USED"
+										}
+										if ret, ok := r.(*ssa.Return); ok {
+											status = "RETURNED"
+											for j, rv := range ret.Results {
+												if rv == v {
+													d := defs[ret]
+													forwards.row(id, n(b.Index), n(i), name, n(slot), n(j), n(d.block), n(d.ordinal))
+												}
+											}
+										}
+									}
+								}
+							}
+							errRows.row(id, n(b.Index), n(i), name, kind, n(slot), p, l, status)
+						}
+					}
 					if kind == "interface" || kind == "indirect" {
 						candidates := map[string]string{}
 						if node := cg.Nodes[f]; node != nil {

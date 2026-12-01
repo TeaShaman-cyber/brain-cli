@@ -1,0 +1,4 @@
+--dry-run: control=0 ENOSPC=0 stderr=''
+--json: control=0 ENOSPC=0 stderr='brain: 0.0s | model fixture\n'
+text: control=0 ENOSPC=0 stderr='brain: 0.0s | model fixture\n'
+requests=4 false_successes=3

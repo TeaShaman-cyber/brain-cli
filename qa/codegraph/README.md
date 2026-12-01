@@ -383,3 +383,31 @@ should be copied into a disposable checkout's cmd/ with .go suffix:
     go test ./cmd -run '^TestResearchUpdateReadError$' -count=2 -v
 The upstream code is unchanged. This establishes transport-error
 suppression, not an incorrect version value or an unsafe installation.
+
+## Typed error result flow (#21)
+
+The exporter now records every exact built-in error result slot on ordinary
+SSA calls, including tuple extraction, and direct return forwarding links.
+USED means at least one non-debug SSA use, not correct handling; RETURNED
+means at least one direct return, not all-path propagation; UNUSED means
+no direct use observed. Typed concrete error implementations, deferred/go
+calls, wrappers, alias/heap flows and unresolved dynamic targets are not
+fully tracked. SQL follows static function/return-slot summaries to find
+potential discard chains; this is context-insensitive and not a feasibility
+proof. A multihop Go fixture checks direct, unused, checked, and forwarded
+results. Null indirect callee identities are preserved in endpoint checks.
+
+On exact source: 458 error slots (191 USED, 164 UNUSED, 103 RETURNED),
+105 direct return links, 136 transitive summary relations, 3 origin/discard
+pairs at two sites (config.Path and resolvedExePath). Those sites alone
+do not establish defects: config.Path is called after successful Save,
+resolvedExePath controls cleanup. Many unused results are diagnostic
+or infallible buffer writes. No bulk bug count claimed.
+
+A separate audit of unused fmt output errors identified false-success
+stdout failures on real CLI, source e92b230. Build the production binary and
+run fixtures/stdout_failure.py BINARY on Linux: dry-run, JSON, and text
+all return exit 0 with /dev/full (ENOSPC) despite failure to deliver output.
+Normal controls pass. Four requests total to a local synthetic SSE server,
+no paid inference. This is a delivery failure, not model failure. The
+fixture returns nonzero on the observed defect; not a mandatory CI gate.
