@@ -1,0 +1,19 @@
+┌─────────────────────────────────────────────────────────────────────────────┬───────┬─────────┬───────┬──────────────────┐
+│                                 function_id                                 │ block │ ordinal │ line  │      status      │
+│                                   varchar                                   │ int64 │  int64  │ int64 │     varchar      │
+├─────────────────────────────────────────────────────────────────────────────┼───────┼─────────┼───────┼──────────────────┤
+│ (*github.com/icheer/brain-cli/internal/decide.Client).post                  │     5 │       2 │   142 │ NO_BYPASS_IN_CFG │
+│ (*github.com/icheer/brain-cli/internal/draw.Client).download                │     2 │       6 │   536 │ NO_BYPASS_IN_CFG │
+│ (*github.com/icheer/brain-cli/internal/draw.Client).post                    │     8 │       2 │   501 │ NO_BYPASS_IN_CFG │
+│ (*github.com/icheer/brain-cli/internal/gateway.Client).ChatCompletionStream │     7 │       2 │    98 │ NO_BYPASS_IN_CFG │
+│ (*github.com/icheer/brain-cli/internal/gateway.Client).do                   │     8 │       2 │   159 │ NO_BYPASS_IN_CFG │
+│ github.com/icheer/brain-cli/cmd.fetchLatestTag                              │    10 │       0 │   299 │ NO_BYPASS_IN_CFG │
+│ github.com/icheer/brain-cli/cmd.fetchLatestTagViaRedirect                   │     4 │       3 │   355 │ NO_BYPASS_IN_CFG │
+└─────────────────────────────────────────────────────────────────────────────┴───────┴─────────┴───────┴──────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────┬───────┬─────────┬───────┐
+│                                 function_id                                 │ block │ ordinal │ line  │
+│                                   varchar                                   │ int64 │  int64  │ int64 │
+├─────────────────────────────────────────────────────────────────────────────┼───────┼─────────┼───────┤
+│ (*github.com/icheer/brain-cli/internal/gateway.Client).ChatCompletionStream │    13 │       4 │   108 │
+│ github.com/icheer/brain-cli/cmd.fetchLatestTag                              │    12 │       4 │   304 │
+└─────────────────────────────────────────────────────────────────────────────┴───────┴─────────┴───────┘
