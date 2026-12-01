@@ -8,7 +8,7 @@ image=ghcr.io/viperproject/gobra@sha256:5e96431b06c2e6209aa767df9153bb4cf8b26205
 printf '%s\n' "$image" > "$out/image.txt"
 git -C "$root" rev-parse HEAD > "$out/experiment.txt"
 sha256sum "$root/qa/codegraph/evidence/loop-35/certificates.jsonl" > "$out/certificate-input.sha256"
-(cd "$here" && python3 -B -m unittest test_generate) 2>&1 | tee "$out/generator-tests.txt"
+(cd "$here" && python3 -B -m unittest discover -p "test_*.py") 2>&1 | tee "$out/generator-tests.txt"
 python3 -B "$here/generate.py" "$root/qa/codegraph/evidence/loop-35/certificates.jsonl" "$out/generated"
 cp "$here"/fixtures/*.gobra "$out/generated/"
 docker pull "$image"

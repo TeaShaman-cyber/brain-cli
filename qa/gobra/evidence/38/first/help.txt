@@ -1,0 +1,218 @@
+
+ Gobra (c) Copyright ETH Zurich 2012 - 2026
+   version 0.1.0-SNAPSHOT (<revision>@<branch>)
+     
+ Gobra supports three modes for specifying input files that should be verified:
+  Gobra -i <input-files> [OPTIONS] OR
+  Gobra -p <directories> <optional project root> [OPTIONS] OR
+  Gobra -r <optional project root> <optional include and exclude package names> [OPTIONS]
+
+ Mode 1 (-i):
+  The first mode takes a list of files that must belong to the same package.
+  Files belonging to the same package but missing in the list are not considered for type-checking and verification.
+  Optionally, positional information can be provided for each file, e.g. <path to file>@42,111, such that only
+  members at these positions will be verified.
+
+ Mode 2 (-p):
+  Gobra verifies all `.gobra` and `.go` files in the provided directories,
+  while treating files in the same directory as belonging to the same package.
+  Verifies these packages. The project root (by default the current working directory) is used to derive a
+  unique package identifier, since package names might not be unique.
+
+ Mode 3 (-r):
+  Transitively locates source files in subdirectories relative to the project root (by default the current
+  working directory) and groups them to packages based on the relative path and package name.
+  --includePackages <package names> and --excludePackages <package names> can be used to allow-
+  or block-list packages.
+
+ Note that --include <directories> is unrelated to the modes above and controls how Gobra resolves
+ package imports.
+
+ Mode 4 (--config):
+  Instructs Gobra to read all configuration options from the provided JSON file. The only other permitted CLI option is '--printConfig'.
+
+ Options:
+
+      --assertTimeout  <arg>                      Sets a timeout (in
+                                                  milliseconds) for assert
+                                                  operations performed by
+                                                  Silicon. Does not have any
+                                                  effect on non-Silicon-based
+                                                  backends.
+      --assumeInjectivityOnInhale                 Assumes injectivity of the
+                                                  receiver expression when
+                                                  inhaling quantified
+                                                  permissions, instead of
+                                                  checking it, like in Viper
+                                                  versions previous to 2022.02
+                                                  (default)
+      --noassumeInjectivityOnInhale               Does not assume injectivity on
+                                                  inhales (this will become the
+                                                  default in future versions)
+      --backend  <arg>                            Specifies the used Viper
+                                                  backend. The default is
+                                                  SILICON. Choices: SILICON,
+                                                  CARBON, VSWITHSILICON,
+                                                  VSWITHCARBON
+      --boogieExe  <arg>                          The Boogie executable
+      --cacheFile  <arg>                          Cache file to be used by Viper
+                                                  Server
+      --checkConsistency                          Perform consistency checks on
+                                                  the generated Viper code
+      --chop  <arg>                               Number of parts the generated
+                                                  verification condition is
+                                                  split into (at most)
+  -c, --conditionalizePermissions                 Experimental: if enabled, and
+                                                  if the chosen backend is
+                                                  either SILICON or
+                                                  VSWITHSILICON, silicon will
+                                                  try to reduce the number of
+                                                  symbolic execution paths by
+                                                  conditionalising permission
+                                                  expressions. E.g. "b ==>
+                                                  acc(x.f, p)" is rewritten to
+                                                  "acc(x.f, b ? p : none)".
+      --config  <arg>                             Reads all configuration
+                                                  options from the provided JSON
+                                                  file. The only other permitted
+                                                  CLI option is '--printConfig'.
+  -d, --debug                                     Output additional debug
+                                                  information
+  -p, --directory  <arg>...                       List of directories to verify
+      --disableNL                                 Disable non-linear integer
+                                                  arithmetics. Non compatible
+                                                  with Carbon
+      --disablePureFunctsTerminationRequirement   Do not enforce that all pure
+                                                  functions must have
+                                                  termination measures
+      --disableSetAxiomatization                  Disables set axiomatization in
+                                                  Silicon.
+      --enableExperimentalHyperFeatures           Enables certain
+                                                  hyperproperty-related
+                                                  experimental features such as
+                                                  rel expressions.
+      --eraseGhost                                Print the input program
+                                                  without ghost code
+      --excludePackages  <arg>...                 Packages to ignore. These
+                                                  packages will not be verified,
+                                                  even if they are found in the
+                                                  specified directories.
+      --experimentalFriendClauses                 Enables the use of 'friendPkg'
+                                                  clauses (experimental).
+  -g, --gobraDirectory  <arg>                     Output directory for Gobra
+      --goify                                     Print the input program with
+                                                  the ghost code commented out
+      --hyperMode  <arg>                          Specifies whether hyper
+                                                  properties should be verified
+                                                  while enforcing low control
+                                                  flow (on), with support for
+                                                  non-low control flow
+                                                  (extended), not verified
+                                                  (off), or whether the major
+                                                  checks should be skipped
+                                                  (noMajor). Choices: on,
+                                                  extended, off, noMajor
+  -I, --include  <arg>...                         Uses the provided directories
+                                                  to perform package-related
+                                                  lookups before falling back to
+                                                  $GOPATH
+      --includePackages  <arg>...                 Packages to verify. All
+                                                  packages found in the
+                                                  specified directories are
+                                                  verified by default.
+  -i, --input  <arg>...                           List of files to verify.
+                                                  Optionally, specific members
+                                                  can be verified by passing
+                                                  their line numbers (e.g.
+                                                  foo.gobra@42,111 corresponds
+                                                  to the members in lines 42 and
+                                                  111)
+      --int32                                     Run with 32-bit sized integers
+                                                  (the default is 64-bit ints)
+      --logLevel  <arg>                           Specifies the log level. The
+                                                  default is OFF. Choices: ALL,
+                                                  TRACE, DEBUG, INFO, WARN,
+                                                  ERROR, OFF
+      --mceMode  <arg>                            Specifies if silicon should be
+                                                  run with more complete exhale
+                                                  enabled (on), disabled (off),
+                                                  or enabled on demand (od).
+                                                  Choices: on, od, off
+  -m, --module  <arg>                             Name of current module that
+                                                  should be used for resolving
+                                                  imports
+      --moreJoins  <arg>                          Specifies if silicon should be
+                                                  run with more joins completely
+                                                  enabled (all), disabled (off),
+                                                  or only for impure
+                                                  conditionals (impure).
+                                                  Choices: all, impure, off
+      --noStreamErrors                            Do not stream errors produced
+                                                  by Gobra but instead print
+                                                  them all organized by package
+                                                  in the end.
+      --noVerify                                  Skip the verification step
+                                                  performed after encoding the
+                                                  Gobra program into Viper.
+  -o, --onlyFilesWithHeader                       When enabled, Gobra only looks
+                                                  at files that contain the
+                                                  header comment '// +gobra'
+      --overflow                                  Find expressions that may lead
+                                                  to integer overflow
+      --nooverflow                                Do not check for integer
+                                                  overflow (default)
+      --packageTimeout  <arg>                     Duration till the verification
+                                                  of a package times out
+      --parallelizeBranches                       Performs parallel branch
+                                                  verification if the chosen
+                                                  backend is either SILICON or
+                                                  VSWITHSILICON
+      --parseAndTypeCheckMode  <arg>              Specifies the mode in which
+                                                  parsing and type-checking is
+                                                  performed. Choices: LAZY,
+                                                  SEQUENTIAL, PARALLEL
+      --parseOnly                                 Perform only the parsing step
+      --printConfig                               Print the resolved
+                                                  configuration and exit without
+                                                  verifying. Requires
+                                                  '--config'.
+      --printInternal                             Print the internal program
+                                                  representation
+      --printSIFVpr                               Print the Viper program
+                                                  emitted by the secure
+                                                  information flow (SIF) plugin
+      --printVpr                                  Print the encoded Viper
+                                                  program
+      --projectRoot  <arg>                        The root directory of the
+                                                  project
+  -r, --recursive                                 Verify nested packages
+                                                  recursively
+      --requireTriggers                           Enforces that all quantifiers
+                                                  have a user-provided trigger.
+      --respectFunctionPrePermAmounts             Respects precise permission
+                                                  amounts in pure function
+                                                  preconditions instead of only
+                                                  checking read access, as done
+                                                  in older versions of
+                                                  Gobra.This option should be
+                                                  used for verifying legacy
+                                                  projects written with the old
+                                                  interpretation of fractional
+                                                  permissions.New projects are
+                                                  encouraged to not use this
+                                                  option.
+      --norespectFunctionPrePermAmounts           Use the default interpretation
+                                                  for fractional permissions in
+                                                  pure function preconditions.
+      --unparse                                   Print the parsed program
+      --unsafeWildcardOptimization                Simplify wildcard terms in a
+                                                  way that might be unsafe. Only
+                                                  use this if you know what you
+                                                  are doing! See Silicon PR #756
+                                                  for details.
+      --z3APIMode                                 When the backend is either
+                                                  SILICON or VSWITHSILICON,
+                                                  silicon will use Z3 via API.
+      --z3Exe  <arg>                              The Z3 executable
+  -h, --help                                      Show help message
+  -v, --version                                   Show version of this program

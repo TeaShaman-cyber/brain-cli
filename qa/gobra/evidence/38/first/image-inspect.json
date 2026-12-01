@@ -1,0 +1,82 @@
+[
+    {
+        "Id": "sha256:98a4c858aa6c34bc2023cfe0969e6b54aa311b362e0367c4545dcde05fc7ecac",
+        "RepoTags": [],
+        "RepoDigests": [
+            "ghcr.io/viperproject/gobra@sha256:5e96431b06c2e6209aa767df9153bb4cf8b2620598598f1d7d3f3a74c09c14f9"
+        ],
+        "Parent": "",
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-10-13T08:37:07.47632027Z",
+        "DockerVersion": "",
+        "Author": "",
+        "Config": {
+            "Hostname": "",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "DEBIAN_FRONTEND=noninteractive",
+                "BOOGIE_EXE=/boogie/Boogie",
+                "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=true",
+                "Z3_EXE=/usr/bin/z3"
+            ],
+            "Cmd": null,
+            "Image": "",
+            "Volumes": null,
+            "WorkingDir": "/gobra",
+            "Entrypoint": [
+                "java",
+                "-Xss128m",
+                "-jar",
+                "gobra.jar"
+            ],
+            "OnBuild": null,
+            "Labels": {
+                "org.opencontainers.image.authors": "Viper Project <https://viper.ethz.ch>",
+                "org.opencontainers.image.created": "2026-10-13 08:15:50+00:00",
+                "org.opencontainers.image.description": "Gobra image for revision d2c5af5450540c502855e53f4a5af1ba7630c41f built by workflow run 38368021247",
+                "org.opencontainers.image.licenses": "MPL-2.0",
+                "org.opencontainers.image.revision": "d2c5af5450540c502855e53f4a5af1ba7630c41f",
+                "org.opencontainers.image.source": "https://github.com/viperproject/gobra",
+                "org.opencontainers.image.title": "gobra",
+                "org.opencontainers.image.url": "https://github.com/viperproject/gobra/pkgs/container/gobra",
+                "org.opencontainers.image.version": "v26.09"
+            }
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 526757143,
+        "GraphDriver": {
+            "Data": {
+                "LowerDir": "/var/lib/docker/overlay2/99a9aefb520da053dc058d9626d0ef292953af8bd3674d33367f900cfc387465/diff:/var/lib/docker/overlay2/ae7cc168bade7f30a600f9fdd166ed0c87b01bc7098de5029a2e6dc1c88330d6/diff:/var/lib/docker/overlay2/2fae1b9f9a0baf6e67bcd3f40149ddc367c3427a2e42c7916dad74a8c6931447/diff:/var/lib/docker/overlay2/116a19b943115c82ed322b8e6fd3b1e981189a55963041d52f6dd7f429961df9/diff:/var/lib/docker/overlay2/ba5ee5dd906115f6b34aacd2fe4d787e4ebe45b475d468ae4f599e9ba3155bee/diff:/var/lib/docker/overlay2/f1575d8c5ca181e5de623ad3995a7d9ac951c484362a0d7093613c3de8bb64d8/diff:/var/lib/docker/overlay2/d515f2b9c23eb3acfac5b7c950a2bfea16ed9c75016f4da81450bf579bd95e69/diff",
+                "MergedDir": "/var/lib/docker/overlay2/568413330a038103920ec3d01a65870d90257a727a76d824bef941f7d163dc8d/merged",
+                "UpperDir": "/var/lib/docker/overlay2/568413330a038103920ec3d01a65870d90257a727a76d824bef941f7d163dc8d/diff",
+                "WorkDir": "/var/lib/docker/overlay2/568413330a038103920ec3d01a65870d90257a727a76d824bef941f7d163dc8d/work"
+            },
+            "Name": "overlay2"
+        },
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:d81fb2a7c6ee3be05fdefaa7fd223be219c1ab172083ec1b994c3ecda33ac0a8",
+                "sha256:aaed2d8f9bdabaef9547b656da1097bc00c5005dffecec2568fbf9b43bcc6b79",
+                "sha256:d0435a85aadff00e11aa93621a689e1edf262343828fcc8500233355ac13d499",
+                "sha256:4180ba5e0aaff09aadd24bf423f8a60dcdc15db6073b0e4ac6561be91249094d",
+                "sha256:a07c99d179e22c3d221efee7e236d111e0b160662b0706426370a707e99616e7",
+                "sha256:15d720e6c9e40610077bc0760e5cd43e2db5019f0953c9e561d197d74a12c22f",
+                "sha256:9ef4c94252f813439d271d6e48488ee660e754f42442ec6539c7f57d42e6399b",
+                "sha256:1b0dafeaa9ffcabc3f02ab8d897517dca508d5fef7c4dc9b1494214fcdfa7012"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "0001-01-01T00:00:00Z"
+        }
+    }
+]
