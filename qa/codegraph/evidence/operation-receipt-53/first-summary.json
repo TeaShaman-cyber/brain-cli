@@ -1,0 +1,10 @@
+{
+  "sqlite": "3.45.1",
+  "cases": 36,
+  "inconsistent": {
+    "effect_first": 8,
+    "receipt_first": 8,
+    "atomic": 0
+  },
+  "contention_controls": 8
+}

@@ -1,0 +1,19 @@
+test_operation_receipt (unittest.loader._FailedTest.test_operation_receipt) ... ERROR
+
+======================================================================
+ERROR: test_operation_receipt (unittest.loader._FailedTest.test_operation_receipt)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_operation_receipt
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/exedev/work/brain-cli-qa/qa/concurrency/test_operation_receipt.py", line 3, in <module>
+    from operation_receipt import oracle, STRATEGIES, PHASES
+ModuleNotFoundError: No module named 'operation_receipt'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

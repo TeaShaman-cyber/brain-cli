@@ -1,0 +1,30 @@
+[
+  {
+    "journal": "delete",
+    "order": "effect_first",
+    "error": "SQLITE_CONSTRAINT_PRIMARYKEY",
+    "rollback": true,
+    "recovery": true
+  },
+  {
+    "journal": "delete",
+    "order": "receipt_first",
+    "error": "SQLITE_CONSTRAINT_CHECK",
+    "rollback": true,
+    "recovery": true
+  },
+  {
+    "journal": "wal",
+    "order": "effect_first",
+    "error": "SQLITE_CONSTRAINT_PRIMARYKEY",
+    "rollback": true,
+    "recovery": true
+  },
+  {
+    "journal": "wal",
+    "order": "receipt_first",
+    "error": "SQLITE_CONSTRAINT_CHECK",
+    "rollback": true,
+    "recovery": true
+  }
+]

@@ -1,0 +1,5 @@
+3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]
+SQLite 3.45.1
+prior_research=dae79224b363d2041503ca61eb6a9a6656cf1015
+upstream_context=26c7465cf189a3cd6437c2a3e7d5ff3b729c6de3
+ext4

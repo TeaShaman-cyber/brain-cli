@@ -1,0 +1,926 @@
+[
+  {
+    "journal": "delete",
+    "strategy": "effect_first",
+    "phase": "after_first",
+    "retry_delta": 3,
+    "crash": [
+      3,
+      null
+    ],
+    "final": [
+      16,
+      [
+        3,
+        16
+      ]
+    ],
+    "outcome": [
+      "applied",
+      16
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT after_first",
+    "consistent": false
+  },
+  {
+    "journal": "delete",
+    "strategy": "effect_first",
+    "phase": "after_first",
+    "retry_delta": 4,
+    "crash": [
+      3,
+      null
+    ],
+    "final": [
+      17,
+      [
+        4,
+        17
+      ]
+    ],
+    "outcome": [
+      "applied",
+      17
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT after_first",
+    "consistent": false
+  },
+  {
+    "journal": "delete",
+    "strategy": "effect_first",
+    "phase": "before_commit",
+    "retry_delta": 3,
+    "crash": [
+      3,
+      null
+    ],
+    "final": [
+      16,
+      [
+        3,
+        16
+      ]
+    ],
+    "outcome": [
+      "applied",
+      16
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT before_commit",
+    "consistent": false
+  },
+  {
+    "journal": "delete",
+    "strategy": "effect_first",
+    "phase": "before_commit",
+    "retry_delta": 4,
+    "crash": [
+      3,
+      null
+    ],
+    "final": [
+      17,
+      [
+        4,
+        17
+      ]
+    ],
+    "outcome": [
+      "applied",
+      17
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT before_commit",
+    "consistent": false
+  },
+  {
+    "journal": "delete",
+    "strategy": "effect_first",
+    "phase": "after_commit",
+    "retry_delta": 3,
+    "crash": [
+      3,
+      [
+        3,
+        3
+      ]
+    ],
+    "final": [
+      13,
+      [
+        3,
+        3
+      ]
+    ],
+    "outcome": [
+      "replayed",
+      3
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT after_commit",
+    "consistent": true
+  },
+  {
+    "journal": "delete",
+    "strategy": "effect_first",
+    "phase": "after_commit",
+    "retry_delta": 4,
+    "crash": [
+      3,
+      [
+        3,
+        3
+      ]
+    ],
+    "final": [
+      13,
+      [
+        3,
+        3
+      ]
+    ],
+    "outcome": [
+      "conflict",
+      null
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT after_commit",
+    "consistent": true
+  },
+  {
+    "journal": "delete",
+    "strategy": "receipt_first",
+    "phase": "after_first",
+    "retry_delta": 3,
+    "crash": [
+      0,
+      [
+        3,
+        3
+      ]
+    ],
+    "final": [
+      10,
+      [
+        3,
+        3
+      ]
+    ],
+    "outcome": [
+      "replayed",
+      3
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT after_first",
+    "consistent": false
+  },
+  {
+    "journal": "delete",
+    "strategy": "receipt_first",
+    "phase": "after_first",
+    "retry_delta": 4,
+    "crash": [
+      0,
+      [
+        3,
+        3
+      ]
+    ],
+    "final": [
+      10,
+      [
+        3,
+        3
+      ]
+    ],
+    "outcome": [
+      "conflict",
+      null
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT after_first",
+    "consistent": false
+  },
+  {
+    "journal": "delete",
+    "strategy": "receipt_first",
+    "phase": "before_commit",
+    "retry_delta": 3,
+    "crash": [
+      0,
+      [
+        3,
+        3
+      ]
+    ],
+    "final": [
+      10,
+      [
+        3,
+        3
+      ]
+    ],
+    "outcome": [
+      "replayed",
+      3
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT before_commit",
+    "consistent": false
+  },
+  {
+    "journal": "delete",
+    "strategy": "receipt_first",
+    "phase": "before_commit",
+    "retry_delta": 4,
+    "crash": [
+      0,
+      [
+        3,
+        3
+      ]
+    ],
+    "final": [
+      10,
+      [
+        3,
+        3
+      ]
+    ],
+    "outcome": [
+      "conflict",
+      null
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT before_commit",
+    "consistent": false
+  },
+  {
+    "journal": "delete",
+    "strategy": "receipt_first",
+    "phase": "after_commit",
+    "retry_delta": 3,
+    "crash": [
+      3,
+      [
+        3,
+        3
+      ]
+    ],
+    "final": [
+      13,
+      [
+        3,
+        3
+      ]
+    ],
+    "outcome": [
+      "replayed",
+      3
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT after_commit",
+    "consistent": true
+  },
+  {
+    "journal": "delete",
+    "strategy": "receipt_first",
+    "phase": "after_commit",
+    "retry_delta": 4,
+    "crash": [
+      3,
+      [
+        3,
+        3
+      ]
+    ],
+    "final": [
+      13,
+      [
+        3,
+        3
+      ]
+    ],
+    "outcome": [
+      "conflict",
+      null
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT after_commit",
+    "consistent": true
+  },
+  {
+    "journal": "delete",
+    "strategy": "atomic",
+    "phase": "after_first",
+    "retry_delta": 3,
+    "crash": [
+      0,
+      null
+    ],
+    "final": [
+      13,
+      [
+        3,
+        13
+      ]
+    ],
+    "outcome": [
+      "applied",
+      13
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT after_first",
+    "consistent": true
+  },
+  {
+    "journal": "delete",
+    "strategy": "atomic",
+    "phase": "after_first",
+    "retry_delta": 4,
+    "crash": [
+      0,
+      null
+    ],
+    "final": [
+      14,
+      [
+        4,
+        14
+      ]
+    ],
+    "outcome": [
+      "applied",
+      14
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT after_first",
+    "consistent": true
+  },
+  {
+    "journal": "delete",
+    "strategy": "atomic",
+    "phase": "before_commit",
+    "retry_delta": 3,
+    "crash": [
+      0,
+      null
+    ],
+    "final": [
+      13,
+      [
+        3,
+        13
+      ]
+    ],
+    "outcome": [
+      "applied",
+      13
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT before_commit",
+    "consistent": true
+  },
+  {
+    "journal": "delete",
+    "strategy": "atomic",
+    "phase": "before_commit",
+    "retry_delta": 4,
+    "crash": [
+      0,
+      null
+    ],
+    "final": [
+      14,
+      [
+        4,
+        14
+      ]
+    ],
+    "outcome": [
+      "applied",
+      14
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT before_commit",
+    "consistent": true
+  },
+  {
+    "journal": "delete",
+    "strategy": "atomic",
+    "phase": "after_commit",
+    "retry_delta": 3,
+    "crash": [
+      3,
+      [
+        3,
+        3
+      ]
+    ],
+    "final": [
+      13,
+      [
+        3,
+        3
+      ]
+    ],
+    "outcome": [
+      "replayed",
+      3
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT after_commit",
+    "consistent": true
+  },
+  {
+    "journal": "delete",
+    "strategy": "atomic",
+    "phase": "after_commit",
+    "retry_delta": 4,
+    "crash": [
+      3,
+      [
+        3,
+        3
+      ]
+    ],
+    "final": [
+      13,
+      [
+        3,
+        3
+      ]
+    ],
+    "outcome": [
+      "conflict",
+      null
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT after_commit",
+    "consistent": true
+  },
+  {
+    "journal": "wal",
+    "strategy": "effect_first",
+    "phase": "after_first",
+    "retry_delta": 3,
+    "crash": [
+      3,
+      null
+    ],
+    "final": [
+      16,
+      [
+        3,
+        16
+      ]
+    ],
+    "outcome": [
+      "applied",
+      16
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT after_first",
+    "consistent": false
+  },
+  {
+    "journal": "wal",
+    "strategy": "effect_first",
+    "phase": "after_first",
+    "retry_delta": 4,
+    "crash": [
+      3,
+      null
+    ],
+    "final": [
+      17,
+      [
+        4,
+        17
+      ]
+    ],
+    "outcome": [
+      "applied",
+      17
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT after_first",
+    "consistent": false
+  },
+  {
+    "journal": "wal",
+    "strategy": "effect_first",
+    "phase": "before_commit",
+    "retry_delta": 3,
+    "crash": [
+      3,
+      null
+    ],
+    "final": [
+      16,
+      [
+        3,
+        16
+      ]
+    ],
+    "outcome": [
+      "applied",
+      16
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT before_commit",
+    "consistent": false
+  },
+  {
+    "journal": "wal",
+    "strategy": "effect_first",
+    "phase": "before_commit",
+    "retry_delta": 4,
+    "crash": [
+      3,
+      null
+    ],
+    "final": [
+      17,
+      [
+        4,
+        17
+      ]
+    ],
+    "outcome": [
+      "applied",
+      17
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT before_commit",
+    "consistent": false
+  },
+  {
+    "journal": "wal",
+    "strategy": "effect_first",
+    "phase": "after_commit",
+    "retry_delta": 3,
+    "crash": [
+      3,
+      [
+        3,
+        3
+      ]
+    ],
+    "final": [
+      13,
+      [
+        3,
+        3
+      ]
+    ],
+    "outcome": [
+      "replayed",
+      3
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT after_commit",
+    "consistent": true
+  },
+  {
+    "journal": "wal",
+    "strategy": "effect_first",
+    "phase": "after_commit",
+    "retry_delta": 4,
+    "crash": [
+      3,
+      [
+        3,
+        3
+      ]
+    ],
+    "final": [
+      13,
+      [
+        3,
+        3
+      ]
+    ],
+    "outcome": [
+      "conflict",
+      null
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT after_commit",
+    "consistent": true
+  },
+  {
+    "journal": "wal",
+    "strategy": "receipt_first",
+    "phase": "after_first",
+    "retry_delta": 3,
+    "crash": [
+      0,
+      [
+        3,
+        3
+      ]
+    ],
+    "final": [
+      10,
+      [
+        3,
+        3
+      ]
+    ],
+    "outcome": [
+      "replayed",
+      3
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT after_first",
+    "consistent": false
+  },
+  {
+    "journal": "wal",
+    "strategy": "receipt_first",
+    "phase": "after_first",
+    "retry_delta": 4,
+    "crash": [
+      0,
+      [
+        3,
+        3
+      ]
+    ],
+    "final": [
+      10,
+      [
+        3,
+        3
+      ]
+    ],
+    "outcome": [
+      "conflict",
+      null
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT after_first",
+    "consistent": false
+  },
+  {
+    "journal": "wal",
+    "strategy": "receipt_first",
+    "phase": "before_commit",
+    "retry_delta": 3,
+    "crash": [
+      0,
+      [
+        3,
+        3
+      ]
+    ],
+    "final": [
+      10,
+      [
+        3,
+        3
+      ]
+    ],
+    "outcome": [
+      "replayed",
+      3
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT before_commit",
+    "consistent": false
+  },
+  {
+    "journal": "wal",
+    "strategy": "receipt_first",
+    "phase": "before_commit",
+    "retry_delta": 4,
+    "crash": [
+      0,
+      [
+        3,
+        3
+      ]
+    ],
+    "final": [
+      10,
+      [
+        3,
+        3
+      ]
+    ],
+    "outcome": [
+      "conflict",
+      null
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT before_commit",
+    "consistent": false
+  },
+  {
+    "journal": "wal",
+    "strategy": "receipt_first",
+    "phase": "after_commit",
+    "retry_delta": 3,
+    "crash": [
+      3,
+      [
+        3,
+        3
+      ]
+    ],
+    "final": [
+      13,
+      [
+        3,
+        3
+      ]
+    ],
+    "outcome": [
+      "replayed",
+      3
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT after_commit",
+    "consistent": true
+  },
+  {
+    "journal": "wal",
+    "strategy": "receipt_first",
+    "phase": "after_commit",
+    "retry_delta": 4,
+    "crash": [
+      3,
+      [
+        3,
+        3
+      ]
+    ],
+    "final": [
+      13,
+      [
+        3,
+        3
+      ]
+    ],
+    "outcome": [
+      "conflict",
+      null
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT after_commit",
+    "consistent": true
+  },
+  {
+    "journal": "wal",
+    "strategy": "atomic",
+    "phase": "after_first",
+    "retry_delta": 3,
+    "crash": [
+      0,
+      null
+    ],
+    "final": [
+      13,
+      [
+        3,
+        13
+      ]
+    ],
+    "outcome": [
+      "applied",
+      13
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT after_first",
+    "consistent": true
+  },
+  {
+    "journal": "wal",
+    "strategy": "atomic",
+    "phase": "after_first",
+    "retry_delta": 4,
+    "crash": [
+      0,
+      null
+    ],
+    "final": [
+      14,
+      [
+        4,
+        14
+      ]
+    ],
+    "outcome": [
+      "applied",
+      14
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT after_first",
+    "consistent": true
+  },
+  {
+    "journal": "wal",
+    "strategy": "atomic",
+    "phase": "before_commit",
+    "retry_delta": 3,
+    "crash": [
+      0,
+      null
+    ],
+    "final": [
+      13,
+      [
+        3,
+        13
+      ]
+    ],
+    "outcome": [
+      "applied",
+      13
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT before_commit",
+    "consistent": true
+  },
+  {
+    "journal": "wal",
+    "strategy": "atomic",
+    "phase": "before_commit",
+    "retry_delta": 4,
+    "crash": [
+      0,
+      null
+    ],
+    "final": [
+      14,
+      [
+        4,
+        14
+      ]
+    ],
+    "outcome": [
+      "applied",
+      14
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT before_commit",
+    "consistent": true
+  },
+  {
+    "journal": "wal",
+    "strategy": "atomic",
+    "phase": "after_commit",
+    "retry_delta": 3,
+    "crash": [
+      3,
+      [
+        3,
+        3
+      ]
+    ],
+    "final": [
+      13,
+      [
+        3,
+        3
+      ]
+    ],
+    "outcome": [
+      "replayed",
+      3
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT after_commit",
+    "consistent": true
+  },
+  {
+    "journal": "wal",
+    "strategy": "atomic",
+    "phase": "after_commit",
+    "retry_delta": 4,
+    "crash": [
+      3,
+      [
+        3,
+        3
+      ]
+    ],
+    "final": [
+      13,
+      [
+        3,
+        3
+      ]
+    ],
+    "outcome": [
+      "conflict",
+      null
+    ],
+    "first_exit": -9,
+    "checkpoint": "CHECKPOINT after_commit",
+    "consistent": true
+  }
+]

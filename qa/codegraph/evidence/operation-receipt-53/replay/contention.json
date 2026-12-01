@@ -1,0 +1,90 @@
+[
+  {
+    "journal": "delete",
+    "first": 3,
+    "second": 3,
+    "busy": true,
+    "outcome": [
+      "replayed",
+      3
+    ],
+    "final": 3
+  },
+  {
+    "journal": "delete",
+    "first": 3,
+    "second": 4,
+    "busy": true,
+    "outcome": [
+      "conflict",
+      null
+    ],
+    "final": 3
+  },
+  {
+    "journal": "delete",
+    "first": 4,
+    "second": 3,
+    "busy": true,
+    "outcome": [
+      "conflict",
+      null
+    ],
+    "final": 4
+  },
+  {
+    "journal": "delete",
+    "first": 4,
+    "second": 4,
+    "busy": true,
+    "outcome": [
+      "replayed",
+      4
+    ],
+    "final": 4
+  },
+  {
+    "journal": "wal",
+    "first": 3,
+    "second": 3,
+    "busy": true,
+    "outcome": [
+      "replayed",
+      3
+    ],
+    "final": 3
+  },
+  {
+    "journal": "wal",
+    "first": 3,
+    "second": 4,
+    "busy": true,
+    "outcome": [
+      "conflict",
+      null
+    ],
+    "final": 3
+  },
+  {
+    "journal": "wal",
+    "first": 4,
+    "second": 3,
+    "busy": true,
+    "outcome": [
+      "conflict",
+      null
+    ],
+    "final": 4
+  },
+  {
+    "journal": "wal",
+    "first": 4,
+    "second": 4,
+    "busy": true,
+    "outcome": [
+      "replayed",
+      4
+    ],
+    "final": 4
+  }
+]

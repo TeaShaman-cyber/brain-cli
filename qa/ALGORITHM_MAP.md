@@ -118,3 +118,14 @@ Synthetic logical versions only; state convergence != historical receipt.
 Next: evaluate atomic operation-ID receipt with effect, including
 duplicate ID/different payload and crash-before/after transaction commit,
 using an isolated test store if useful to Theseus projects.
+
+#53 atomic operation receipts: standalone SQLite research, not Brain CLI
+implementation. qa/concurrency/replay_operation_receipt.py: 36 process
+death/retry arms, split effect-first8/12 and receipt-first8/12 inconsistent,
+atomic0/12; eight actual duplicate-admission contention controls and four
+SQL rollback controls pass. Evidence codegraph/evidence/operation-receipt-53.
+Historical result distinct from current state; absent receipt does not bind
+aborted request identity. Local transactional effects only; no external
+exactly-once or PostgreSQL guarantee. Manual replay. Next: examine the
+external-call boundary (durable admission vs uncertain remote completion)
+as a separate protocol, without changing live agent journals.
