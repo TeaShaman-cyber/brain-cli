@@ -1,10 +1,6 @@
 name: Brain CLI upstream watch
 on:
-  schedule:
-    - cron: '23 4 * * *'
   workflow_dispatch:
-  push:
-    branches: [qa/upstream-watch]
 permissions:
   contents: read
   actions: read

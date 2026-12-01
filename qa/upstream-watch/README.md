@@ -1,9 +1,8 @@
 # Upstream revision watch (#49)
 
-A thin default-branch workflow independent of source-sync PR #6. It
-runs daily at 04:23 UTC and on manual dispatch; the research branch
-qa/upstream-watch also triggers it on push for validation. Scheduled
-execution requires the workflow to be enabled on the default branch.
+A thin manual-only default-branch workflow independent of source-sync
+PR #6. Run via GitHub Actions workflow_dispatch when upstream
+revalidation is useful. No schedule or push trigger.
 
 The research harness is pinned to 49cf944a0575db4071742ac9bb894198c3030dba
 (#48, 325 named classifications). Each invocation resolves upstream main
@@ -26,7 +25,7 @@ GitHub Actions read-only token is passed only to receipt discovery; no
 privileged/self-hosted runner or secrets are required. This is a functional
 QA check of upstream, not an adversarial-code attestation.
 
-The schedule samples latest main, not every intermediate commit.
+Each manual run samples latest main, not every intermediate commit.
 Receipt lookup is bounded to the latest 100 successful repo runs; a
 busy repo may require replay even when unchanged. Watcher fingerprint
 includes script and workflow bytes. Updating the pinned QA revision or
