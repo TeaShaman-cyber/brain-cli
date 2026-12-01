@@ -10,3 +10,5 @@ if (( $# > 1 )) || { (( $# == 1 )) && [[ "$1" != --wolfram ]]; }; then exit 2; f
 (cd "$out" && duckdb -bail codegraph.duckdb < "$tool_dir/whole.sql") | tee "$out/whole-report.txt"
 python3 -B "$tool_dir/whole_verify.py" "$out/codegraph.duckdb" "$out/verification" "$@"
 python3 -B "$tool_dir/lean_graph_verify.py" "$out/verification"
+python3 -B "$tool_dir/algorithms.py" "$out/verification" "$out/algorithms" "$@"
+(cd "$out" && duckdb -bail codegraph.duckdb < "$tool_dir/algorithms.sql") | tee "$out/algorithms-report.txt"

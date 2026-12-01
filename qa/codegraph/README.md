@@ -187,3 +187,38 @@ The whole graph's certificates are evaluated via Lean --run (not individual
 kernel decide proofs); small positive/negative controls and generic theorem
 are kernel checked. An initial all-root kernel decide run exceeded 65s,
 so this computational route is explicit. No generated full-program Lean proof.
+
+## Corpus-guided graph algorithms (#14)
+
+Repo Search evidence mode (Turso catalog
+46520e15ed5e97636f3730c2ac2e95402b100676b6a026fdba4452bf4e29ff9d,
+42 corpora) found relevant CLRS-Lean references at commit
+9352a92ba9b1d44ad1349f9e57ac31c858ec81b8:
+- Section_20_2_BFS.lean: Graph.bfs, bfsStateWithCost_cost_le.
+- Section_20_5_Strongly_Connected_Components.lean: Graph.IsSCC,
+  kosaraju_initial_scc_invariant, kosaraju_order_contains_vertices.
+- Section_20_4_Topological_Sort.lean: Graph.dfs_finish_time_decreases_on_dag_edge.
+- Section_23_2_Floyd_Warshall.lean: WeightedGraph.fwStep.
+
+These are lexical source references, not verified imports; the CLRS
+redistribution license is unresolved (Repo Search Lab #268).
+The implementation is independent, not copied from the corpus. No external
+Lean dependencies or license-unverified code added. The generic graph
+certificate from #13 establishes reachability, not shortest path minimality.
+
+The whole_run pipeline now independently computes unweighted shortest
+paths with BFS and Floyd-Warshall, validates predecessor and edge-distance
+inequalities, computes SCCs by Kosaraju and verifies condensation topological
+order. Optional Wolfram GraphDistanceMatrix independently hashes each full
+distance matrix. Derived distances, SCC membership and condensation are
+queryable in the same DuckDB snapshot. Distances count call-graph edges,
+not runtime steps or latency. -1 means unreachable in the chosen graph only.
+
+On the exact #13 graph (247 vertices), all 61,009 pairs in each layer
+match between BFS/Floyd-Warshall/Wolfram. Static max finite distance 7,
+possible 8. The only multi-vertex possible SCC contains five signal-handling
+closures in ask/compare/decide/draw/update. Source review confirms their
+indirect calls are to context cancellation functions, not to one another:
+CHA's same-signature candidates explain this overapproximation. No actual
+runtime recursion established. This motivates closure/value-flow refinement
+rather than a bug report. No production changes.
