@@ -1,0 +1,44 @@
+name: CPU model protocol replay
+on:
+  push:
+    branches: [qa/cpu-model-replay]
+    paths: ['qa/cpu/**', '.github/workflows/model-cpu-replay.yml']
+permissions:
+  contents: read
+jobs:
+  cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [smollm2-135m, qwen2.5-0.5b]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+        with:
+          go-version-file: go.mod
+      - name: Resource gate
+        run: |
+          python3 - <<'PY'
+          import os,shutil
+          assert shutil.disk_usage(os.environ['RUNNER_TEMP']).free >= 3*1024**3
+          assert next(int(x.split()[1]) for x in open('/proc/meminfo') if x.startswith('MemAvailable:'))>=2*1024**2
+          PY
+      - name: CPU inference and replay
+        run: |
+          "$GITHUB_WORKSPACE/qa/cpu/run.sh" "$RUNNER_TEMP/brain-cpu" "${{ matrix.model }}"
+      - name: Evidence manifest
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/brain-cpu/evidence"
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: brain-cpu-${{ matrix.model }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/brain-cpu/evidence
+          if-no-files-found: error
+          retention-days: 7
