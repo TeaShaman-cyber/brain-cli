@@ -520,3 +520,37 @@ checkout cmd/research_bounded_decide_update_test.go and run
 go test ./cmd -run '^TestResearchBoundedDecideUpdate$' -count=1 -v.
 Expected failing regression for unmodified source. This extends #6, not
 a new root cause; no installer, external HTTP, real tokens or paid calls.
+
+## Reaching definitions for local cells (#27)
+
+The exporter records allocation/reset, direct store, and load events for
+the existing nonheap, nonescaping Alloc scope. The previous provenance
+projection is unchanged. Normal-CFG dataflow starts at block zero,
+merges predecessor states with union and strongly kills earlier
+definitions on each store or allocation. Loop backedges are iterated
+to saturation. No exceptional recover entry, escaped cells, field or
+array aliasing, implicit flow or path-feasibility claim. Initialization
+is a definition event; no invented SSA value origin for zero.
+
+The independent relational algorithm walks forward from each reachable
+definition, stopping at a redefinition of the same cell. DuckDB checks
+all definition/load pairs and derived value edges, with endpoint checks.
+The load audit explicitly marks non-normal entry and missing definitions.
+Synthetic controls cover overwrite, merge, loop, reallocation, unreachable
+blocks and invalid coordinates; actual Go fixture covers local return
+cells and exclusion of escaping cells. The pipeline computes additional
+matched summaries using the derived edges while keeping baseline tables.
+
+Pinned source: 20 cells, 314 events, 159 loads, 139 definition/load pairs
+(all stores). 20 loads in recover blocks remain UNKNOWN_NON_NORMAL_ENTRY.
+Five new cross-block flows, all in app.LoadImage. This function correctly
+checks the 20 MiB read cap, unlike the already reported response caps.
+
+Source review of LoadImage revealed a separate blocking input bug:
+os.Open before f.Stat means a FIFO without writer blocks before the
+regular-file check. Actual Linux CLI ask --dry-run, regular PNG exit0,
+ /dev/zero exit1, two FIFO trials each blocked over two seconds and then
+immediately rejected after a nonblocking writer opened without data.
+No API calls. The subprocess fixture has bounded waits and cleans up.
+The experiment establishes a blocking window and its release mechanism,
+not a measured infinite duration. See fixtures/image_fifo.py.

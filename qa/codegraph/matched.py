@@ -84,11 +84,14 @@ def explicit_pairs(g, roots, targets, budget=2_000_000):
 def explicit_returns(g, budget=2_000_000):
     return explicit_pairs(g,g.params,g.return_nodes,budget)
 
-def run(root,out):
+def run(root,out,extra_edges=None):
     def rows(name):
         with (root/(name+".csv")).open(newline="") as f:return list(csv.DictReader(f))
     nodes={r["id"]:r["function_id"] for r in rows("provenance_nodes")}
-    g=Graph(nodes,[(r["src"],r["dst"],r["kind"],r["callsite"]) for r in rows("provenance_edges")])
+    edges=rows("provenance_edges")
+    if extra_edges is not None:
+        with extra_edges.open(newline="") as f:edges.extend(csv.DictReader(f))
+    g=Graph(nodes,[(r["src"],r["dst"],r["kind"],r["callsite"]) for r in edges])
     pairs,shortcuts,local=summarize(g)
     assert pairs==explicit_returns(g)
     flat=defaultdict(set,{a:set(bs) for a,bs in g.local.items()})
@@ -126,4 +129,5 @@ def run(root,out):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("root",type=Path);p.add_argument("out",type=Path)
-    args=p.parse_args();run(args.root,args.out)
+    p.add_argument("--extra-edges",type=Path)
+    args=p.parse_args();run(args.root,args.out,args.extra_edges)

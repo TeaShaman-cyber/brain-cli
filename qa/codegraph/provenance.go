@@ -16,6 +16,8 @@ func exportProvenance(out string, funcs []*ssa.Function, ids map[*ssa.Function]s
 	defer nodes.close()
 	defer edges.close()
 	defer operands.close()
+	memory := openTable(out, "memory_events", "function_id", "cell", "block", "ordinal", "kind", "value")
+	defer memory.close()
 	seen := map[string]bool{}
 	node := func(f, key, kind string, t types.Type) string {
 		id := f + "|" + key
@@ -112,14 +114,20 @@ func exportProvenance(out string, funcs []*ssa.Function, ids map[*ssa.Function]s
 				case *ssa.BinOp:
 					transfer(v.X, 0, "compute")
 					transfer(v.Y, 1, "compute")
+				case *ssa.Alloc:
+					if localCell(v) {
+						memory.row(id, values[v], n(b.Index), n(i), "alloc", "")
+					}
 				case *ssa.Store:
 					if a, ok := v.Addr.(*ssa.Alloc); ok && localCell(a) {
 						stored[a] = origin(v.Val, 1)
+						memory.row(id, values[a], n(b.Index), n(i), "store", stored[a])
 					}
 				case *ssa.UnOp:
 					if v.Op == token.MUL {
 						if a, ok := v.X.(*ssa.Alloc); ok && localCell(a) {
 							edge(stored[a], site, "local_store_load", "")
+							memory.row(id, values[a], n(b.Index), n(i), "load", site)
 						}
 					}
 					if v.Op != token.MUL && v.Op != token.ARROW {

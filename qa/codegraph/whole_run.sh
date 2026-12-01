@@ -31,3 +31,7 @@ for f in provenance_nodes.csv provenance_edges.csv provenance_operands.csv; do c
 python3 -B "$tool_dir/provenance_verify.py" "$out/codegraph.duckdb" | tee "$out/provenance-verify.json"
 python3 -B "$tool_dir/matched.py" "$out" "$out/matched"
 (cd "$out" && duckdb -bail codegraph.duckdb < "$tool_dir/matched.sql") | tee "$out/matched-report.txt"
+cmp "$out/memory_events.csv" "$out/dependency-dispatch/memory_events.csv"
+python3 -B "$tool_dir/reaching.py" "$out" "$out/reaching"
+(cd "$out" && duckdb -bail codegraph.duckdb < "$tool_dir/reaching.sql") | tee "$out/reaching-report.txt"
+python3 -B "$tool_dir/matched.py" "$out" "$out/matched-memory" --extra-edges "$out/reaching/edges.csv"
