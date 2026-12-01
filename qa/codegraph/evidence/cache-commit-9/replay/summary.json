@@ -1,0 +1,10 @@
+{
+  "source": "26c7465cf189a3cd6437c2a3e7d5ff3b729c6de3",
+  "cases": 210,
+  "lost": {
+    "stale": 68,
+    "reread": 40,
+    "serialized": 0
+  },
+  "process_lock_controls": 2
+}

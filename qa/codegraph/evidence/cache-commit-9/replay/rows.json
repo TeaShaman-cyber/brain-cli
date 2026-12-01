@@ -1,0 +1,1784 @@
+[
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "AAAABBBB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "AAABABBB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "AAABBABB"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "AAABBBAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "AAABBBBA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "AABAABBB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "AABABABB"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "AABABBAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "AABABBBA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "AABBAABB"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "AABBABAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "AABBABBA"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "AABBBAAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "AABBBABA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "AABBBBAA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "ABAAABBB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "ABAABABB"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "ABAABBAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "ABAABBBA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "ABABAABB"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "ABABABAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "ABABABBA"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "ABABBAAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "ABABBABA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "ABABBBAA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "ABBAAABB"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "ABBAABAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "ABBAABBA"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "ABBABAAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "ABBABABA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "ABBABBAA"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "ABBBAAAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "ABBBAABA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "ABBBABAA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "ABBBBAAA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BAAAABBB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BAAABABB"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BAAABBAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BAAABBBA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BAABAABB"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BAABABAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BAABABBA"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BAABBAAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BAABBABA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BAABBBAA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BABAAABB"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BABAABAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BABAABBA"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BABABAAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BABABABA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BABABBAA"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BABBAAAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BABBAABA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BABBABAA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BABBBAAA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BBAAAABB"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BBAAABAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BBAAABBA"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BBAABAAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BBAABABA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BBAABBAA"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BBABAAAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BBABAABA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BBABABAA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BBABBAAA"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BBBAAAAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BBBAAABA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BBBAABAA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BBBABAAA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "reread",
+    "schedule": "BBBBAAAA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "AAAABBBB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "AAABABBB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "AAABBABB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "AAABBBAB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "AAABBBBA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "AABAABBB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "AABABABB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "AABABBAB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "AABABBBA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "AABBAABB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "AABBABAB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "AABBABBA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "AABBBAAB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "AABBBABA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "AABBBBAA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "ABAAABBB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "ABAABABB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "ABAABBAB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "ABAABBBA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "ABABAABB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "ABABABAB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "ABABABBA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "ABABBAAB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "ABABBABA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "ABABBBAA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "ABBAAABB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "ABBAABAB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "ABBAABBA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "ABBABAAB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "ABBABABA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "ABBABBAA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "ABBBAAAB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "ABBBAABA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "ABBBABAA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "ABBBBAAA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BAAAABBB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BAAABABB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BAAABBAB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BAAABBBA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BAABAABB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BAABABAB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BAABABBA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BAABBAAB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BAABBABA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BAABBBAA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BABAAABB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BABAABAB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BABAABBA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BABABAAB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BABABABA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BABABBAA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BABBAAAB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BABBAABA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BABBABAA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BABBBAAA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BBAAAABB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BBAAABAB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BBAAABBA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BBAABAAB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BBAABABA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BBAABBAA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BBABAAAB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BBABAABA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BBABABAA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BBABBAAA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BBBAAAAB"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BBBAAABA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BBBAABAA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BBBABAAA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "serialized",
+    "schedule": "BBBBAAAA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "AAAABBBB"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "AAABABBB"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "AAABBABB"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "AAABBBAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "AAABBBBA"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "AABAABBB"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "AABABABB"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "AABABBAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "AABABBBA"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "AABBAABB"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "AABBABAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "AABBABBA"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "AABBBAAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "AABBBABA"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "AABBBBAA"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "ABAAABBB"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "ABAABABB"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "ABAABBAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "ABAABBBA"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "ABABAABB"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "ABABABAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "ABABABBA"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "ABABBAAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "ABABBABA"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "ABABBBAA"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "ABBAAABB"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "ABBAABAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "ABBAABBA"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "ABBABAAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "ABBABABA"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "ABBABBAA"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "ABBBAAAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "ABBBAABA"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "ABBBABAA"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "ABBBBAAA"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BAAAABBB"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BAAABABB"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BAAABBAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BAAABBBA"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BAABAABB"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BAABABAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BAABABBA"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BAABBAAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BAABBABA"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BAABBBAA"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BABAAABB"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BABAABAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BABAABBA"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BABABAAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BABABABA"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BABABBAA"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BABBAAAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BABBAABA"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BABBABAA"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BABBBAAA"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BBAAAABB"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BBAAABAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BBAAABBA"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BBAABAAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BBAABABA"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BBAABBAA"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BBABAAAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BBABAABA"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BBABABAA"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BBABBAAA"
+  },
+  {
+    "keys": [
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BBBAAAAB"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BBBAAABA"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BBBAABAA"
+  },
+  {
+    "keys": [
+      "A",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BBBABAAA"
+  },
+  {
+    "keys": [
+      "A",
+      "B",
+      "seed"
+    ],
+    "mode": "stale",
+    "schedule": "BBBBAAAA"
+  }
+]

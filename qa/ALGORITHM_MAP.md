@@ -94,3 +94,11 @@ Evidence codegraph/evidence/draw-allocation-18. No production patch;
 hard-link portability and cleanup-failure semantics remain unverified.
 Next: evaluate the same ownership/atomic-commit invariants for the
 models cache, keeping maintainer's earlier decision in view.
+
+#9 cache counterfactual: qa/concurrency/replay_cache_commit.py, 3 x 70
+schedules with real readCache/writeCache, 210/210 exact model parity.
+Lost-update counts stale68/reread40/serialized0; two actual process
+flock controls pass, unrelated seed preserved. Evidence
+codegraph/evidence/cache-commit-9. Upstream #2 declined, do not reopen
+without real workload evidence. Linux research-only, lock failure,
+deadlines, same-key freshness and portability remain open.

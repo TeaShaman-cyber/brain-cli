@@ -1,0 +1,224 @@
+//go:build linux
+
+package app
+
+import (
+	"bufio"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"sort"
+	"strings"
+	"syscall"
+	"testing"
+	"time"
+)
+
+func researchEntry(key string) modelsCacheEntry {
+	return modelsCacheEntry{FetchedAt: time.Unix(1, 0).UTC(), Models: []string{"fixture-" + key}}
+}
+func researchKeys(t *testing.T) []string {
+	t.Helper()
+	p, e := cachePath()
+	if e != nil {
+		t.Fatal(e)
+	}
+	b, e := os.ReadFile(p)
+	if e != nil {
+		t.Fatal(e)
+	}
+	var actual modelsCache
+	if e = json.Unmarshal(b, &actual); e != nil {
+		t.Fatal(e)
+	}
+	keys := []string{}
+	for k, v := range actual.Entries {
+		if len(v.Models) != 1 || v.Models[0] != "fixture-"+k || !v.FetchedAt.Equal(time.Unix(1, 0)) {
+			t.Fatal("value mismatch", k, v)
+		}
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	return keys
+}
+func researchSeed(t *testing.T) {
+	t.Helper()
+	t.Setenv("XDG_CACHE_HOME", t.TempDir())
+	writeCache(modelsCache{Entries: map[string]modelsCacheEntry{"seed": researchEntry("seed")}})
+	if strings.Join(researchKeys(t), ",") != "seed" {
+		t.Fatal("seed missing")
+	}
+}
+func TestResearchCacheCommitSchedules(t *testing.T) {
+	for _, mode := range []string{"stale", "reread", "serialized"} {
+		for mask := 0; mask < 256; mask++ {
+			schedule := ""
+			for i := 0; i < 8; i++ {
+				if mask&(1<<i) != 0 {
+					schedule += "A"
+				} else {
+					schedule += "B"
+				}
+			}
+			if strings.Count(schedule, "A") != 4 {
+				continue
+			}
+			t.Run(mode+"/"+schedule, func(t *testing.T) {
+				researchSeed(t)
+				count := [2]int{}
+				var snapshots [2]modelsCache
+				for _, actor := range schedule {
+					i := int(actor - 'A')
+					stage := count[i]
+					count[i]++
+					switch stage {
+					case 0:
+						snapshots[i] = readCache()
+					case 1: // abstract successful fetch, no network in this finite test
+					case 2:
+						if mode == "reread" {
+							snapshots[i] = readCache()
+						}
+					case 3:
+						if mode == "serialized" {
+							snapshots[i] = readCache()
+						}
+						k := string(actor)
+						snapshots[i].Entries[k] = researchEntry(k)
+						writeCache(snapshots[i])
+					}
+				}
+				keys := researchKeys(t)
+				row, e := json.Marshal(map[string]any{"mode": mode, "schedule": schedule, "keys": keys})
+				if e != nil {
+					t.Fatal(e)
+				}
+				fmt.Printf("CACHE_ROW %s\n", row)
+				if mode == "serialized" && strings.Join(keys, ",") != "A,B,seed" {
+					t.Fatal("serialized loss")
+				}
+			})
+		}
+	}
+}
+
+// Separate processes share a stable lock inode; no lock is held during
+// the initial snapshot/fetch phase. This is a research-only Linux variant.
+func TestResearchCacheLockChild(t *testing.T) {
+	actor := os.Getenv("RESEARCH_CACHE_ACTOR")
+	if actor != "A" && actor != "B" {
+		return
+	}
+	_ = readCache()
+	fmt.Println("READY")
+	in := bufio.NewScanner(os.Stdin)
+	if !in.Scan() || in.Text() != "begin" {
+		t.Fatal("begin")
+	}
+	p, e := cachePath()
+	if e != nil {
+		t.Fatal(e)
+	}
+	f, e := os.OpenFile(filepath.Join(filepath.Dir(p), "models.lock"), os.O_CREATE|os.O_RDWR, 0600)
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer f.Close()
+	e = syscall.Flock(int(f.Fd()), syscall.LOCK_EX|syscall.LOCK_NB)
+	if errors.Is(e, syscall.EWOULDBLOCK) {
+		fmt.Println("BUSY")
+		e = syscall.Flock(int(f.Fd()), syscall.LOCK_EX)
+	}
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer syscall.Flock(int(f.Fd()), syscall.LOCK_UN)
+	c := readCache()
+	fmt.Println("LOCKED")
+	if !in.Scan() || in.Text() != "commit" {
+		t.Fatal("commit")
+	}
+	c.Entries[actor] = researchEntry(actor)
+	writeCache(c)
+	fmt.Println("COMMITTED")
+}
+func TestResearchCacheProcessLock(t *testing.T) {
+	for _, first := range []string{"A", "B"} {
+		t.Run(first, func(t *testing.T) {
+			researchSeed(t)
+			type child struct {
+				cmd    *exec.Cmd
+				send   func(string)
+				expect func(string)
+			}
+			start := func(actor string) child {
+				cmd := exec.Command(os.Args[0], "-test.run=^TestResearchCacheLockChild$")
+				cmd.Env = append(os.Environ(), "RESEARCH_CACHE_ACTOR="+actor, "GORACE=atexit_sleep_ms=0")
+				in, e := cmd.StdinPipe()
+				if e != nil {
+					t.Fatal(e)
+				}
+				out, e := cmd.StdoutPipe()
+				if e != nil {
+					t.Fatal(e)
+				}
+				cmd.Stderr = os.Stderr
+				if e = cmd.Start(); e != nil {
+					t.Fatal(e)
+				}
+				t.Cleanup(func() { _ = in.Close(); _ = cmd.Process.Kill(); _ = cmd.Wait() })
+				reader := bufio.NewReader(out)
+				expect := func(want string) {
+					type msg struct {
+						s string
+						e error
+					}
+					ch := make(chan msg, 1)
+					go func() { s, e := reader.ReadString('\n'); ch <- msg{strings.TrimSpace(s), e} }()
+					select {
+					case m := <-ch:
+						if m.e != nil || m.s != want {
+							t.Fatalf("expected %s got %s %v", want, m.s, m.e)
+						}
+					case <-time.After(5 * time.Second):
+						t.Fatal("child barrier timeout", want)
+					}
+				}
+				return child{cmd, func(s string) {
+					if _, e := fmt.Fprintln(in, s); e != nil {
+						t.Fatal(e)
+					}
+				}, expect}
+			}
+			a, b := start("A"), start("B")
+			a.expect("READY")
+			b.expect("READY")
+			x, y := a, b
+			if first == "B" {
+				x, y = b, a
+			}
+			x.send("begin")
+			x.expect("LOCKED")
+			y.send("begin")
+			y.expect("BUSY")
+			x.send("commit")
+			x.expect("COMMITTED")
+			y.expect("LOCKED")
+			y.send("commit")
+			y.expect("COMMITTED")
+			for _, c := range []child{x, y} {
+				c.expect("PASS")
+				if e := c.cmd.Wait(); e != nil {
+					t.Fatal(e)
+				}
+			}
+			if strings.Join(researchKeys(t), ",") != "A,B,seed" {
+				t.Fatal("process commit lost entry")
+			}
+			fmt.Println("PROCESS_LOCK_OK", first)
+		})
+	}
+}

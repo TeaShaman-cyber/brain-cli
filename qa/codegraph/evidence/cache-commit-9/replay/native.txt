@@ -1,0 +1,642 @@
+=== RUN   TestResearchCacheCommitSchedules
+=== RUN   TestResearchCacheCommitSchedules/stale/AAAABBBB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"stale","schedule":"AAAABBBB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/AAABABBB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"AAABABBB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/AABAABBB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"AABAABBB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/ABAAABBB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"ABAAABBB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BAAAABBB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"BAAAABBB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/AAABBABB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"AAABBABB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/AABABABB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"AABABABB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/ABAABABB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"ABAABABB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BAAABABB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"BAAABABB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/AABBAABB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"AABBAABB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/ABABAABB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"ABABAABB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BAABAABB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"BAABAABB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/ABBAAABB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"ABBAAABB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BABAAABB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"BABAAABB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BBAAAABB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"BBAAAABB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/AAABBBAB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"AAABBBAB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/AABABBAB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"AABABBAB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/ABAABBAB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"ABAABBAB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BAAABBAB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"BAAABBAB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/AABBABAB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"AABBABAB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/ABABABAB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"ABABABAB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BAABABAB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"BAABABAB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/ABBAABAB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"ABBAABAB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BABAABAB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"BABAABAB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BBAAABAB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"BBAAABAB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/AABBBAAB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"AABBBAAB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/ABABBAAB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"ABABBAAB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BAABBAAB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"BAABBAAB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/ABBABAAB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"ABBABAAB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BABABAAB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"BABABAAB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BBAABAAB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"BBAABAAB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/ABBBAAAB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"ABBBAAAB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BABBAAAB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"BABBAAAB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BBABAAAB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"BBABAAAB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BBBAAAAB
+CACHE_ROW {"keys":["B","seed"],"mode":"stale","schedule":"BBBAAAAB"}
+=== RUN   TestResearchCacheCommitSchedules/stale/AAABBBBA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"AAABBBBA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/AABABBBA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"AABABBBA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/ABAABBBA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"ABAABBBA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BAAABBBA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"BAAABBBA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/AABBABBA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"AABBABBA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/ABABABBA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"ABABABBA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BAABABBA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"BAABABBA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/ABBAABBA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"ABBAABBA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BABAABBA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"BABAABBA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BBAAABBA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"BBAAABBA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/AABBBABA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"AABBBABA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/ABABBABA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"ABABBABA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BAABBABA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"BAABBABA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/ABBABABA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"ABBABABA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BABABABA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"BABABABA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BBAABABA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"BBAABABA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/ABBBAABA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"ABBBAABA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BABBAABA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"BABBAABA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BBABAABA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"BBABAABA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BBBAAABA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"BBBAAABA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/AABBBBAA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"AABBBBAA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/ABABBBAA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"ABABBBAA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BAABBBAA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"BAABBBAA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/ABBABBAA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"ABBABBAA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BABABBAA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"BABABBAA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BBAABBAA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"BBAABBAA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/ABBBABAA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"ABBBABAA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BABBABAA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"BABBABAA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BBABABAA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"BBABABAA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BBBAABAA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"BBBAABAA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/ABBBBAAA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"ABBBBAAA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BABBBAAA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"BABBBAAA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BBABBAAA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"BBABBAAA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BBBABAAA
+CACHE_ROW {"keys":["A","seed"],"mode":"stale","schedule":"BBBABAAA"}
+=== RUN   TestResearchCacheCommitSchedules/stale/BBBBAAAA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"stale","schedule":"BBBBAAAA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/AAAABBBB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"reread","schedule":"AAAABBBB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/AAABABBB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"reread","schedule":"AAABABBB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/AABAABBB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"reread","schedule":"AABAABBB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/ABAAABBB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"reread","schedule":"ABAAABBB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BAAAABBB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"reread","schedule":"BAAAABBB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/AAABBABB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"reread","schedule":"AAABBABB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/AABABABB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"reread","schedule":"AABABABB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/ABAABABB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"reread","schedule":"ABAABABB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BAAABABB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"reread","schedule":"BAAABABB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/AABBAABB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"reread","schedule":"AABBAABB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/ABABAABB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"reread","schedule":"ABABAABB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BAABAABB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"reread","schedule":"BAABAABB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/ABBAAABB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"reread","schedule":"ABBAAABB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BABAAABB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"reread","schedule":"BABAAABB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BBAAAABB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"reread","schedule":"BBAAAABB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/AAABBBAB
+CACHE_ROW {"keys":["B","seed"],"mode":"reread","schedule":"AAABBBAB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/AABABBAB
+CACHE_ROW {"keys":["B","seed"],"mode":"reread","schedule":"AABABBAB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/ABAABBAB
+CACHE_ROW {"keys":["B","seed"],"mode":"reread","schedule":"ABAABBAB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BAAABBAB
+CACHE_ROW {"keys":["B","seed"],"mode":"reread","schedule":"BAAABBAB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/AABBABAB
+CACHE_ROW {"keys":["B","seed"],"mode":"reread","schedule":"AABBABAB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/ABABABAB
+CACHE_ROW {"keys":["B","seed"],"mode":"reread","schedule":"ABABABAB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BAABABAB
+CACHE_ROW {"keys":["B","seed"],"mode":"reread","schedule":"BAABABAB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/ABBAABAB
+CACHE_ROW {"keys":["B","seed"],"mode":"reread","schedule":"ABBAABAB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BABAABAB
+CACHE_ROW {"keys":["B","seed"],"mode":"reread","schedule":"BABAABAB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BBAAABAB
+CACHE_ROW {"keys":["B","seed"],"mode":"reread","schedule":"BBAAABAB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/AABBBAAB
+CACHE_ROW {"keys":["B","seed"],"mode":"reread","schedule":"AABBBAAB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/ABABBAAB
+CACHE_ROW {"keys":["B","seed"],"mode":"reread","schedule":"ABABBAAB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BAABBAAB
+CACHE_ROW {"keys":["B","seed"],"mode":"reread","schedule":"BAABBAAB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/ABBABAAB
+CACHE_ROW {"keys":["B","seed"],"mode":"reread","schedule":"ABBABAAB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BABABAAB
+CACHE_ROW {"keys":["B","seed"],"mode":"reread","schedule":"BABABAAB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BBAABAAB
+CACHE_ROW {"keys":["B","seed"],"mode":"reread","schedule":"BBAABAAB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/ABBBAAAB
+CACHE_ROW {"keys":["B","seed"],"mode":"reread","schedule":"ABBBAAAB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BABBAAAB
+CACHE_ROW {"keys":["B","seed"],"mode":"reread","schedule":"BABBAAAB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BBABAAAB
+CACHE_ROW {"keys":["B","seed"],"mode":"reread","schedule":"BBABAAAB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BBBAAAAB
+CACHE_ROW {"keys":["B","seed"],"mode":"reread","schedule":"BBBAAAAB"}
+=== RUN   TestResearchCacheCommitSchedules/reread/AAABBBBA
+CACHE_ROW {"keys":["A","seed"],"mode":"reread","schedule":"AAABBBBA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/AABABBBA
+CACHE_ROW {"keys":["A","seed"],"mode":"reread","schedule":"AABABBBA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/ABAABBBA
+CACHE_ROW {"keys":["A","seed"],"mode":"reread","schedule":"ABAABBBA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BAAABBBA
+CACHE_ROW {"keys":["A","seed"],"mode":"reread","schedule":"BAAABBBA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/AABBABBA
+CACHE_ROW {"keys":["A","seed"],"mode":"reread","schedule":"AABBABBA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/ABABABBA
+CACHE_ROW {"keys":["A","seed"],"mode":"reread","schedule":"ABABABBA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BAABABBA
+CACHE_ROW {"keys":["A","seed"],"mode":"reread","schedule":"BAABABBA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/ABBAABBA
+CACHE_ROW {"keys":["A","seed"],"mode":"reread","schedule":"ABBAABBA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BABAABBA
+CACHE_ROW {"keys":["A","seed"],"mode":"reread","schedule":"BABAABBA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BBAAABBA
+CACHE_ROW {"keys":["A","seed"],"mode":"reread","schedule":"BBAAABBA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/AABBBABA
+CACHE_ROW {"keys":["A","seed"],"mode":"reread","schedule":"AABBBABA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/ABABBABA
+CACHE_ROW {"keys":["A","seed"],"mode":"reread","schedule":"ABABBABA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BAABBABA
+CACHE_ROW {"keys":["A","seed"],"mode":"reread","schedule":"BAABBABA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/ABBABABA
+CACHE_ROW {"keys":["A","seed"],"mode":"reread","schedule":"ABBABABA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BABABABA
+CACHE_ROW {"keys":["A","seed"],"mode":"reread","schedule":"BABABABA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BBAABABA
+CACHE_ROW {"keys":["A","seed"],"mode":"reread","schedule":"BBAABABA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/ABBBAABA
+CACHE_ROW {"keys":["A","seed"],"mode":"reread","schedule":"ABBBAABA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BABBAABA
+CACHE_ROW {"keys":["A","seed"],"mode":"reread","schedule":"BABBAABA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BBABAABA
+CACHE_ROW {"keys":["A","seed"],"mode":"reread","schedule":"BBABAABA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BBBAAABA
+CACHE_ROW {"keys":["A","seed"],"mode":"reread","schedule":"BBBAAABA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/AABBBBAA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"reread","schedule":"AABBBBAA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/ABABBBAA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"reread","schedule":"ABABBBAA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BAABBBAA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"reread","schedule":"BAABBBAA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/ABBABBAA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"reread","schedule":"ABBABBAA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BABABBAA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"reread","schedule":"BABABBAA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BBAABBAA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"reread","schedule":"BBAABBAA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/ABBBABAA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"reread","schedule":"ABBBABAA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BABBABAA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"reread","schedule":"BABBABAA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BBABABAA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"reread","schedule":"BBABABAA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BBBAABAA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"reread","schedule":"BBBAABAA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/ABBBBAAA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"reread","schedule":"ABBBBAAA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BABBBAAA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"reread","schedule":"BABBBAAA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BBABBAAA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"reread","schedule":"BBABBAAA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BBBABAAA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"reread","schedule":"BBBABAAA"}
+=== RUN   TestResearchCacheCommitSchedules/reread/BBBBAAAA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"reread","schedule":"BBBBAAAA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/AAAABBBB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"AAAABBBB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/AAABABBB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"AAABABBB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/AABAABBB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"AABAABBB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/ABAAABBB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"ABAAABBB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BAAAABBB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BAAAABBB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/AAABBABB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"AAABBABB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/AABABABB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"AABABABB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/ABAABABB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"ABAABABB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BAAABABB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BAAABABB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/AABBAABB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"AABBAABB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/ABABAABB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"ABABAABB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BAABAABB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BAABAABB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/ABBAAABB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"ABBAAABB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BABAAABB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BABAAABB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BBAAAABB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BBAAAABB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/AAABBBAB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"AAABBBAB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/AABABBAB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"AABABBAB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/ABAABBAB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"ABAABBAB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BAAABBAB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BAAABBAB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/AABBABAB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"AABBABAB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/ABABABAB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"ABABABAB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BAABABAB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BAABABAB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/ABBAABAB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"ABBAABAB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BABAABAB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BABAABAB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BBAAABAB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BBAAABAB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/AABBBAAB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"AABBBAAB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/ABABBAAB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"ABABBAAB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BAABBAAB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BAABBAAB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/ABBABAAB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"ABBABAAB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BABABAAB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BABABAAB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BBAABAAB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BBAABAAB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/ABBBAAAB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"ABBBAAAB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BABBAAAB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BABBAAAB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BBABAAAB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BBABAAAB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BBBAAAAB
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BBBAAAAB"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/AAABBBBA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"AAABBBBA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/AABABBBA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"AABABBBA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/ABAABBBA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"ABAABBBA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BAAABBBA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BAAABBBA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/AABBABBA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"AABBABBA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/ABABABBA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"ABABABBA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BAABABBA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BAABABBA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/ABBAABBA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"ABBAABBA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BABAABBA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BABAABBA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BBAAABBA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BBAAABBA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/AABBBABA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"AABBBABA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/ABABBABA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"ABABBABA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BAABBABA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BAABBABA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/ABBABABA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"ABBABABA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BABABABA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BABABABA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BBAABABA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BBAABABA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/ABBBAABA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"ABBBAABA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BABBAABA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BABBAABA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BBABAABA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BBABAABA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BBBAAABA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BBBAAABA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/AABBBBAA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"AABBBBAA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/ABABBBAA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"ABABBBAA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BAABBBAA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BAABBBAA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/ABBABBAA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"ABBABBAA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BABABBAA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BABABBAA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BBAABBAA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BBAABBAA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/ABBBABAA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"ABBBABAA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BABBABAA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BABBABAA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BBABABAA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BBABABAA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BBBAABAA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BBBAABAA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/ABBBBAAA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"ABBBBAAA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BABBBAAA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BABBBAAA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BBABBAAA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BBABBAAA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BBBABAAA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BBBABAAA"}
+=== RUN   TestResearchCacheCommitSchedules/serialized/BBBBAAAA
+CACHE_ROW {"keys":["A","B","seed"],"mode":"serialized","schedule":"BBBBAAAA"}
+--- PASS: TestResearchCacheCommitSchedules (0.39s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/AAAABBBB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/AAABABBB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/AABAABBB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/ABAAABBB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BAAAABBB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/AAABBABB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/AABABABB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/ABAABABB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BAAABABB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/AABBAABB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/ABABAABB (0.01s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BAABAABB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/ABBAAABB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BABAAABB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BBAAAABB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/AAABBBAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/AABABBAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/ABAABBAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BAAABBAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/AABBABAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/ABABABAB (0.01s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BAABABAB (0.01s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/ABBAABAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BABAABAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BBAAABAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/AABBBAAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/ABABBAAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BAABBAAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/ABBABAAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BABABAAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BBAABAAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/ABBBAAAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BABBAAAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BBABAAAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BBBAAAAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/AAABBBBA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/AABABBBA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/ABAABBBA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BAAABBBA (0.01s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/AABBABBA (0.01s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/ABABABBA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BAABABBA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/ABBAABBA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BABAABBA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BBAAABBA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/AABBBABA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/ABABBABA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BAABBABA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/ABBABABA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BABABABA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BBAABABA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/ABBBAABA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BABBAABA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BBABAABA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BBBAAABA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/AABBBBAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/ABABBBAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BAABBBAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/ABBABBAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BABABBAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BBAABBAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/ABBBABAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BABBABAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BBABABAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BBBAABAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/ABBBBAAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BABBBAAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BBABBAAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BBBABAAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/stale/BBBBAAAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/AAAABBBB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/AAABABBB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/AABAABBB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/ABAAABBB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BAAAABBB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/AAABBABB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/AABABABB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/ABAABABB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BAAABABB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/AABBAABB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/ABABAABB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BAABAABB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/ABBAAABB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BABAAABB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BBAAAABB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/AAABBBAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/AABABBAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/ABAABBAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BAAABBAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/AABBABAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/ABABABAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BAABABAB (0.01s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/ABBAABAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BABAABAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BBAAABAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/AABBBAAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/ABABBAAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BAABBAAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/ABBABAAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BABABAAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BBAABAAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/ABBBAAAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BABBAAAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BBABAAAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BBBAAAAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/AAABBBBA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/AABABBBA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/ABAABBBA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BAAABBBA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/AABBABBA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/ABABABBA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BAABABBA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/ABBAABBA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BABAABBA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BBAAABBA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/AABBBABA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/ABABBABA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BAABBABA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/ABBABABA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BABABABA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BBAABABA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/ABBBAABA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BABBAABA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BBABAABA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BBBAAABA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/AABBBBAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/ABABBBAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BAABBBAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/ABBABBAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BABABBAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BBAABBAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/ABBBABAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BABBABAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BBABABAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BBBAABAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/ABBBBAAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BABBBAAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BBABBAAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BBBABAAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/reread/BBBBAAAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/AAAABBBB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/AAABABBB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/AABAABBB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/ABAAABBB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BAAAABBB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/AAABBABB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/AABABABB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/ABAABABB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BAAABABB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/AABBAABB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/ABABAABB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BAABAABB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/ABBAAABB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BABAAABB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BBAAAABB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/AAABBBAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/AABABBAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/ABAABBAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BAAABBAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/AABBABAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/ABABABAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BAABABAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/ABBAABAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BABAABAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BBAAABAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/AABBBAAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/ABABBAAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BAABBAAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/ABBABAAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BABABAAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BBAABAAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/ABBBAAAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BABBAAAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BBABAAAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BBBAAAAB (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/AAABBBBA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/AABABBBA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/ABAABBBA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BAAABBBA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/AABBABBA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/ABABABBA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BAABABBA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/ABBAABBA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BABAABBA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BBAAABBA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/AABBBABA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/ABABBABA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BAABBABA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/ABBABABA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BABABABA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BBAABABA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/ABBBAABA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BABBAABA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BBABAABA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BBBAAABA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/AABBBBAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/ABABBBAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BAABBBAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/ABBABBAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BABABBAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BBAABBAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/ABBBABAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BABBABAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BBABABAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BBBAABAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/ABBBBAAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BABBBAAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BBABBAAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BBBABAAA (0.00s)
+    --- PASS: TestResearchCacheCommitSchedules/serialized/BBBBAAAA (0.00s)
+=== RUN   TestResearchCacheProcessLock
+=== RUN   TestResearchCacheProcessLock/A
+PROCESS_LOCK_OK A
+=== RUN   TestResearchCacheProcessLock/B
+PROCESS_LOCK_OK B
+--- PASS: TestResearchCacheProcessLock (0.05s)
+    --- PASS: TestResearchCacheProcessLock/A (0.02s)
+    --- PASS: TestResearchCacheProcessLock/B (0.02s)
+PASS
+ok  	github.com/icheer/brain-cli/internal/app	1.451s
