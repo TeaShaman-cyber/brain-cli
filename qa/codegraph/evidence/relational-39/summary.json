@@ -1,0 +1,10 @@
+{
+  "certificates": 3,
+  "targets": 3,
+  "sites": 157,
+  "ABSTRACT_WITNESS": 41,
+  "SAFE_IN_COMPLETE_MODEL": 3,
+  "SAFE_IN_INDUCTIVE_MODEL": 88,
+  "SAFE_IN_RELATIONAL_MODEL": 3,
+  "UNKNOWN_BUDGET": 22
+}

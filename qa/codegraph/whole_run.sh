@@ -56,3 +56,4 @@ python3 -B "$tool_dir/verify_symbolic_paths.py" "$out" "$out/symbolic-paths" | t
 python3 -B "$tool_dir/loop_invariants.py" "$out" "$out/loop-invariants"
 python3 -B "$tool_dir/verify_loop_invariants.py" "$out" "$out/loop-invariants" | tee "$out/loop-invariants-verify.json"
 (cd "$tool_dir/.." && ~/.elan/bin/lean LoopBounds.lean) | tee "$out/loop-bounds.txt"
+python3 -B "$tool_dir/relational_invariants.py" "$out" "$out/relational-invariants"

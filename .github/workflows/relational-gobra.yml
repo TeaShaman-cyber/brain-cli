@@ -1,0 +1,27 @@
+name: Relational Gobra verification
+on:
+  push:
+    branches: [qa/relational-invariants]
+    paths: ['qa/gobra/generate_relational.py','qa/gobra/test_relational.py','qa/gobra/run_relational.sh','qa/gobra/fixtures/invalid-relational.gobra','qa/codegraph/evidence/relational-39/certificates.jsonl','.github/workflows/relational-gobra.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: qa/gobra/run_relational.sh
+      - if: always()
+        run: |
+          cd "$RUNNER_TEMP/relational-gobra"
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: relational-gobra-${{ github.run_id }}
+          path: ${{ runner.temp }}/relational-gobra
+          if-no-files-found: error
+          retention-days: 7

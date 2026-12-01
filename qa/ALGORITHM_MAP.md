@@ -1,0 +1,27 @@
+# Research map — read the relevant row, not the whole history
+
+Baseline production source: icheer/brain-cli 26c7465cf189a3cd6437c2a3e7d5ff3b729c6de3 (Linux amd64, Go 1.27.3). Historical receipts are immutable, not proof of a later revision. Entry point: codegraph/whole_run.sh CLEAN_SOURCE NEW_OUTPUT --wolfram. Exact tool versions and inputs in evidence directories. No persistent services required.
+
+| Layer | Implementation (relative to qa/) | Invariant / boundary | Receipt |
+|---|---|---|---|
+| SSA + graph | codegraph/main.go, whole.sql | Build-selected source functions; static calls distinct from CHA/VTA possibilities; no dependency-body coverage claim | codegraph/evidence/whole-13, interval-30 |
+| Reachability / SCC / shortest paths | codegraph/algorithms.py, algorithms.sql, GraphCertificate.lean | BFS/Floyd/Kosaraju/Kahn; Wolfram parity; Lean generic reachability checker, not full Go semantics | codegraph/evidence/algorithms-14 |
+| Effects | codegraph/effects.py, effects.sql, EffectFixpoint.lean | Finite union least fixpoint; opaque effects remain unknown; not purity proof | codegraph/evidence/effects-15 |
+| Error/resource protocols | codegraph/obligations.sql, error_slots.go, error_flow.sql, sonar_rules.sql | Normal CFG, typed slots; UNUSED not necessarily bug; Sonar adaptations only selected rules | codegraph/evidence/obligations-20, error-flow-21, sonar-19 |
+| Dispatch | codegraph/value_flow.sql, value_verify.py | Dependency-aware VTA is possible calls, not observed paths | codegraph/evidence/value-24 |
+| Provenance / matched calls | codegraph/provenance.go, matched.py | Tuple slot identity; callsite-matched return summaries; no general heap/capture/dynamic semantics | codegraph/evidence/provenance-25, matched-26 |
+| Reaching definitions | codegraph/reaching.py, reaching.sql | Strong updates for direct nonescaping cells; allocation resets; exceptional entries unknown | codegraph/evidence/reaching-27 |
+| Signed intervals | codegraph/numeric_projection.go, intervals.py, interval_flow.py | Machine wrap; CFG joins/widening; opaque ranges conservative; matched static numeric calls | codegraph/evidence/interval-30, interval-flow-31 |
+| Fields | codegraph/field_projection.go, field_contracts.py | Normal nil-error return contracts and bounded field identity; unknown alias/escape remains top | codegraph/evidence/fields-32 |
+| Arithmetic witnesses | codegraph/arithmetic_witnesses.py, generate_boundary_tests.py | Operand rectangles are not feasible paths; executable Go replay; reviewed adapters bind application inputs | codegraph/evidence/witnesses-33 |
+| Symbolic paths | codegraph/symbolic_paths.py, verify_symbolic_paths.py | Affine values, bounded search, opaque nondeterminism; cutoff means UNKNOWN, not safety | codegraph/evidence/symbolic-34 |
+| Unit-step induction | codegraph/loop_invariants.py, verify_loop_invariants.py, LoopBounds.lean | Constant bases, all latch inputs, mandatory edge guards; cut re-entry at header; prove increment before post-guard | codegraph/evidence/loop-35 |
+| Independent queries | external-engines/queries/, compare.py | CodeQL source coordinates vs SSA; 147 calls / 116 discards / 3 read flows exact; default suite silence not proof | external-engines/evidence/37 |
+| GoProve | external-engines/run.sh | Original SSA panic, x/tools compatibility arm; int64 overflow unsupported; warnings not confirmed bugs | external-engines/evidence/37 |
+| Gobra | gobra/generate.py, run.sh, verify.py | 326 conditional arithmetic obligations from 92 certificates; pinned OCI, overflow enabled, negative controls; not whole-program proof | gobra/evidence/38 |
+
+## Working checkpoint
+
+#35: 157 previously flagged arithmetic sites = 91 safe within supported models, 41 abstract witnesses, 25 unknown. #38 verifies the arithmetic obligations independently, does not alter counts. Keep previous witnesses, do not erase unknowns merely because a different analyzer is silent. Actual defects require runtime evidence. External-tool backlog #36 remains open. PR #6 synchronization separate from research; do not infer acceptance from green research runs.
+
+For a new experiment: read only the matching implementation + receipt, confirm exact graph provenance, use existing fixtures and deterministic QA, persist new source/receipt. A generated certificate is an explicit contract between layers; a proof of arithmetic does not establish that its preconditions hold in the original program.
