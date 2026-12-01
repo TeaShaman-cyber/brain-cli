@@ -1,0 +1,3717 @@
+{
+  "functions": [
+    {
+      "id": "(*github.com/icheer/brain-cli/cmd.lockedWriter).Write",
+      "name": "Write",
+      "path": "cmd/compare.go",
+      "line": 160,
+      "crap": 1.0,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "(*github.com/icheer/brain-cli/internal/app.AskEngine).Ask",
+      "name": "Ask",
+      "path": "internal/app/engine.go",
+      "line": 38,
+      "crap": 14.010754912,
+      "fan_in": 3,
+      "command_roots": 2
+    },
+    {
+      "id": "(*github.com/icheer/brain-cli/internal/app.AskEngine).backoff",
+      "name": "backoff",
+      "path": "internal/app/engine.go",
+      "line": 137,
+      "crap": 8.298077632,
+      "fan_in": 1,
+      "command_roots": 2
+    },
+    {
+      "id": "(*github.com/icheer/brain-cli/internal/app.InputError).Error",
+      "name": "Error",
+      "path": "internal/app/input.go",
+      "line": 18,
+      "crap": 1.0,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "(*github.com/icheer/brain-cli/internal/app.TooLargeError).Error",
+      "name": "Error",
+      "path": "internal/app/input.go",
+      "line": 29,
+      "crap": 6.0,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "(*github.com/icheer/brain-cli/internal/config.FileError).Error",
+      "name": "Error",
+      "path": "internal/config/config.go",
+      "line": 99,
+      "crap": 1.0,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "(*github.com/icheer/brain-cli/internal/decide.Client).Do",
+      "name": "Do",
+      "path": "internal/decide/decide.go",
+      "line": 65,
+      "crap": 19.509018012000002,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "(*github.com/icheer/brain-cli/internal/decide.Client).Endpoint",
+      "name": "Endpoint",
+      "path": "internal/decide/decide.go",
+      "line": 59,
+      "crap": 1.0,
+      "fan_in": 2,
+      "command_roots": 1
+    },
+    {
+      "id": "(*github.com/icheer/brain-cli/internal/decide.Client).post",
+      "name": "post",
+      "path": "internal/decide/decide.go",
+      "line": 130,
+      "crap": 8.862801408,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "(*github.com/icheer/brain-cli/internal/decide.QuestionBuilder).AddJSON",
+      "name": "AddJSON",
+      "path": "internal/decide/decide.go",
+      "line": 180,
+      "crap": 4.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "(*github.com/icheer/brain-cli/internal/decide.QuestionBuilder).AddNoul",
+      "name": "AddNoul",
+      "path": "internal/decide/decide.go",
+      "line": 195,
+      "crap": 2.0625,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "(*github.com/icheer/brain-cli/internal/decide.QuestionBuilder).Raw",
+      "name": "Raw",
+      "path": "internal/decide/decide.go",
+      "line": 204,
+      "crap": 4.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "(*github.com/icheer/brain-cli/internal/decide.QuestionBuilder).add",
+      "name": "add",
+      "path": "internal/decide/decide.go",
+      "line": 223,
+      "crap": 3.0,
+      "fan_in": 2,
+      "command_roots": 1
+    },
+    {
+      "id": "(*github.com/icheer/brain-cli/internal/draw.Client).Endpoint",
+      "name": "Endpoint",
+      "path": "internal/draw/draw.go",
+      "line": 172,
+      "crap": 3.0,
+      "fan_in": 3,
+      "command_roots": 1
+    },
+    {
+      "id": "(*github.com/icheer/brain-cli/internal/draw.Client).Generate",
+      "name": "Generate",
+      "path": "internal/draw/draw.go",
+      "line": 184,
+      "crap": 4.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "(*github.com/icheer/brain-cli/internal/draw.Client).download",
+      "name": "download",
+      "path": "internal/draw/draw.go",
+      "line": 530,
+      "crap": 11.189506048,
+      "fan_in": 2,
+      "command_roots": 1
+    },
+    {
+      "id": "(*github.com/icheer/brain-cli/internal/draw.Client).gemini",
+      "name": "gemini",
+      "path": "internal/draw/draw.go",
+      "line": 374,
+      "crap": 30.807956368,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "(*github.com/icheer/brain-cli/internal/draw.Client).openai",
+      "name": "openai",
+      "path": "internal/draw/draw.go",
+      "line": 222,
+      "crap": 30.312713536,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "(*github.com/icheer/brain-cli/internal/draw.Client).post",
+      "name": "post",
+      "path": "internal/draw/draw.go",
+      "line": 487,
+      "crap": 12.248832,
+      "fan_in": 2,
+      "command_roots": 1
+    },
+    {
+      "id": "(*github.com/icheer/brain-cli/internal/draw.NoImageError).Error",
+      "name": "Error",
+      "path": "internal/draw/draw.go",
+      "line": 142,
+      "crap": 12.0,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "(*github.com/icheer/brain-cli/internal/exitcode.Error).Error",
+      "name": "Error",
+      "path": "internal/exitcode/exitcode.go",
+      "line": 28,
+      "crap": 1.0,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "(*github.com/icheer/brain-cli/internal/gateway.Client).ChatCompletionStream",
+      "name": "ChatCompletionStream",
+      "path": "internal/gateway/sse.go",
+      "line": 76,
+      "crap": 43.147008443,
+      "fan_in": 2,
+      "command_roots": 3
+    },
+    {
+      "id": "(*github.com/icheer/brain-cli/internal/gateway.Client).ListModels",
+      "name": "ListModels",
+      "path": "internal/gateway/client.go",
+      "line": 126,
+      "crap": 3.0,
+      "fan_in": 3,
+      "command_roots": 3
+    },
+    {
+      "id": "(*github.com/icheer/brain-cli/internal/gateway.Client).do",
+      "name": "do",
+      "path": "internal/gateway/client.go",
+      "line": 139,
+      "crap": 16.289904000000003,
+      "fan_in": 1,
+      "command_roots": 3
+    },
+    {
+      "id": "(*github.com/icheer/brain-cli/internal/gateway.IncompleteStreamError).Error",
+      "name": "Error",
+      "path": "internal/gateway/client.go",
+      "line": 105,
+      "crap": 1.0,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "(*github.com/icheer/brain-cli/internal/gateway.StatusError).Error",
+      "name": "Error",
+      "path": "internal/gateway/client.go",
+      "line": 93,
+      "crap": 1.0,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "(*github.com/icheer/brain-cli/internal/gateway.TimeoutError).Error",
+      "name": "Error",
+      "path": "internal/gateway/client.go",
+      "line": 116,
+      "crap": 2.0,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "(*github.com/icheer/brain-cli/internal/gateway.TimeoutError).Unwrap",
+      "name": "Unwrap",
+      "path": "internal/gateway/client.go",
+      "line": 123,
+      "crap": 1.0,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "(github.com/icheer/brain-cli/cmd.councilLang).T",
+      "name": "T",
+      "path": "cmd/council.go",
+      "line": 211,
+      "crap": 2.0,
+      "fan_in": 2,
+      "command_roots": 3
+    },
+    {
+      "id": "(github.com/icheer/brain-cli/cmd.councilLang).Tf",
+      "name": "Tf",
+      "path": "cmd/council.go",
+      "line": 218,
+      "crap": 2.0,
+      "fan_in": 2,
+      "command_roots": 1
+    },
+    {
+      "id": "(github.com/icheer/brain-cli/internal/config.Config).StrictCompletion",
+      "name": "StrictCompletion",
+      "path": "internal/config/config.go",
+      "line": 67,
+      "crap": 2.0,
+      "fan_in": 5,
+      "command_roots": 4
+    },
+    {
+      "id": "github.com/icheer/brain-cli.main",
+      "name": "main",
+      "path": "main.go",
+      "line": 8,
+      "crap": 2.0,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.Execute",
+      "name": "Execute",
+      "path": "cmd/root.go",
+      "line": 110,
+      "crap": 2.0,
+      "fan_in": 1,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.applyFastLanePrecedence",
+      "name": "applyFastLanePrecedence",
+      "path": "cmd/extras.go",
+      "line": 73,
+      "crap": 6.0,
+      "fan_in": 3,
+      "command_roots": 3
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.applyUserAgent",
+      "name": "applyUserAgent",
+      "path": "cmd/root.go",
+      "line": 118,
+      "crap": 2.0,
+      "fan_in": 8,
+      "command_roots": 8
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.assembleMessages",
+      "name": "assembleMessages",
+      "path": "cmd/assemble.go",
+      "line": 37,
+      "crap": 10.0079507,
+      "fan_in": 3,
+      "command_roots": 3
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.buildCouncilMessages",
+      "name": "buildCouncilMessages",
+      "path": "cmd/council.go",
+      "line": 310,
+      "crap": 1.0,
+      "fan_in": 2,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.buildEditorCmd",
+      "name": "buildEditorCmd",
+      "path": "cmd/config.go",
+      "line": 152,
+      "crap": 5.2735262,
+      "fan_in": 1,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.cacheSuffix",
+      "name": "cacheSuffix",
+      "path": "cmd/models.go",
+      "line": 129,
+      "crap": 2.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.cfgSetValue",
+      "name": "cfgSetValue",
+      "path": "cmd/config.go",
+      "line": 267,
+      "crap": 141.31007924699998,
+      "fan_in": 1,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.cfgValue",
+      "name": "cfgValue",
+      "path": "cmd/config.go",
+      "line": 229,
+      "crap": 17.050753024,
+      "fan_in": 2,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.chineseRatio",
+      "name": "chineseRatio",
+      "path": "cmd/council.go",
+      "line": 226,
+      "crap": 7.095703125,
+      "fan_in": 1,
+      "command_roots": 3
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.cleanupOld",
+      "name": "cleanupOld",
+      "path": "cmd/update.go",
+      "line": 466,
+      "crap": 6.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.cmpVersion",
+      "name": "cmpVersion",
+      "path": "cmd/update.go",
+      "line": 371,
+      "crap": 10.0091125,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.cmpVersion$1",
+      "name": "cmpVersion$1",
+      "path": "cmd/update.go",
+      "line": 372,
+      "crap": null,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.compareWorstCode",
+      "name": "compareWorstCode",
+      "path": "cmd/compare.go",
+      "line": 494,
+      "crap": 3.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.councilInstruction",
+      "name": "councilInstruction",
+      "path": "cmd/council.go",
+      "line": 268,
+      "crap": 3.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.councilRules",
+      "name": "councilRules",
+      "path": "cmd/council.go",
+      "line": 242,
+      "crap": 2.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.councilTranscriptPart",
+      "name": "councilTranscriptPart",
+      "path": "cmd/council.go",
+      "line": 290,
+      "crap": 4.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.dataTagDeclaration",
+      "name": "dataTagDeclaration",
+      "path": "cmd/assemble.go",
+      "line": 15,
+      "crap": 1.0,
+      "fan_in": 1,
+      "command_roots": 3
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.defaultEditor",
+      "name": "defaultEditor",
+      "path": "cmd/config.go",
+      "line": 208,
+      "crap": 2.147704148,
+      "fan_in": 1,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.drawExtraBodyFlagsHelp",
+      "name": "drawExtraBodyFlagsHelp",
+      "path": "cmd/draw.go",
+      "line": 143,
+      "crap": 1.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.drawExtraHeadersFlagsHelp",
+      "name": "drawExtraHeadersFlagsHelp",
+      "path": "cmd/draw.go",
+      "line": 148,
+      "crap": 1.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.ensureSingleNewline",
+      "name": "ensureSingleNewline",
+      "path": "cmd/ask.go",
+      "line": 476,
+      "crap": 1.0,
+      "fan_in": 3,
+      "command_roots": 3
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.errorTypeForCode",
+      "name": "errorTypeForCode",
+      "path": "cmd/errors.go",
+      "line": 61,
+      "crap": 72.0,
+      "fan_in": 6,
+      "command_roots": 6
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.errorTypeInfo",
+      "name": "errorTypeInfo",
+      "path": "cmd/errors.go",
+      "line": 33,
+      "crap": 9.648,
+      "fan_in": 7,
+      "command_roots": 5
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.exitCodeFor",
+      "name": "exitCodeFor",
+      "path": "cmd/errors.go",
+      "line": 12,
+      "crap": 6.0,
+      "fan_in": 9,
+      "command_roots": 7
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.extFor",
+      "name": "extFor",
+      "path": "cmd/draw.go",
+      "line": 543,
+      "crap": 11.9034163,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.extraBodyFlagsHelp",
+      "name": "extraBodyFlagsHelp",
+      "path": "cmd/extras.go",
+      "line": 208,
+      "crap": 1.0,
+      "fan_in": 3,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.extraHeadersFlagsHelp",
+      "name": "extraHeadersFlagsHelp",
+      "path": "cmd/extras.go",
+      "line": 213,
+      "crap": 1.0,
+      "fan_in": 3,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.fetchLatestTag",
+      "name": "fetchLatestTag",
+      "path": "cmd/update.go",
+      "line": 282,
+      "crap": 22.257328183000002,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.fetchLatestTagViaRedirect",
+      "name": "fetchLatestTagViaRedirect",
+      "path": "cmd/update.go",
+      "line": 339,
+      "crap": 6.167668668,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.fetchLatestTagViaRedirect$1",
+      "name": "fetchLatestTagViaRedirect$1",
+      "path": "cmd/update.go",
+      "line": 346,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.fileExists",
+      "name": "fileExists",
+      "path": "cmd/update.go",
+      "line": 458,
+      "crap": 2.0,
+      "fan_in": 4,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.findSkillDir",
+      "name": "findSkillDir",
+      "path": "cmd/update.go",
+      "line": 244,
+      "crap": 12.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.findSkillDir$1",
+      "name": "findSkillDir$1",
+      "path": "cmd/update.go",
+      "line": 245,
+      "crap": null,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.findSkillDir$2",
+      "name": "findSkillDir$2",
+      "path": "cmd/update.go",
+      "line": 248,
+      "crap": null,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.firstLine",
+      "name": "firstLine",
+      "path": "cmd/compare.go",
+      "line": 505,
+      "crap": 2.147704148,
+      "fan_in": 2,
+      "command_roots": 2
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.firstNonEmpty",
+      "name": "firstNonEmpty",
+      "path": "cmd/config.go",
+      "line": 215,
+      "crap": 3.0,
+      "fan_in": 2,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.hasAliasAssignmentKey",
+      "name": "hasAliasAssignmentKey",
+      "path": "cmd/council.go",
+      "line": 901,
+      "crap": 6.027128556,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.hasStandaloneToken",
+      "name": "hasStandaloneToken",
+      "path": "cmd/council.go",
+      "line": 923,
+      "crap": 7.603993159,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.humanBytes",
+      "name": "humanBytes",
+      "path": "cmd/ask.go",
+      "line": 489,
+      "crap": 5.197265625,
+      "fan_in": 2,
+      "command_roots": 5
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.humanCount",
+      "name": "humanCount",
+      "path": "cmd/ask.go",
+      "line": 481,
+      "crap": 2.147704148,
+      "fan_in": 4,
+      "command_roots": 3
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.humanMillis",
+      "name": "humanMillis",
+      "path": "cmd/ping.go",
+      "line": 228,
+      "crap": 2.147704148,
+      "fan_in": 3,
+      "command_roots": 3
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.init$1",
+      "name": "init$1",
+      "path": "cmd/extras.go",
+      "line": 133,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.init$2",
+      "name": "init$2",
+      "path": "cmd/init.go",
+      "line": 229,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.init$3",
+      "name": "init$3",
+      "path": "cmd/init.go",
+      "line": 230,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.init$4",
+      "name": "init$4",
+      "path": "cmd/init.go",
+      "line": 231,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.init$5",
+      "name": "init$5",
+      "path": "cmd/init.go",
+      "line": 232,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.init$6",
+      "name": "init$6",
+      "path": "cmd/update.go",
+      "line": 39,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.initAliases",
+      "name": "initAliases",
+      "path": "cmd/init.go",
+      "line": 241,
+      "crap": 10.3511808,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.initAliases$1",
+      "name": "initAliases$1",
+      "path": "cmd/init.go",
+      "line": 242,
+      "crap": null,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.installerArgs",
+      "name": "installerArgs",
+      "path": "cmd/update.go",
+      "line": 409,
+      "crap": 18.174,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.isIdentByte",
+      "name": "isIdentByte",
+      "path": "cmd/council.go",
+      "line": 896,
+      "crap": 10.0,
+      "fan_in": 2,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.isStdinPiped",
+      "name": "isStdinPiped",
+      "path": "cmd/root.go",
+      "line": 131,
+      "crap": 12.0,
+      "fan_in": 1,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.mask",
+      "name": "mask",
+      "path": "cmd/config.go",
+      "line": 329,
+      "crap": 3.072,
+      "fan_in": 1,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.newAskCmd",
+      "name": "newAskCmd",
+      "path": "cmd/ask.go",
+      "line": 44,
+      "crap": 1.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.newAskCmd$1",
+      "name": "newAskCmd$1",
+      "path": "cmd/ask.go",
+      "line": 65,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.newCompareCmd",
+      "name": "newCompareCmd",
+      "path": "cmd/compare.go",
+      "line": 43,
+      "crap": 1.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.newCompareCmd$1",
+      "name": "newCompareCmd$1",
+      "path": "cmd/compare.go",
+      "line": 72,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.newConfigCmd",
+      "name": "newConfigCmd",
+      "path": "cmd/config.go",
+      "line": 27,
+      "crap": 25.343520587999993,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.newConfigCmd$1",
+      "name": "newConfigCmd$1",
+      "path": "cmd/config.go",
+      "line": 49,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.newConfigCmd$2",
+      "name": "newConfigCmd$2",
+      "path": "cmd/config.go",
+      "line": 62,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.newConfigCmd$3",
+      "name": "newConfigCmd$3",
+      "path": "cmd/config.go",
+      "line": 79,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.newConfigCmd$4",
+      "name": "newConfigCmd$4",
+      "path": "cmd/config.go",
+      "line": 104,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.newConfigCmd$5",
+      "name": "newConfigCmd$5",
+      "path": "cmd/config.go",
+      "line": 123,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.newCouncilCmd",
+      "name": "newCouncilCmd",
+      "path": "cmd/council.go",
+      "line": 46,
+      "crap": 1.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.newCouncilCmd$1",
+      "name": "newCouncilCmd$1",
+      "path": "cmd/council.go",
+      "line": 106,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.newDecideCmd",
+      "name": "newDecideCmd",
+      "path": "cmd/decide.go",
+      "line": 38,
+      "crap": 1.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.newDecideCmd$1",
+      "name": "newDecideCmd$1",
+      "path": "cmd/decide.go",
+      "line": 100,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.newDrawCmd",
+      "name": "newDrawCmd",
+      "path": "cmd/draw.go",
+      "line": 43,
+      "crap": 1.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.newDrawCmd$1",
+      "name": "newDrawCmd$1",
+      "path": "cmd/draw.go",
+      "line": 111,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.newHelpCmd",
+      "name": "newHelpCmd",
+      "path": "cmd/root.go",
+      "line": 35,
+      "crap": 8.664805136999998,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.newHelpCmd$1",
+      "name": "newHelpCmd$1",
+      "path": "cmd/root.go",
+      "line": 43,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.newInitCmd",
+      "name": "newInitCmd",
+      "path": "cmd/init.go",
+      "line": 27,
+      "crap": 1.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.newInitCmd$1",
+      "name": "newInitCmd$1",
+      "path": "cmd/init.go",
+      "line": 56,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.newModelsCmd",
+      "name": "newModelsCmd",
+      "path": "cmd/models.go",
+      "line": 24,
+      "crap": 1.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.newModelsCmd$1",
+      "name": "newModelsCmd$1",
+      "path": "cmd/models.go",
+      "line": 39,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.newPingCmd",
+      "name": "newPingCmd",
+      "path": "cmd/ping.go",
+      "line": 26,
+      "crap": 1.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.newPingCmd$1",
+      "name": "newPingCmd$1",
+      "path": "cmd/ping.go",
+      "line": 49,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.newRootCmd",
+      "name": "newRootCmd",
+      "path": "cmd/root.go",
+      "line": 58,
+      "crap": 1.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.newUpdateCmd",
+      "name": "newUpdateCmd",
+      "path": "cmd/update.go",
+      "line": 44,
+      "crap": 1.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.newUpdateCmd$1",
+      "name": "newUpdateCmd$1",
+      "path": "cmd/update.go",
+      "line": 76,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.oneLine",
+      "name": "oneLine",
+      "path": "cmd/ping.go",
+      "line": 236,
+      "crap": 1.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.parseDecideExtras",
+      "name": "parseDecideExtras",
+      "path": "cmd/decide.go",
+      "line": 371,
+      "crap": 8.830584,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.parseDrawExtras",
+      "name": "parseDrawExtras",
+      "path": "cmd/extras.go",
+      "line": 142,
+      "crap": 9.061039251,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.parseExtraFlags",
+      "name": "parseExtraFlags",
+      "path": "cmd/extras.go",
+      "line": 180,
+      "crap": 8.013144256,
+      "fan_in": 3,
+      "command_roots": 3
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.parseExtraHeaders",
+      "name": "parseExtraHeaders",
+      "path": "cmd/extras.go",
+      "line": 54,
+      "crap": 4.016,
+      "fan_in": 3,
+      "command_roots": 5
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.parseExtrasJSON",
+      "name": "parseExtrasJSON",
+      "path": "cmd/extras.go",
+      "line": 31,
+      "crap": 6.012884796,
+      "fan_in": 4,
+      "command_roots": 5
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.pickModels",
+      "name": "pickModels",
+      "path": "cmd/init.go",
+      "line": 293,
+      "crap": 12.421085808,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.pickModels$1",
+      "name": "pickModels$1",
+      "path": "cmd/init.go",
+      "line": 296,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.probeChain",
+      "name": "probeChain",
+      "path": "cmd/ping.go",
+      "line": 175,
+      "crap": 9.412164288,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.promptLang",
+      "name": "promptLang",
+      "path": "cmd/assemble.go",
+      "line": 24,
+      "crap": 2.0,
+      "fan_in": 2,
+      "command_roots": 3
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.redactMessages",
+      "name": "redactMessages",
+      "path": "cmd/ask.go",
+      "line": 450,
+      "crap": 7.0,
+      "fan_in": 3,
+      "command_roots": 3
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.refSummaries",
+      "name": "refSummaries",
+      "path": "cmd/draw.go",
+      "line": 492,
+      "crap": 2.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.rejectReserved",
+      "name": "rejectReserved",
+      "path": "cmd/extras.go",
+      "line": 91,
+      "crap": 1.0,
+      "fan_in": 1,
+      "command_roots": 3
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.rejectReservedHint",
+      "name": "rejectReservedHint",
+      "path": "cmd/extras.go",
+      "line": 98,
+      "crap": 5.0,
+      "fan_in": 3,
+      "command_roots": 5
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.resolvedExePath",
+      "name": "resolvedExePath",
+      "path": "cmd/update.go",
+      "line": 232,
+      "crap": 3.041917167,
+      "fan_in": 2,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.run",
+      "name": "run",
+      "path": "cmd/root.go",
+      "line": 141,
+      "crap": 2.0,
+      "fan_in": 1,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runAsk",
+      "name": "runAsk",
+      "path": "cmd/ask.go",
+      "line": 138,
+      "crap": 64.294165875,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runAsk$1",
+      "name": "runAsk$1",
+      "path": "cmd/ask.go",
+      "line": 177,
+      "crap": null,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runAsk$2",
+      "name": "runAsk$2",
+      "path": "cmd/ask.go",
+      "line": 293,
+      "crap": null,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runAsk$3",
+      "name": "runAsk$3",
+      "path": "cmd/ask.go",
+      "line": 305,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runAsk$4",
+      "name": "runAsk$4",
+      "path": "cmd/ask.go",
+      "line": 307,
+      "crap": null,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runAsk$5",
+      "name": "runAsk$5",
+      "path": "cmd/ask.go",
+      "line": 341,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runAsk$6",
+      "name": "runAsk$6",
+      "path": "cmd/ask.go",
+      "line": 351,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runAsk$7",
+      "name": "runAsk$7",
+      "path": "cmd/ask.go",
+      "line": 353,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runAsk$8",
+      "name": "runAsk$8",
+      "path": "cmd/ask.go",
+      "line": 356,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runCompare",
+      "name": "runCompare",
+      "path": "cmd/compare.go",
+      "line": 166,
+      "crap": 68.6619744,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runCompare$1",
+      "name": "runCompare$1",
+      "path": "cmd/compare.go",
+      "line": 199,
+      "crap": null,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runCompare$2",
+      "name": "runCompare$2",
+      "path": "cmd/compare.go",
+      "line": 301,
+      "crap": null,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runCompare$3",
+      "name": "runCompare$3",
+      "path": "cmd/compare.go",
+      "line": 329,
+      "crap": null,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runCompare$4",
+      "name": "runCompare$4",
+      "path": "cmd/compare.go",
+      "line": 341,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runCompare$5",
+      "name": "runCompare$5",
+      "path": "cmd/compare.go",
+      "line": 343,
+      "crap": null,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runCompare$6",
+      "name": "runCompare$6",
+      "path": "cmd/compare.go",
+      "line": 373,
+      "crap": null,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runCompare$6$1",
+      "name": "runCompare$6$1",
+      "path": "cmd/compare.go",
+      "line": 379,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runCompare$6$2",
+      "name": "runCompare$6$2",
+      "path": "cmd/compare.go",
+      "line": 389,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runContext",
+      "name": "runContext",
+      "path": "cmd/root.go",
+      "line": 145,
+      "crap": 4.007304528,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runCouncil",
+      "name": "runCouncil",
+      "path": "cmd/council.go",
+      "line": 351,
+      "crap": 110.37519359999996,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runCouncil$1",
+      "name": "runCouncil$1",
+      "path": "cmd/council.go",
+      "line": 396,
+      "crap": null,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runCouncil$2",
+      "name": "runCouncil$2",
+      "path": "cmd/council.go",
+      "line": 558,
+      "crap": null,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runCouncil$3",
+      "name": "runCouncil$3",
+      "path": "cmd/council.go",
+      "line": 571,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runCouncil$4",
+      "name": "runCouncil$4",
+      "path": "cmd/council.go",
+      "line": 573,
+      "crap": null,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runCouncil$5",
+      "name": "runCouncil$5",
+      "path": "cmd/council.go",
+      "line": 594,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runCouncil$5$1",
+      "name": "runCouncil$5$1",
+      "path": "cmd/council.go",
+      "line": 601,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runCouncil$5$2",
+      "name": "runCouncil$5$2",
+      "path": "cmd/council.go",
+      "line": 611,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runCouncil$6",
+      "name": "runCouncil$6",
+      "path": "cmd/council.go",
+      "line": 631,
+      "crap": null,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runCouncil$7",
+      "name": "runCouncil$7",
+      "path": "cmd/council.go",
+      "line": 687,
+      "crap": null,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runDecide",
+      "name": "runDecide",
+      "path": "cmd/decide.go",
+      "line": 145,
+      "crap": 50.75696055599999,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runDecide$1",
+      "name": "runDecide$1",
+      "path": "cmd/decide.go",
+      "line": 156,
+      "crap": null,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runDecide$2",
+      "name": "runDecide$2",
+      "path": "cmd/decide.go",
+      "line": 320,
+      "crap": null,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runDraw",
+      "name": "runDraw",
+      "path": "cmd/draw.go",
+      "line": 168,
+      "crap": 69.873984252,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runDraw$1",
+      "name": "runDraw$1",
+      "path": "cmd/draw.go",
+      "line": 179,
+      "crap": null,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runDraw$2",
+      "name": "runDraw$2",
+      "path": "cmd/draw.go",
+      "line": 371,
+      "crap": null,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runDraw$3",
+      "name": "runDraw$3",
+      "path": "cmd/draw.go",
+      "line": 382,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runDraw$4",
+      "name": "runDraw$4",
+      "path": "cmd/draw.go",
+      "line": 384,
+      "crap": null,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runInit",
+      "name": "runInit",
+      "path": "cmd/init.go",
+      "line": 66,
+      "crap": 47.62671464799999,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runInit$1",
+      "name": "runInit$1",
+      "path": "cmd/init.go",
+      "line": 74,
+      "crap": null,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runModels",
+      "name": "runModels",
+      "path": "cmd/models.go",
+      "line": 54,
+      "crap": 14.0826875,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runPing",
+      "name": "runPing",
+      "path": "cmd/ping.go",
+      "line": 83,
+      "crap": 24.462808832,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runPing$1",
+      "name": "runPing$1",
+      "path": "cmd/ping.go",
+      "line": 87,
+      "crap": null,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runUpdate",
+      "name": "runUpdate",
+      "path": "cmd/update.go",
+      "line": 88,
+      "crap": 30.015940752,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.runUpdate$1",
+      "name": "runUpdate$1",
+      "path": "cmd/update.go",
+      "line": 145,
+      "crap": null,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.samePath",
+      "name": "samePath",
+      "path": "cmd/update.go",
+      "line": 442,
+      "crap": 7.536111352,
+      "fan_in": 2,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.saveImage",
+      "name": "saveImage",
+      "path": "cmd/draw.go",
+      "line": 504,
+      "crap": 11.9465109,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.seatOrder",
+      "name": "seatOrder",
+      "path": "cmd/council.go",
+      "line": 325,
+      "crap": 8.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.setPositiveInt",
+      "name": "setPositiveInt",
+      "path": "cmd/config.go",
+      "line": 319,
+      "crap": 12.0,
+      "fan_in": 1,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.sortedAliasNames",
+      "name": "sortedAliasNames",
+      "path": "cmd/models.go",
+      "line": 120,
+      "crap": 2.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.splitCommandArgs",
+      "name": "splitCommandArgs",
+      "path": "cmd/config.go",
+      "line": 167,
+      "crap": 16.0,
+      "fan_in": 1,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.tooLargeMsg",
+      "name": "tooLargeMsg",
+      "path": "cmd/ask.go",
+      "line": 504,
+      "crap": 2.147704148,
+      "fan_in": 5,
+      "command_roots": 5
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.translateParams",
+      "name": "translateParams",
+      "path": "cmd/draw.go",
+      "line": 471,
+      "crap": 6.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.truncateLine",
+      "name": "truncateLine",
+      "path": "cmd/draw.go",
+      "line": 579,
+      "crap": 1.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.typLabel",
+      "name": "typLabel",
+      "path": "cmd/draw.go",
+      "line": 571,
+      "crap": 2.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.unknownKey",
+      "name": "unknownKey",
+      "path": "cmd/config.go",
+      "line": 224,
+      "crap": 2.0,
+      "fan_in": 1,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.warnAliasInCouncilSystem",
+      "name": "warnAliasInCouncilSystem",
+      "path": "cmd/council.go",
+      "line": 843,
+      "crap": 21.441,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.worstErrCode",
+      "name": "worstErrCode",
+      "path": "cmd/council.go",
+      "line": 814,
+      "crap": 10.911954752,
+      "fan_in": 2,
+      "command_roots": 2
+    },
+    {
+      "id": "github.com/icheer/brain-cli/cmd.worstErrCode$1",
+      "name": "worstErrCode$1",
+      "path": "cmd/council.go",
+      "line": 815,
+      "crap": null,
+      "fan_in": 1,
+      "command_roots": 2
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/app.Assemble",
+      "name": "Assemble",
+      "path": "internal/app/input.go",
+      "line": 76,
+      "crap": 18.003449952,
+      "fan_in": 2,
+      "command_roots": 4
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/app.CompareModels",
+      "name": "CompareModels",
+      "path": "internal/app/resolve.go",
+      "line": 26,
+      "crap": 9.0,
+      "fan_in": 2,
+      "command_roots": 2
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/app.CompareModels$1",
+      "name": "CompareModels$1",
+      "path": "internal/app/resolve.go",
+      "line": 29,
+      "crap": null,
+      "fan_in": 1,
+      "command_roots": 2
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/app.EscapeStructural",
+      "name": "EscapeStructural",
+      "path": "internal/app/input.go",
+      "line": 56,
+      "crap": 1.0,
+      "fan_in": 2,
+      "command_roots": 4
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/app.FetchModels",
+      "name": "FetchModels",
+      "path": "internal/app/modelscache.go",
+      "line": 36,
+      "crap": 7.014737387,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/app.IsModelError",
+      "name": "IsModelError",
+      "path": "internal/app/engine.go",
+      "line": 160,
+      "crap": 7.067013919,
+      "fan_in": 3,
+      "command_roots": 5
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/app.LoadImage",
+      "name": "LoadImage",
+      "path": "internal/app/images.go",
+      "line": 35,
+      "crap": 11.408375,
+      "fan_in": 2,
+      "command_roots": 4
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/app.ModelChain",
+      "name": "ModelChain",
+      "path": "internal/app/resolve.go",
+      "line": 13,
+      "crap": 3.0,
+      "fan_in": 4,
+      "command_roots": 4
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/app.PrepareImage",
+      "name": "PrepareImage",
+      "path": "internal/app/images.go",
+      "line": 21,
+      "crap": 3.0,
+      "fan_in": 1,
+      "command_roots": 3
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/app.ReadCachedModels",
+      "name": "ReadCachedModels",
+      "path": "internal/app/modelscache.go",
+      "line": 61,
+      "crap": 6.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/app.ResolveModel",
+      "name": "ResolveModel",
+      "path": "internal/app/resolve.go",
+      "line": 58,
+      "crap": 2.0,
+      "fan_in": 2,
+      "command_roots": 2
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/app.Suggest",
+      "name": "Suggest",
+      "path": "internal/app/resolve.go",
+      "line": 69,
+      "crap": 12.176406192,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/app.Suggest$1",
+      "name": "Suggest$1",
+      "path": "internal/app/resolve.go",
+      "line": 73,
+      "crap": null,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/app.actionFor",
+      "name": "actionFor",
+      "path": "internal/app/engine.go",
+      "line": 103,
+      "crap": 12.541218400000002,
+      "fan_in": 1,
+      "command_roots": 2
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/app.budgetTooShort",
+      "name": "budgetTooShort",
+      "path": "internal/app/engine.go",
+      "line": 97,
+      "crap": 1.0,
+      "fan_in": 1,
+      "command_roots": 2
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/app.cachePath",
+      "name": "cachePath",
+      "path": "internal/app/modelscache.go",
+      "line": 25,
+      "crap": 2.0625,
+      "fan_in": 2,
+      "command_roots": 2
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/app.levenshtein",
+      "name": "levenshtein",
+      "path": "internal/app/resolve.go",
+      "line": 115,
+      "crap": 7.067013919,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/app.readCache",
+      "name": "readCache",
+      "path": "internal/app/modelscache.go",
+      "line": 69,
+      "crap": 4.128,
+      "fan_in": 2,
+      "command_roots": 2
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/app.readTextFile",
+      "name": "readTextFile",
+      "path": "internal/app/input.go",
+      "line": 151,
+      "crap": 10.0205379,
+      "fan_in": 1,
+      "command_roots": 4
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/app.shortErr",
+      "name": "shortErr",
+      "path": "internal/app/engine.go",
+      "line": 191,
+      "crap": 1.0,
+      "fan_in": 1,
+      "command_roots": 2
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/app.writeCache",
+      "name": "writeCache",
+      "path": "internal/app/modelscache.go",
+      "line": 85,
+      "crap": 13.268024000000002,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/app.xmlAttrEscape",
+      "name": "xmlAttrEscape",
+      "path": "internal/app/input.go",
+      "line": 61,
+      "crap": 1.0,
+      "fan_in": 1,
+      "command_roots": 4
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/config.Default",
+      "name": "Default",
+      "path": "internal/config/config.go",
+      "line": 55,
+      "crap": 1.0,
+      "fan_in": 4,
+      "command_roots": 8
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/config.Load",
+      "name": "Load",
+      "path": "internal/config/config.go",
+      "line": 103,
+      "crap": 55.894289375,
+      "fan_in": 11,
+      "command_roots": 8
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/config.Path",
+      "name": "Path",
+      "path": "internal/config/config.go",
+      "line": 78,
+      "crap": 2.147704148,
+      "fan_in": 6,
+      "command_roots": 8
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/config.Save",
+      "name": "Save",
+      "path": "internal/config/config.go",
+      "line": 192,
+      "crap": 8.304,
+      "fan_in": 3,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/config.userPath",
+      "name": "userPath",
+      "path": "internal/config/config.go",
+      "line": 85,
+      "crap": 6.0,
+      "fan_in": 1,
+      "command_roots": 8
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/decide.New",
+      "name": "New",
+      "path": "internal/decide/decide.go",
+      "line": 54,
+      "crap": 1.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/decide.orderedObject",
+      "name": "orderedObject",
+      "path": "internal/decide/decide.go",
+      "line": 236,
+      "crap": 7.080508568,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/decide.retryable",
+      "name": "retryable",
+      "path": "internal/decide/decide.go",
+      "line": 161,
+      "crap": 3.576,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/decide.snippet",
+      "name": "snippet",
+      "path": "internal/decide/decide.go",
+      "line": 271,
+      "crap": 1.0,
+      "fan_in": 2,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/draw.GeminiBase",
+      "name": "GeminiBase",
+      "path": "internal/draw/draw.go",
+      "line": 65,
+      "crap": 3.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/draw.InferType",
+      "name": "InferType",
+      "path": "internal/draw/draw.go",
+      "line": 46,
+      "crap": 2.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/draw.New",
+      "name": "New",
+      "path": "internal/draw/draw.go",
+      "line": 162,
+      "crap": 1.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/draw.OpenAIBase",
+      "name": "OpenAIBase",
+      "path": "internal/draw/draw.go",
+      "line": 59,
+      "crap": 1.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/draw.ValidRes",
+      "name": "ValidRes",
+      "path": "internal/draw/draw.go",
+      "line": 88,
+      "crap": 1.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/draw.createImagePart",
+      "name": "createImagePart",
+      "path": "internal/draw/draw.go",
+      "line": 562,
+      "crap": 2.018629852,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/draw.decodeB64",
+      "name": "decodeB64",
+      "path": "internal/draw/draw.go",
+      "line": 574,
+      "crap": 2.147704148,
+      "fan_in": 2,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/draw.nonzero",
+      "name": "nonzero",
+      "path": "internal/draw/draw.go",
+      "line": 600,
+      "crap": 2.147704148,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/draw.sniffMIME",
+      "name": "sniffMIME",
+      "path": "internal/draw/draw.go",
+      "line": 582,
+      "crap": 3.210542904,
+      "fan_in": 3,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/draw.snippet",
+      "name": "snippet",
+      "path": "internal/draw/draw.go",
+      "line": 595,
+      "crap": 1.0,
+      "fan_in": 3,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/draw.sortedKeys",
+      "name": "sortedKeys",
+      "path": "internal/draw/draw.go",
+      "line": 608,
+      "crap": 2.0,
+      "fan_in": 1,
+      "command_roots": 1
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/exitcode.Fail",
+      "name": "Fail",
+      "path": "internal/exitcode/exitcode.go",
+      "line": 32,
+      "crap": 1.0,
+      "fan_in": 16,
+      "command_roots": 9
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/gateway.IsTimeout",
+      "name": "IsTimeout",
+      "path": "internal/gateway/client.go",
+      "line": 202,
+      "crap": 3.0,
+      "fan_in": 5,
+      "command_roots": 7
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/gateway.New",
+      "name": "New",
+      "path": "internal/gateway/client.go",
+      "line": 78,
+      "crap": 1.0,
+      "fan_in": 6,
+      "command_roots": 6
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/gateway.NewHTTPClient",
+      "name": "NewHTTPClient",
+      "path": "internal/gateway/client.go",
+      "line": 59,
+      "crap": 1.0,
+      "fan_in": 5,
+      "command_roots": 9
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/gateway.OneLine",
+      "name": "OneLine",
+      "path": "internal/gateway/client.go",
+      "line": 228,
+      "crap": 1.0,
+      "fan_in": 5,
+      "command_roots": 5
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/gateway.OpenAIBase",
+      "name": "OpenAIBase",
+      "path": "internal/gateway/client.go",
+      "line": 29,
+      "crap": 3.041917167,
+      "fan_in": 5,
+      "command_roots": 8
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/gateway.RetryAfter",
+      "name": "RetryAfter",
+      "path": "internal/gateway/client.go",
+      "line": 185,
+      "crap": 9.151021823999999,
+      "fan_in": 4,
+      "command_roots": 7
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/gateway.Truncate",
+      "name": "Truncate",
+      "path": "internal/gateway/client.go",
+      "line": 212,
+      "crap": 5.034190775,
+      "fan_in": 6,
+      "command_roots": 8
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/gateway.errEventCode",
+      "name": "errEventCode",
+      "path": "internal/gateway/sse.go",
+      "line": 256,
+      "crap": 16.400000000000002,
+      "fan_in": 1,
+      "command_roots": 3
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/gateway.init$1",
+      "name": "init$1",
+      "path": "internal/gateway/client.go",
+      "line": 40,
+      "crap": null,
+      "fan_in": 0,
+      "command_roots": 0
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/gateway.mapErrorCodeString",
+      "name": "mapErrorCodeString",
+      "path": "internal/gateway/sse.go",
+      "line": 276,
+      "crap": 19.103796384,
+      "fan_in": 1,
+      "command_roots": 3
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/gateway.marshalWithExtras",
+      "name": "marshalWithExtras",
+      "path": "internal/gateway/sse.go",
+      "line": 28,
+      "crap": 5.1507142,
+      "fan_in": 1,
+      "command_roots": 3
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/gateway.parseChunk",
+      "name": "parseChunk",
+      "path": "internal/gateway/sse.go",
+      "line": 236,
+      "crap": 4.0,
+      "fan_in": 1,
+      "command_roots": 3
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/gateway.statusErrFromStreamError",
+      "name": "statusErrFromStreamError",
+      "path": "internal/gateway/sse.go",
+      "line": 244,
+      "crap": 3.0,
+      "fan_in": 1,
+      "command_roots": 3
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/i18n.Detect",
+      "name": "Detect",
+      "path": "internal/i18n/i18n.go",
+      "line": 26,
+      "crap": 5.0,
+      "fan_in": 2,
+      "command_roots": 10
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/i18n.T",
+      "name": "T",
+      "path": "internal/i18n/i18n.go",
+      "line": 50,
+      "crap": 2.0,
+      "fan_in": 62,
+      "command_roots": 10
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/i18n.Tf",
+      "name": "Tf",
+      "path": "internal/i18n/i18n.go",
+      "line": 58,
+      "crap": 2.0,
+      "fan_in": 35,
+      "command_roots": 9
+    },
+    {
+      "id": "github.com/icheer/brain-cli/internal/i18n.fromLocale",
+      "name": "fromLocale",
+      "path": "internal/i18n/i18n.go",
+      "line": 42,
+      "crap": 2.0,
+      "fan_in": 1,
+      "command_roots": 10
+    }
+  ],
+  "static": {
+    "edges": 463,
+    "pairs": 1768,
+    "digest": "f52d2a946f3466e7f0ff1c62ac331b09749c3c1d5659d76dc48d2eb64664e53d",
+    "components": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ],
+      [
+        5
+      ],
+      [
+        6
+      ],
+      [
+        7
+      ],
+      [
+        8
+      ],
+      [
+        9
+      ],
+      [
+        10
+      ],
+      [
+        11
+      ],
+      [
+        12
+      ],
+      [
+        13
+      ],
+      [
+        14
+      ],
+      [
+        15
+      ],
+      [
+        16
+      ],
+      [
+        17
+      ],
+      [
+        18
+      ],
+      [
+        19
+      ],
+      [
+        20
+      ],
+      [
+        21
+      ],
+      [
+        22
+      ],
+      [
+        23
+      ],
+      [
+        24
+      ],
+      [
+        25
+      ],
+      [
+        26
+      ],
+      [
+        27
+      ],
+      [
+        28
+      ],
+      [
+        29
+      ],
+      [
+        30
+      ],
+      [
+        31
+      ],
+      [
+        32
+      ],
+      [
+        33
+      ],
+      [
+        34
+      ],
+      [
+        35
+      ],
+      [
+        36
+      ],
+      [
+        37
+      ],
+      [
+        38
+      ],
+      [
+        39
+      ],
+      [
+        40
+      ],
+      [
+        41
+      ],
+      [
+        42
+      ],
+      [
+        43
+      ],
+      [
+        44
+      ],
+      [
+        45
+      ],
+      [
+        46
+      ],
+      [
+        47
+      ],
+      [
+        48
+      ],
+      [
+        49
+      ],
+      [
+        50
+      ],
+      [
+        51
+      ],
+      [
+        52
+      ],
+      [
+        53
+      ],
+      [
+        54
+      ],
+      [
+        55
+      ],
+      [
+        56
+      ],
+      [
+        57
+      ],
+      [
+        58
+      ],
+      [
+        59
+      ],
+      [
+        60
+      ],
+      [
+        61
+      ],
+      [
+        62
+      ],
+      [
+        63
+      ],
+      [
+        64
+      ],
+      [
+        65
+      ],
+      [
+        66
+      ],
+      [
+        67
+      ],
+      [
+        68
+      ],
+      [
+        69
+      ],
+      [
+        70
+      ],
+      [
+        71
+      ],
+      [
+        72
+      ],
+      [
+        73
+      ],
+      [
+        74
+      ],
+      [
+        75
+      ],
+      [
+        76
+      ],
+      [
+        77
+      ],
+      [
+        78
+      ],
+      [
+        79
+      ],
+      [
+        80
+      ],
+      [
+        81
+      ],
+      [
+        82
+      ],
+      [
+        83
+      ],
+      [
+        84
+      ],
+      [
+        85
+      ],
+      [
+        86
+      ],
+      [
+        87
+      ],
+      [
+        88
+      ],
+      [
+        89
+      ],
+      [
+        90
+      ],
+      [
+        91
+      ],
+      [
+        92
+      ],
+      [
+        93
+      ],
+      [
+        94
+      ],
+      [
+        95
+      ],
+      [
+        96
+      ],
+      [
+        97
+      ],
+      [
+        98
+      ],
+      [
+        99
+      ],
+      [
+        100
+      ],
+      [
+        101
+      ],
+      [
+        102
+      ],
+      [
+        103
+      ],
+      [
+        104
+      ],
+      [
+        105
+      ],
+      [
+        106
+      ],
+      [
+        107
+      ],
+      [
+        108
+      ],
+      [
+        109
+      ],
+      [
+        110
+      ],
+      [
+        111
+      ],
+      [
+        112
+      ],
+      [
+        113
+      ],
+      [
+        114
+      ],
+      [
+        115
+      ],
+      [
+        116
+      ],
+      [
+        117
+      ],
+      [
+        118
+      ],
+      [
+        119
+      ],
+      [
+        120
+      ],
+      [
+        121
+      ],
+      [
+        122
+      ],
+      [
+        123
+      ],
+      [
+        124
+      ],
+      [
+        125
+      ],
+      [
+        126
+      ],
+      [
+        127
+      ],
+      [
+        128
+      ],
+      [
+        129
+      ],
+      [
+        130
+      ],
+      [
+        131
+      ],
+      [
+        132
+      ],
+      [
+        133
+      ],
+      [
+        134
+      ],
+      [
+        135
+      ],
+      [
+        136
+      ],
+      [
+        137
+      ],
+      [
+        138
+      ],
+      [
+        139
+      ],
+      [
+        140
+      ],
+      [
+        141
+      ],
+      [
+        142
+      ],
+      [
+        143
+      ],
+      [
+        144
+      ],
+      [
+        145
+      ],
+      [
+        146
+      ],
+      [
+        147
+      ],
+      [
+        148
+      ],
+      [
+        149
+      ],
+      [
+        150
+      ],
+      [
+        151
+      ],
+      [
+        152
+      ],
+      [
+        153
+      ],
+      [
+        154
+      ],
+      [
+        155
+      ],
+      [
+        156
+      ],
+      [
+        157
+      ],
+      [
+        158
+      ],
+      [
+        159
+      ],
+      [
+        160
+      ],
+      [
+        161
+      ],
+      [
+        162
+      ],
+      [
+        163
+      ],
+      [
+        164
+      ],
+      [
+        165
+      ],
+      [
+        166
+      ],
+      [
+        167
+      ],
+      [
+        168
+      ],
+      [
+        169
+      ],
+      [
+        170
+      ],
+      [
+        171
+      ],
+      [
+        172
+      ],
+      [
+        173
+      ],
+      [
+        174
+      ],
+      [
+        175
+      ],
+      [
+        176
+      ],
+      [
+        177
+      ],
+      [
+        178
+      ],
+      [
+        179
+      ],
+      [
+        180
+      ],
+      [
+        181
+      ],
+      [
+        182
+      ],
+      [
+        183
+      ],
+      [
+        184
+      ],
+      [
+        185
+      ],
+      [
+        186
+      ],
+      [
+        187
+      ],
+      [
+        188
+      ],
+      [
+        189
+      ],
+      [
+        190
+      ],
+      [
+        191
+      ],
+      [
+        192
+      ],
+      [
+        193
+      ],
+      [
+        194
+      ],
+      [
+        195
+      ],
+      [
+        196
+      ],
+      [
+        197
+      ],
+      [
+        198
+      ],
+      [
+        199
+      ],
+      [
+        200
+      ],
+      [
+        201
+      ],
+      [
+        202
+      ],
+      [
+        203
+      ],
+      [
+        204
+      ],
+      [
+        205
+      ],
+      [
+        206
+      ],
+      [
+        207
+      ],
+      [
+        208
+      ],
+      [
+        209
+      ],
+      [
+        210
+      ],
+      [
+        211
+      ],
+      [
+        212
+      ],
+      [
+        213
+      ],
+      [
+        214
+      ],
+      [
+        215
+      ],
+      [
+        216
+      ],
+      [
+        217
+      ],
+      [
+        218
+      ],
+      [
+        219
+      ],
+      [
+        220
+      ],
+      [
+        221
+      ],
+      [
+        222
+      ],
+      [
+        223
+      ],
+      [
+        224
+      ],
+      [
+        225
+      ],
+      [
+        226
+      ],
+      [
+        227
+      ],
+      [
+        228
+      ],
+      [
+        229
+      ],
+      [
+        230
+      ],
+      [
+        231
+      ],
+      [
+        232
+      ],
+      [
+        233
+      ],
+      [
+        234
+      ],
+      [
+        235
+      ],
+      [
+        236
+      ],
+      [
+        237
+      ],
+      [
+        238
+      ],
+      [
+        239
+      ],
+      [
+        240
+      ],
+      [
+        241
+      ],
+      [
+        242
+      ],
+      [
+        243
+      ],
+      [
+        244
+      ],
+      [
+        245
+      ],
+      [
+        246
+      ],
+      [
+        247
+      ]
+    ],
+    "wolfram": "MATCH"
+  },
+  "possible": {
+    "edges": 867,
+    "pairs": 3253,
+    "digest": "5463224a2ca15a09a05c8693c568ebfae5f991b91436cc308744f55de31442f2",
+    "components": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ],
+      [
+        5
+      ],
+      [
+        6
+      ],
+      [
+        7
+      ],
+      [
+        8
+      ],
+      [
+        9
+      ],
+      [
+        10
+      ],
+      [
+        11
+      ],
+      [
+        12
+      ],
+      [
+        13
+      ],
+      [
+        14
+      ],
+      [
+        15
+      ],
+      [
+        16
+      ],
+      [
+        17
+      ],
+      [
+        18
+      ],
+      [
+        19
+      ],
+      [
+        20
+      ],
+      [
+        21
+      ],
+      [
+        22
+      ],
+      [
+        23
+      ],
+      [
+        24
+      ],
+      [
+        25
+      ],
+      [
+        26
+      ],
+      [
+        27
+      ],
+      [
+        28
+      ],
+      [
+        29
+      ],
+      [
+        30
+      ],
+      [
+        31
+      ],
+      [
+        32
+      ],
+      [
+        33
+      ],
+      [
+        34
+      ],
+      [
+        35
+      ],
+      [
+        36
+      ],
+      [
+        37
+      ],
+      [
+        38
+      ],
+      [
+        39
+      ],
+      [
+        40
+      ],
+      [
+        41
+      ],
+      [
+        42
+      ],
+      [
+        43
+      ],
+      [
+        44
+      ],
+      [
+        45
+      ],
+      [
+        46
+      ],
+      [
+        47
+      ],
+      [
+        48
+      ],
+      [
+        49
+      ],
+      [
+        50
+      ],
+      [
+        51
+      ],
+      [
+        52
+      ],
+      [
+        53
+      ],
+      [
+        54
+      ],
+      [
+        55
+      ],
+      [
+        56
+      ],
+      [
+        57
+      ],
+      [
+        58
+      ],
+      [
+        59
+      ],
+      [
+        60
+      ],
+      [
+        61
+      ],
+      [
+        62
+      ],
+      [
+        63
+      ],
+      [
+        64
+      ],
+      [
+        65
+      ],
+      [
+        66
+      ],
+      [
+        67
+      ],
+      [
+        68
+      ],
+      [
+        69
+      ],
+      [
+        70
+      ],
+      [
+        71
+      ],
+      [
+        72
+      ],
+      [
+        73
+      ],
+      [
+        74
+      ],
+      [
+        75
+      ],
+      [
+        76
+      ],
+      [
+        77
+      ],
+      [
+        78
+      ],
+      [
+        79
+      ],
+      [
+        80
+      ],
+      [
+        81
+      ],
+      [
+        82
+      ],
+      [
+        83
+      ],
+      [
+        84
+      ],
+      [
+        85
+      ],
+      [
+        86
+      ],
+      [
+        87
+      ],
+      [
+        88
+      ],
+      [
+        89
+      ],
+      [
+        90
+      ],
+      [
+        91
+      ],
+      [
+        92
+      ],
+      [
+        93
+      ],
+      [
+        94
+      ],
+      [
+        95
+      ],
+      [
+        96
+      ],
+      [
+        97
+      ],
+      [
+        98
+      ],
+      [
+        99
+      ],
+      [
+        100
+      ],
+      [
+        101
+      ],
+      [
+        102
+      ],
+      [
+        103
+      ],
+      [
+        104
+      ],
+      [
+        105
+      ],
+      [
+        106
+      ],
+      [
+        107
+      ],
+      [
+        108
+      ],
+      [
+        109
+      ],
+      [
+        110
+      ],
+      [
+        111
+      ],
+      [
+        112
+      ],
+      [
+        113
+      ],
+      [
+        114
+      ],
+      [
+        115
+      ],
+      [
+        116
+      ],
+      [
+        117
+      ],
+      [
+        118
+      ],
+      [
+        119
+      ],
+      [
+        120
+      ],
+      [
+        121
+      ],
+      [
+        122
+      ],
+      [
+        123
+      ],
+      [
+        124
+      ],
+      [
+        125
+      ],
+      [
+        126
+      ],
+      [
+        127
+      ],
+      [
+        128
+      ],
+      [
+        129
+      ],
+      [
+        130
+      ],
+      [
+        131
+      ],
+      [
+        132,
+        142,
+        161,
+        164,
+        173
+      ],
+      [
+        133
+      ],
+      [
+        134
+      ],
+      [
+        135
+      ],
+      [
+        136
+      ],
+      [
+        137
+      ],
+      [
+        138
+      ],
+      [
+        139
+      ],
+      [
+        140
+      ],
+      [
+        141
+      ],
+      [
+        143
+      ],
+      [
+        144
+      ],
+      [
+        145
+      ],
+      [
+        146
+      ],
+      [
+        147
+      ],
+      [
+        148
+      ],
+      [
+        149
+      ],
+      [
+        150
+      ],
+      [
+        151
+      ],
+      [
+        152
+      ],
+      [
+        153
+      ],
+      [
+        154
+      ],
+      [
+        155
+      ],
+      [
+        156
+      ],
+      [
+        157
+      ],
+      [
+        158
+      ],
+      [
+        159
+      ],
+      [
+        160
+      ],
+      [
+        162
+      ],
+      [
+        163
+      ],
+      [
+        165
+      ],
+      [
+        166
+      ],
+      [
+        167
+      ],
+      [
+        168
+      ],
+      [
+        169
+      ],
+      [
+        170
+      ],
+      [
+        171
+      ],
+      [
+        172
+      ],
+      [
+        174
+      ],
+      [
+        175
+      ],
+      [
+        176
+      ],
+      [
+        177
+      ],
+      [
+        178
+      ],
+      [
+        179
+      ],
+      [
+        180
+      ],
+      [
+        181
+      ],
+      [
+        182
+      ],
+      [
+        183
+      ],
+      [
+        184
+      ],
+      [
+        185
+      ],
+      [
+        186
+      ],
+      [
+        187
+      ],
+      [
+        188
+      ],
+      [
+        189
+      ],
+      [
+        190
+      ],
+      [
+        191
+      ],
+      [
+        192
+      ],
+      [
+        193
+      ],
+      [
+        194
+      ],
+      [
+        195
+      ],
+      [
+        196
+      ],
+      [
+        197
+      ],
+      [
+        198
+      ],
+      [
+        199
+      ],
+      [
+        200
+      ],
+      [
+        201
+      ],
+      [
+        202
+      ],
+      [
+        203
+      ],
+      [
+        204
+      ],
+      [
+        205
+      ],
+      [
+        206
+      ],
+      [
+        207
+      ],
+      [
+        208
+      ],
+      [
+        209
+      ],
+      [
+        210
+      ],
+      [
+        211
+      ],
+      [
+        212
+      ],
+      [
+        213
+      ],
+      [
+        214
+      ],
+      [
+        215
+      ],
+      [
+        216
+      ],
+      [
+        217
+      ],
+      [
+        218
+      ],
+      [
+        219
+      ],
+      [
+        220
+      ],
+      [
+        221
+      ],
+      [
+        222
+      ],
+      [
+        223
+      ],
+      [
+        224
+      ],
+      [
+        225
+      ],
+      [
+        226
+      ],
+      [
+        227
+      ],
+      [
+        228
+      ],
+      [
+        229
+      ],
+      [
+        230
+      ],
+      [
+        231
+      ],
+      [
+        232
+      ],
+      [
+        233
+      ],
+      [
+        234
+      ],
+      [
+        235
+      ],
+      [
+        236
+      ],
+      [
+        237
+      ],
+      [
+        238
+      ],
+      [
+        239
+      ],
+      [
+        240
+      ],
+      [
+        241
+      ],
+      [
+        242
+      ],
+      [
+        243
+      ],
+      [
+        244
+      ],
+      [
+        245
+      ],
+      [
+        246
+      ],
+      [
+        247
+      ]
+    ],
+    "wolfram": "MATCH"
+  }
+}
