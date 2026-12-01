@@ -1,0 +1,35 @@
+test_baseline_hash (test_matrix.Classifier.test_baseline_hash) ... ERROR
+test_disposition (test_matrix.Classifier.test_disposition) ... ok
+test_duplicate (test_matrix.Classifier.test_duplicate) ... ok
+test_exact_known (test_matrix.Classifier.test_exact_known) ... ok
+test_fixed (test_matrix.Classifier.test_fixed) ... ok
+test_missing_terminal (test_matrix.Classifier.test_missing_terminal) ... ok
+test_parent_extra_failure (test_matrix.Classifier.test_parent_extra_failure) ... ok
+test_race_not_known (test_matrix.Classifier.test_race_not_known) ... ok
+test_rows (test_matrix.Classifier.test_rows) ... ok
+test_rows_missing_duplicate (test_matrix.Classifier.test_rows_missing_duplicate) ... ok
+test_unexpected_case (test_matrix.Classifier.test_unexpected_case) ... ok
+test_unknown_status_fails_closed (test_matrix.Classifier.test_unknown_status_fails_closed) ... FAIL
+test_wrong_exit (test_matrix.Classifier.test_wrong_exit) ... ok
+test_wrong_failure (test_matrix.Classifier.test_wrong_failure) ... ok
+
+======================================================================
+ERROR: test_baseline_hash (test_matrix.Classifier.test_baseline_hash)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/exedev/work/brain-cli-qa/qa/regression/test_matrix.py", line 10, in test_baseline_hash
+    from matrix import verified_jsonl
+ImportError: cannot import name 'verified_jsonl' from 'matrix' (/home/exedev/work/brain-cli-qa/qa/regression/matrix.py)
+
+======================================================================
+FAIL: test_unknown_status_fails_closed (test_matrix.Classifier.test_unknown_status_fails_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/exedev/work/brain-cli-qa/qa/regression/test_matrix.py", line 20, in test_unknown_status_fails_closed
+    self.assertEqual(disposition({'a':'UNKNOWN'}),2)
+AssertionError: 0 != 2
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.003s
+
+FAILED (failures=1, errors=1)

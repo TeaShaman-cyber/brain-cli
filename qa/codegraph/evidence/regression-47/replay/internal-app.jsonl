@@ -1,0 +1,25 @@
+{"Time":"2026-12-01T20:14:25.449413944Z","Action":"start","Package":"github.com/icheer/brain-cli/internal/app"}
+{"Time":"2026-12-01T20:14:25.464904027Z","Action":"run","Package":"github.com/icheer/brain-cli/internal/app","Test":"TestResearchEditGraph"}
+{"Time":"2026-12-01T20:14:25.465718616Z","Action":"output","Package":"github.com/icheer/brain-cli/internal/app","Test":"TestResearchEditGraph","Output":"=== RUN   TestResearchEditGraph\n","OutputType":"frame"}
+{"Time":"2026-12-01T20:14:25.729479697Z","Action":"output","Package":"github.com/icheer/brain-cli/internal/app","Test":"TestResearchEditGraph","Output":"    research_suggest_test.go:71: EDIT_GRAPH_PARITY=14641\n"}
+{"Time":"2026-12-01T20:14:25.72960648Z","Action":"output","Package":"github.com/icheer/brain-cli/internal/app","Test":"TestResearchEditGraph","Output":"--- PASS: TestResearchEditGraph (0.26s)\n","OutputType":"frame"}
+{"Time":"2026-12-01T20:14:25.729612599Z","Action":"pass","Package":"github.com/icheer/brain-cli/internal/app","Test":"TestResearchEditGraph","Elapsed":0.26}
+{"Time":"2026-12-01T20:14:25.729631838Z","Action":"run","Package":"github.com/icheer/brain-cli/internal/app","Test":"TestResearchPrefixPriority"}
+{"Time":"2026-12-01T20:14:25.729634663Z","Action":"output","Package":"github.com/icheer/brain-cli/internal/app","Test":"TestResearchPrefixPriority","Output":"=== RUN   TestResearchPrefixPriority\n","OutputType":"frame"}
+{"Time":"2026-12-01T20:14:25.729637737Z","Action":"run","Package":"github.com/icheer/brain-cli/internal/app","Test":"TestResearchPrefixPriority/cache-order"}
+{"Time":"2026-12-01T20:14:25.729642395Z","Action":"output","Package":"github.com/icheer/brain-cli/internal/app","Test":"TestResearchPrefixPriority/cache-order","Output":"=== RUN   TestResearchPrefixPriority/cache-order\n","OutputType":"frame"}
+{"Time":"2026-12-01T20:14:25.729733143Z","Action":"output","Package":"github.com/icheer/brain-cli/internal/app","Test":"TestResearchPrefixPriority/cache-order","Output":"    research_suggest_test.go:85: ROW got=[\"gpt-a\" \"gpt-b\" \"gpt-c\" \"gpt-d\" \"gpt-e\"] expected_first=\"gpt-4o-mini\"\n"}
+{"Time":"2026-12-01T20:14:25.729755376Z","Action":"output","Package":"github.com/icheer/brain-cli/internal/app","Test":"TestResearchPrefixPriority/cache-order","Output":"    research_suggest_test.go:87: PREFIX_PRIORITY_LOST\n","OutputType":"error"}
+{"Time":"2026-12-01T20:14:25.729761856Z","Action":"output","Package":"github.com/icheer/brain-cli/internal/app","Test":"TestResearchPrefixPriority/cache-order","Output":"--- FAIL: TestResearchPrefixPriority/cache-order (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-01T20:14:25.72978386Z","Action":"fail","Package":"github.com/icheer/brain-cli/internal/app","Test":"TestResearchPrefixPriority/cache-order","Elapsed":0}
+{"Time":"2026-12-01T20:14:25.729873336Z","Action":"run","Package":"github.com/icheer/brain-cli/internal/app","Test":"TestResearchPrefixPriority/aliases-before-cache"}
+{"Time":"2026-12-01T20:14:25.729878834Z","Action":"output","Package":"github.com/icheer/brain-cli/internal/app","Test":"TestResearchPrefixPriority/aliases-before-cache","Output":"=== RUN   TestResearchPrefixPriority/aliases-before-cache\n","OutputType":"frame"}
+{"Time":"2026-12-01T20:14:25.729960118Z","Action":"output","Package":"github.com/icheer/brain-cli/internal/app","Test":"TestResearchPrefixPriority/aliases-before-cache","Output":"    research_suggest_test.go:85: ROW got=[\"gpt-a\" \"gpt-b\" \"gpt-c\" \"gpt-d\" \"gpt-e\"] expected_first=\"gpt-4o-mini\"\n"}
+{"Time":"2026-12-01T20:14:25.729964605Z","Action":"output","Package":"github.com/icheer/brain-cli/internal/app","Test":"TestResearchPrefixPriority/aliases-before-cache","Output":"    research_suggest_test.go:87: PREFIX_PRIORITY_LOST\n","OutputType":"error"}
+{"Time":"2026-12-01T20:14:25.730055032Z","Action":"output","Package":"github.com/icheer/brain-cli/internal/app","Test":"TestResearchPrefixPriority/aliases-before-cache","Output":"--- FAIL: TestResearchPrefixPriority/aliases-before-cache (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-01T20:14:25.730063986Z","Action":"fail","Package":"github.com/icheer/brain-cli/internal/app","Test":"TestResearchPrefixPriority/aliases-before-cache","Elapsed":0}
+{"Time":"2026-12-01T20:14:25.730080311Z","Action":"output","Package":"github.com/icheer/brain-cli/internal/app","Test":"TestResearchPrefixPriority","Output":"--- FAIL: TestResearchPrefixPriority (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-01T20:14:25.730128534Z","Action":"fail","Package":"github.com/icheer/brain-cli/internal/app","Test":"TestResearchPrefixPriority","Elapsed":0}
+{"Time":"2026-12-01T20:14:25.73014535Z","Action":"output","Package":"github.com/icheer/brain-cli/internal/app","Output":"FAIL\n","OutputType":"frame"}
+{"Time":"2026-12-01T20:14:25.734922626Z","Action":"output","Package":"github.com/icheer/brain-cli/internal/app","Output":"FAIL\tgithub.com/icheer/brain-cli/internal/app\t0.285s\n","OutputType":"frame"}
+{"Time":"2026-12-01T20:14:25.734980655Z","Action":"fail","Package":"github.com/icheer/brain-cli/internal/app","Elapsed":0.286}

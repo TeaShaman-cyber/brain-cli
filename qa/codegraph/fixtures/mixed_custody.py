@@ -93,7 +93,6 @@ def main():
     cases += [(binary,'ask','json',scenario) for scenario in ('middle-valid','malformed')]
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         for row in pool.map(lambda args:run(*args),cases):
-            if row['scenario']=='incomplete' and row['permissive']:
-                assert row['warning'] != row['blind'],row
+            # Warning observations classified by regression/matrix.py, not fixed to old behavior.
             print(json.dumps(row,ensure_ascii=False),flush=True)
 if __name__=='__main__':main()

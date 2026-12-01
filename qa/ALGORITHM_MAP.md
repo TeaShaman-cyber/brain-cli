@@ -58,3 +58,11 @@ stdout-only commitment policy allows. Quiet drops permissive incomplete
 warning in ask/compare/council: same root as #45 blind suppression.
 Evidence codegraph/evidence/retry-46. Next: consolidate practical findings
 and assess reproducible regression coverage before further analyzer work.
+
+#47 practical regression matrix: qa/regression/matrix.py, usage in
+qa/regression/README.md. Exact source baseline 195 named rows
+(174 PASS, 21 KNOWN_FAIL), 14 classifier tests, full native Go suite/vet.
+Known failures require exact markers; new fix and regression classified
+separately, incomplete runs fail closed. Evidence codegraph/evidence/regression-47.
+Next: integrate older practical arithmetic and resource counterexamples
+without duplicating existing fixtures; then consider hosted CI trigger.
