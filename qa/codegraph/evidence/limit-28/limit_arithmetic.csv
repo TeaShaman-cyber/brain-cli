@@ -1,0 +1,11 @@
+caller,block,ordinal,line,kind,detail
+(*github.com/icheer/brain-cli/internal/decide.Client).post,7,6,150,CONSTANT,1048576
+(*github.com/icheer/brain-cli/internal/draw.Client).download,4,6,544,CONSTANT,134217728
+(*github.com/icheer/brain-cli/internal/draw.Client).post,10,6,509,CONSTANT,134217728
+(*github.com/icheer/brain-cli/internal/gateway.Client).ChatCompletionStream,13,3,108,CONSTANT,1048576
+(*github.com/icheer/brain-cli/internal/gateway.Client).do,10,6,169,CONSTANT,1048576
+github.com/icheer/brain-cli/cmd.fetchLatestTag,12,3,304,CONSTANT,1048576
+github.com/icheer/brain-cli/cmd.runDraw,47,4,304,INT64_PLUS_ONE,t257
+github.com/icheer/brain-cli/internal/app.Assemble,8,1,95,INT64_PLUS_ONE,limit
+github.com/icheer/brain-cli/internal/app.LoadImage,9,1,48,CONSTANT,20971521
+github.com/icheer/brain-cli/internal/app.readTextFile,8,2,168,INT64_PLUS_ONE,limit

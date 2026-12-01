@@ -1,0 +1,77 @@
+=== RUN   TestResearchInputLimitBoundary
+=== RUN   TestResearchInputLimitBoundary/ask
+=== RUN   TestResearchInputLimitBoundary/ask/4096
+    research_input_limit_boundary_test.go:51: ROW mode=ask limit=4096 exit=0 valid_json=true input_present=true
+=== RUN   TestResearchInputLimitBoundary/ask/9223372036854775806
+    research_input_limit_boundary_test.go:51: ROW mode=ask limit=9223372036854775806 exit=0 valid_json=true input_present=true
+=== RUN   TestResearchInputLimitBoundary/ask/9223372036854775807
+    research_input_limit_boundary_test.go:51: ROW mode=ask limit=9223372036854775807 exit=0 valid_json=true input_present=false
+    research_input_limit_boundary_test.go:56: FALSE_INPUT_SUCCESS
+=== RUN   TestResearchInputLimitBoundary/compare
+=== RUN   TestResearchInputLimitBoundary/compare/4096
+    research_input_limit_boundary_test.go:51: ROW mode=compare limit=4096 exit=0 valid_json=true input_present=true
+=== RUN   TestResearchInputLimitBoundary/compare/9223372036854775806
+    research_input_limit_boundary_test.go:51: ROW mode=compare limit=9223372036854775806 exit=0 valid_json=true input_present=true
+=== RUN   TestResearchInputLimitBoundary/compare/9223372036854775807
+    research_input_limit_boundary_test.go:51: ROW mode=compare limit=9223372036854775807 exit=0 valid_json=true input_present=false
+    research_input_limit_boundary_test.go:56: FALSE_INPUT_SUCCESS
+=== RUN   TestResearchInputLimitBoundary/council
+=== RUN   TestResearchInputLimitBoundary/council/4096
+    research_input_limit_boundary_test.go:51: ROW mode=council limit=4096 exit=0 valid_json=true input_present=true
+=== RUN   TestResearchInputLimitBoundary/council/9223372036854775806
+    research_input_limit_boundary_test.go:51: ROW mode=council limit=9223372036854775806 exit=0 valid_json=true input_present=true
+=== RUN   TestResearchInputLimitBoundary/council/9223372036854775807
+    research_input_limit_boundary_test.go:51: ROW mode=council limit=9223372036854775807 exit=0 valid_json=true input_present=false
+    research_input_limit_boundary_test.go:56: FALSE_INPUT_SUCCESS
+=== RUN   TestResearchInputLimitBoundary/decide
+=== RUN   TestResearchInputLimitBoundary/decide/4096
+    research_input_limit_boundary_test.go:51: ROW mode=decide limit=4096 exit=0 valid_json=true input_present=true
+=== RUN   TestResearchInputLimitBoundary/decide/9223372036854775806
+    research_input_limit_boundary_test.go:51: ROW mode=decide limit=9223372036854775806 exit=0 valid_json=true input_present=true
+=== RUN   TestResearchInputLimitBoundary/decide/9223372036854775807
+    research_input_limit_boundary_test.go:51: ROW mode=decide limit=9223372036854775807 exit=0 valid_json=true input_present=false
+    research_input_limit_boundary_test.go:56: FALSE_INPUT_SUCCESS
+=== RUN   TestResearchInputLimitBoundary/draw
+=== RUN   TestResearchInputLimitBoundary/draw/4096
+    research_input_limit_boundary_test.go:51: ROW mode=draw limit=4096 exit=0 valid_json=true input_present=true
+=== RUN   TestResearchInputLimitBoundary/draw/9223372036854775806
+    research_input_limit_boundary_test.go:51: ROW mode=draw limit=9223372036854775806 exit=0 valid_json=true input_present=true
+=== RUN   TestResearchInputLimitBoundary/draw/9223372036854775807
+    research_input_limit_boundary_test.go:51: ROW mode=draw limit=9223372036854775807 exit=0 valid_json=true input_present=false
+    research_input_limit_boundary_test.go:56: FALSE_INPUT_SUCCESS
+=== RUN   TestResearchInputLimitBoundary/ask-file
+=== RUN   TestResearchInputLimitBoundary/ask-file/4096
+    research_input_limit_boundary_test.go:51: ROW mode=ask-file limit=4096 exit=0 valid_json=true input_present=true
+=== RUN   TestResearchInputLimitBoundary/ask-file/9223372036854775806
+    research_input_limit_boundary_test.go:51: ROW mode=ask-file limit=9223372036854775806 exit=0 valid_json=true input_present=true
+=== RUN   TestResearchInputLimitBoundary/ask-file/9223372036854775807
+    research_input_limit_boundary_test.go:51: ROW mode=ask-file limit=9223372036854775807 exit=0 valid_json=true input_present=false
+    research_input_limit_boundary_test.go:56: FALSE_INPUT_SUCCESS
+--- FAIL: TestResearchInputLimitBoundary (0.03s)
+    --- FAIL: TestResearchInputLimitBoundary/ask (0.01s)
+        --- PASS: TestResearchInputLimitBoundary/ask/4096 (0.00s)
+        --- PASS: TestResearchInputLimitBoundary/ask/9223372036854775806 (0.00s)
+        --- FAIL: TestResearchInputLimitBoundary/ask/9223372036854775807 (0.00s)
+    --- FAIL: TestResearchInputLimitBoundary/compare (0.00s)
+        --- PASS: TestResearchInputLimitBoundary/compare/4096 (0.00s)
+        --- PASS: TestResearchInputLimitBoundary/compare/9223372036854775806 (0.00s)
+        --- FAIL: TestResearchInputLimitBoundary/compare/9223372036854775807 (0.00s)
+    --- FAIL: TestResearchInputLimitBoundary/council (0.00s)
+        --- PASS: TestResearchInputLimitBoundary/council/4096 (0.00s)
+        --- PASS: TestResearchInputLimitBoundary/council/9223372036854775806 (0.00s)
+        --- FAIL: TestResearchInputLimitBoundary/council/9223372036854775807 (0.00s)
+    --- FAIL: TestResearchInputLimitBoundary/decide (0.00s)
+        --- PASS: TestResearchInputLimitBoundary/decide/4096 (0.00s)
+        --- PASS: TestResearchInputLimitBoundary/decide/9223372036854775806 (0.00s)
+        --- FAIL: TestResearchInputLimitBoundary/decide/9223372036854775807 (0.00s)
+    --- FAIL: TestResearchInputLimitBoundary/draw (0.00s)
+        --- PASS: TestResearchInputLimitBoundary/draw/4096 (0.00s)
+        --- PASS: TestResearchInputLimitBoundary/draw/9223372036854775806 (0.00s)
+        --- FAIL: TestResearchInputLimitBoundary/draw/9223372036854775807 (0.00s)
+    --- FAIL: TestResearchInputLimitBoundary/ask-file (0.00s)
+        --- PASS: TestResearchInputLimitBoundary/ask-file/4096 (0.00s)
+        --- PASS: TestResearchInputLimitBoundary/ask-file/9223372036854775806 (0.00s)
+        --- FAIL: TestResearchInputLimitBoundary/ask-file/9223372036854775807 (0.00s)
+FAIL
+FAIL	github.com/icheer/brain-cli/cmd	0.043s
+FAIL

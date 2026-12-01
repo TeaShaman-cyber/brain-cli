@@ -1,0 +1,62 @@
+package cmd
+
+import (
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+func TestResearchInputLimitBoundary(t *testing.T) {
+	const marker = "fixture-input-preservation"
+	for _, mode := range []string{"ask", "compare", "council", "decide", "draw", "ask-file"} {
+		t.Run(mode, func(t *testing.T) {
+			const endpoint = "http://127.0.0.1:1/v1"
+			switch mode {
+			case "draw":
+				setupDrawConfig(t, endpoint, "fixture", "openai")
+			case "decide":
+				setupDecideConfig(t, endpoint, "fixture")
+			default:
+				setupConfig(t, endpoint)
+			}
+			previous, previousPiped := stdin, stdinPiped
+			t.Cleanup(func() { stdin, stdinPiped = previous, previousPiped })
+			file := filepath.Join(t.TempDir(), "evidence.txt")
+			if e := os.WriteFile(file, []byte(marker), 0600); e != nil {
+				t.Fatal(e)
+			}
+			for _, limit := range []string{"4096", "9223372036854775806", "9223372036854775807"} {
+				t.Run(limit, func(t *testing.T) {
+					command := mode
+					if mode == "ask-file" {
+						command = "ask"
+					}
+					args := []string{command, "--dry-run", "--max-input-bytes", limit}
+					if command == "decide" {
+						args = append(args, "--noul", "q=fixture?")
+					}
+					if mode == "ask-file" {
+						stdinPiped = false
+						args = append(args, "-f", file)
+					} else {
+						stdinPiped = true
+						stdin = strings.NewReader(marker)
+					}
+					args = append(args, "review fixture")
+					code, out, errStr := runBrain(args...)
+					present := strings.Contains(out, marker)
+					valid := json.Valid([]byte(out))
+					t.Logf("ROW mode=%s limit=%s exit=%d valid_json=%t input_present=%t", mode, limit, code, valid, present)
+					if limit != "9223372036854775807" && (code != 0 || !valid || !present) {
+						t.Fatalf("control failed: %s %s", out, errStr)
+					}
+					if limit == "9223372036854775807" && code == 0 && (!valid || !present) {
+						t.Fatal("FALSE_INPUT_SUCCESS")
+					}
+				})
+			}
+		})
+	}
+}
