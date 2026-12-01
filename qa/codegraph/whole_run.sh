@@ -29,3 +29,5 @@ python3 -B "$tool_dir/lean_graph_verify.py" "$out/value-verification" --single
 for f in provenance_nodes.csv provenance_edges.csv provenance_operands.csv; do cmp "$out/$f" "$out/dependency-dispatch/$f"; done
 (cd "$out" && duckdb -bail codegraph.duckdb < "$tool_dir/provenance.sql") | tee "$out/provenance-report.txt"
 python3 -B "$tool_dir/provenance_verify.py" "$out/codegraph.duckdb" | tee "$out/provenance-verify.json"
+python3 -B "$tool_dir/matched.py" "$out" "$out/matched"
+(cd "$out" && duckdb -bail codegraph.duckdb < "$tool_dir/matched.sql") | tee "$out/matched-report.txt"

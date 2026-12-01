@@ -485,3 +485,38 @@ reaching-definitions or heap analysis. The audit now identifies direct
 return flow in the draw download/post, decide post and readTextFile
 functions. The readTextFile path is guarded, so the mere existence of
 a return flow is not a defect.
+
+## Matched callsite provenance summaries (#26)
+
+Use a finite least fixed point of parameter-to-return-slot relations over
+the existing explicit provenance edges. Only matching static callsites
+compose arguments with return slots. Each derived shortcut stays in the
+caller. Preserve the raw context-insensitive graph for comparison, but do
+not use its arbitrary unmatched returns as evidence of feasible flow.
+Capture, dynamic calls, arbitrary heap edges, opaque API behavior and
+implicit control dependence are excluded from this particular model.
+The algorithm handles recursive summary saturation; the independent
+explicit stack enumerator has a finite state budget and fails rather than
+claiming completeness if exhausted. Current static application call graph
+is acyclic.
+
+Tests cover distinct callsites and result slots, nested actual Go calls,
+recursive summary saturation and absence of invented opaque transfer.
+Python independently compares the summary and argument/result pairs with
+a push/pop traversal; DuckDB independently reconstructs shortcut joins
+and closure. 395 parameters, 12 nonempty parameter-return relations,
+647 matched shortcuts; 7227 flat versus 689 matched same-function
+argument-origin/result pairs. 6538 flat-only pairs are rejected by this
+restricted model, not proven impossible in the full program.
+The small number of summaries reflects incomplete memory/API modeling,
+not absence of other dependencies.
+
+Additional bounded-read audit on exact upstream e92b230: real command
+harness with local servers, decide and update --check each accept
+1 MiB valid JSON and incorrectly accept a 1 MiB+1 malformed JSON payload.
+Small and exact-cap controls pass. Fixture
+fixtures/bounded_decide_update_test.go.txt; copy to a disposable upstream
+checkout cmd/research_bounded_decide_update_test.go and run
+go test ./cmd -run '^TestResearchBoundedDecideUpdate$' -count=1 -v.
+Expected failing regression for unmodified source. This extends #6, not
+a new root cause; no installer, external HTTP, real tokens or paid calls.

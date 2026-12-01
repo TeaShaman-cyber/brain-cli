@@ -1,0 +1,63 @@
+package cmd
+
+import (
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"testing"
+)
+
+func TestResearchBoundedDecideUpdate(t *testing.T) {
+	const capBytes = 1 << 20
+	for _, command := range []string{"decide", "update"} {
+		t.Run(command, func(t *testing.T) {
+			for _, mode := range []string{"small", "exact", "oversized"} {
+				t.Run(mode, func(t *testing.T) {
+					payload := `{"model":"fixture","answers":{"q":{"type":"noul","noul":0.97}}}`
+					if command == "update" {
+						payload = `{"tag_name":"v9.9.9"}`
+					}
+					if mode != "small" {
+						payload += strings.Repeat(" ", capBytes-len(payload))
+					}
+					if mode == "oversized" {
+						payload += "!"
+					}
+					if json.Valid([]byte(payload)) != (mode != "oversized") {
+						t.Fatal("invalid fixture")
+					}
+					srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+						w.Header().Set("Content-Type", "application/json")
+						w.Header().Set("Content-Length", fmt.Sprint(len(payload)))
+						fmt.Fprint(w, payload)
+					}))
+					defer srv.Close()
+					var args []string
+					if command == "decide" {
+						setupDecideConfig(t, srv.URL, "fixture")
+						args = []string{"decide", "--json", "--noul", "q=x", "state"}
+					} else {
+						env := setupUpdateEnv(t, "v9.9.9", "#!/bin/sh\nexit 99\n")
+						updateExePathFn = func() (string, error) { return env.binPath, nil }
+						updateVersionFn = func() string { return "0.12.0" }
+						t.Setenv("GH_TOKEN", "")
+						t.Setenv("GITHUB_TOKEN", "")
+						updateAPIBase = srv.URL
+						args = []string{"update", "--check"}
+					}
+					code, out, stderr := runBrain(args...)
+					t.Logf("ROW command=%s mode=%s wire_bytes=%d valid_json=%t exit=%d", command, mode, len(payload), json.Valid([]byte(payload)), code)
+					if mode != "oversized" {
+						if code != 0 {
+							t.Fatalf("control: exit=%d out=%q stderr=%q", code, out, stderr)
+						}
+					} else if code == 0 {
+						t.Errorf("FALSE_BOUNDED_SUCCESS command=%s", command)
+					}
+				})
+			}
+		})
+	}
+}

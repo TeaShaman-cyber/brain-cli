@@ -1,0 +1,29 @@
+=== RUN   TestResearchBoundedDecideUpdate
+=== RUN   TestResearchBoundedDecideUpdate/decide
+=== RUN   TestResearchBoundedDecideUpdate/decide/small
+    research_bounded_decide_update_test.go:51: ROW command=decide mode=small wire_bytes=63 valid_json=true exit=0
+=== RUN   TestResearchBoundedDecideUpdate/decide/exact
+    research_bounded_decide_update_test.go:51: ROW command=decide mode=exact wire_bytes=1048576 valid_json=true exit=0
+=== RUN   TestResearchBoundedDecideUpdate/decide/oversized
+    research_bounded_decide_update_test.go:51: ROW command=decide mode=oversized wire_bytes=1048577 valid_json=false exit=0
+    research_bounded_decide_update_test.go:57: FALSE_BOUNDED_SUCCESS command=decide
+=== RUN   TestResearchBoundedDecideUpdate/update
+=== RUN   TestResearchBoundedDecideUpdate/update/small
+    research_bounded_decide_update_test.go:51: ROW command=update mode=small wire_bytes=21 valid_json=true exit=0
+=== RUN   TestResearchBoundedDecideUpdate/update/exact
+    research_bounded_decide_update_test.go:51: ROW command=update mode=exact wire_bytes=1048576 valid_json=true exit=0
+=== RUN   TestResearchBoundedDecideUpdate/update/oversized
+    research_bounded_decide_update_test.go:51: ROW command=update mode=oversized wire_bytes=1048577 valid_json=false exit=0
+    research_bounded_decide_update_test.go:57: FALSE_BOUNDED_SUCCESS command=update
+--- FAIL: TestResearchBoundedDecideUpdate (0.05s)
+    --- FAIL: TestResearchBoundedDecideUpdate/decide (0.02s)
+        --- PASS: TestResearchBoundedDecideUpdate/decide/small (0.01s)
+        --- PASS: TestResearchBoundedDecideUpdate/decide/exact (0.01s)
+        --- FAIL: TestResearchBoundedDecideUpdate/decide/oversized (0.01s)
+    --- FAIL: TestResearchBoundedDecideUpdate/update (0.03s)
+        --- PASS: TestResearchBoundedDecideUpdate/update/small (0.00s)
+        --- PASS: TestResearchBoundedDecideUpdate/update/exact (0.01s)
+        --- FAIL: TestResearchBoundedDecideUpdate/update/oversized (0.02s)
+FAIL
+FAIL	github.com/icheer/brain-cli/cmd	0.054s
+FAIL
