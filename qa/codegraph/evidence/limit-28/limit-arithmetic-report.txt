@@ -1,0 +1,35 @@
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('typed limit identity PASS') ELSE "error"('limit coordinate mismatch') END │
+│                                                     varchar                                                      │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ typed limit identity PASS                                                                                        │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('limit rows unique PASS') ELSE "error"('duplicate limit row') END │
+│                                                 varchar                                                 │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ limit rows unique PASS                                                                                  │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────┬───────┬────────────────┬───────────┬────────────────────────────────────────────────────────────────────────────────────┐
+│                                   caller                                    │ line  │      kind      │  detail   │                                     read_site                                      │
+│                                   varchar                                   │ int64 │    varchar     │  varchar  │                                      varchar                                       │
+├─────────────────────────────────────────────────────────────────────────────┼───────┼────────────────┼───────────┼────────────────────────────────────────────────────────────────────────────────────┤
+│ (*github.com/icheer/brain-cli/internal/decide.Client).post                  │   150 │ CONSTANT       │ 1048576   │ (*github.com/icheer/brain-cli/internal/decide.Client).post|i:7:7                   │
+│ (*github.com/icheer/brain-cli/internal/draw.Client).download                │   544 │ CONSTANT       │ 134217728 │ (*github.com/icheer/brain-cli/internal/draw.Client).download|i:4:7                 │
+│ (*github.com/icheer/brain-cli/internal/draw.Client).post                    │   509 │ CONSTANT       │ 134217728 │ (*github.com/icheer/brain-cli/internal/draw.Client).post|i:10:7                    │
+│ (*github.com/icheer/brain-cli/internal/gateway.Client).ChatCompletionStream │   108 │ CONSTANT       │ 1048576   │ (*github.com/icheer/brain-cli/internal/gateway.Client).ChatCompletionStream|i:13:4 │
+│ (*github.com/icheer/brain-cli/internal/gateway.Client).do                   │   169 │ CONSTANT       │ 1048576   │ (*github.com/icheer/brain-cli/internal/gateway.Client).do|i:10:7                   │
+│ github.com/icheer/brain-cli/cmd.fetchLatestTag                              │   304 │ CONSTANT       │ 1048576   │ github.com/icheer/brain-cli/cmd.fetchLatestTag|i:12:4                              │
+│ github.com/icheer/brain-cli/cmd.runDraw                                     │   304 │ INT64_PLUS_ONE │ t257      │ github.com/icheer/brain-cli/cmd.runDraw|i:47:5                                     │
+│ github.com/icheer/brain-cli/internal/app.Assemble                           │    95 │ INT64_PLUS_ONE │ limit     │ github.com/icheer/brain-cli/internal/app.Assemble|i:8:2                            │
+│ github.com/icheer/brain-cli/internal/app.LoadImage                          │    48 │ CONSTANT       │ 20971521  │ github.com/icheer/brain-cli/internal/app.LoadImage|i:9:2                           │
+│ github.com/icheer/brain-cli/internal/app.readTextFile                       │   168 │ INT64_PLUS_ONE │ limit     │ github.com/icheer/brain-cli/internal/app.readTextFile|i:8:3                        │
+└─────────────────────────────────────────────────────────────────────────────┴───────┴────────────────┴───────────┴────────────────────────────────────────────────────────────────────────────────────┘
+  10 rows                                                                                                                                                                                     5 columns
+┌────────────────┬──────────────┐
+│      kind      │ count_star() │
+│    varchar     │    int64     │
+├────────────────┼──────────────┤
+│ CONSTANT       │            7 │
+│ INT64_PLUS_ONE │            3 │
+└────────────────┴──────────────┘

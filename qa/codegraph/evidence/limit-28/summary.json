@@ -1,0 +1,16 @@
+{
+  "controls_passed": 12,
+  "false_successes": 6,
+  "modes": [
+    "ask",
+    "ask-file",
+    "compare",
+    "council",
+    "decide",
+    "draw"
+  ],
+  "typed_limit_sites": 10,
+  "runtime_plus_one_sites": 3,
+  "constant_sites": 7,
+  "clean_graph_replay": "EXACT_MATCH"
+}
