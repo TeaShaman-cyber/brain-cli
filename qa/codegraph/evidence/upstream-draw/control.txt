@@ -1,0 +1,4 @@
+=== RUN   TestDrawOpenAIJSONContract
+--- PASS: TestDrawOpenAIJSONContract (0.01s)
+PASS
+ok  	github.com/icheer/brain-cli/cmd	0.010s
