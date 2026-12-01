@@ -1,0 +1,2 @@
+[{"function_id":"(*github.com/icheer/brain-cli/internal/gateway.Client).ChatCompletionStream","block":13,"ordinal":4,"line":108},
+{"function_id":"github.com/icheer/brain-cli/cmd.fetchLatestTag","block":12,"ordinal":4,"line":304}]

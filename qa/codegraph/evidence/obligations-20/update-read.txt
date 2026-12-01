@@ -1,0 +1,21 @@
+=== RUN   TestResearchUpdateReadError
+=== RUN   TestResearchUpdateReadError/truncated=false
+    research_update_read_error_test.go:35: transport read error=<nil>
+=== RUN   TestResearchUpdateReadError/truncated=true
+    research_update_read_error_test.go:35: transport read error=unexpected EOF
+    research_update_read_error_test.go:38: FALSE_UPDATE_SUCCESS exit=0 output="current 0.12.0 | latest v9.9.9 | 有新版本 | skill /tmp/TestResearchUpdateReadError101451811/001/skills/brain\n" stderr=""
+--- FAIL: TestResearchUpdateReadError (0.01s)
+    --- PASS: TestResearchUpdateReadError/truncated=false (0.00s)
+    --- FAIL: TestResearchUpdateReadError/truncated=true (0.00s)
+=== RUN   TestResearchUpdateReadError
+=== RUN   TestResearchUpdateReadError/truncated=false
+    research_update_read_error_test.go:35: transport read error=<nil>
+=== RUN   TestResearchUpdateReadError/truncated=true
+    research_update_read_error_test.go:35: transport read error=unexpected EOF
+    research_update_read_error_test.go:38: FALSE_UPDATE_SUCCESS exit=0 output="current 0.12.0 | latest v9.9.9 | 有新版本 | skill /tmp/TestResearchUpdateReadError1384458040/001/skills/brain\n" stderr=""
+--- FAIL: TestResearchUpdateReadError (0.00s)
+    --- PASS: TestResearchUpdateReadError/truncated=false (0.00s)
+    --- FAIL: TestResearchUpdateReadError/truncated=true (0.00s)
+FAIL
+FAIL	github.com/icheer/brain-cli/cmd	0.011s
+FAIL

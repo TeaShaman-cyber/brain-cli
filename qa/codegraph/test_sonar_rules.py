@@ -24,6 +24,7 @@ class SonarGraphTest(unittest.TestCase):
             self.assertEqual(q("SELECT function_id FROM sonar_stat_rename"),[{"function_id":"fixture.checkedRename"}])
             self.assertEqual(q("SELECT function_id FROM sonar_fixed_tmp_write"),[{"function_id":"fixture.temporary"}])
             self.assertEqual(q("SELECT function_id,status FROM sonar_http_audit ORDER BY function_id"),[
+                {"function_id":"fixture.closeConditional","status":"CLOSE_EVIDENCE"},
                 {"function_id":"fixture.closeGood","status":"CLOSE_EVIDENCE"},
                 {"function_id":"fixture.closeMissing","status":"REVIEW_UNMATCHED"},
                 {"function_id":"fixture.closeOther","status":"REVIEW_UNMATCHED"}])

@@ -1,0 +1,7 @@
+[{"function_id":"(*github.com/icheer/brain-cli/internal/decide.Client).post","block":5,"ordinal":2,"line":142,"status":"NO_BYPASS_IN_CFG"},
+{"function_id":"(*github.com/icheer/brain-cli/internal/draw.Client).download","block":2,"ordinal":6,"line":536,"status":"NO_BYPASS_IN_CFG"},
+{"function_id":"(*github.com/icheer/brain-cli/internal/draw.Client).post","block":8,"ordinal":2,"line":501,"status":"NO_BYPASS_IN_CFG"},
+{"function_id":"(*github.com/icheer/brain-cli/internal/gateway.Client).ChatCompletionStream","block":7,"ordinal":2,"line":98,"status":"NO_BYPASS_IN_CFG"},
+{"function_id":"(*github.com/icheer/brain-cli/internal/gateway.Client).do","block":8,"ordinal":2,"line":159,"status":"NO_BYPASS_IN_CFG"},
+{"function_id":"github.com/icheer/brain-cli/cmd.fetchLatestTag","block":10,"ordinal":0,"line":299,"status":"NO_BYPASS_IN_CFG"},
+{"function_id":"github.com/icheer/brain-cli/cmd.fetchLatestTagViaRedirect","block":4,"ordinal":3,"line":355,"status":"NO_BYPASS_IN_CFG"}]

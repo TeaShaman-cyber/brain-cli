@@ -348,3 +348,38 @@ Priority for later work: typed AST/token projection for source-only rules;
 path-sensitive resource obligations and interprocedural value-flow for
 semantic rules; explicit source/sink/trust policies for security. Do not
 force lexical checks into SSA, where comments and syntax are lost.
+
+## Normal-CFG resource obligations and discarded read errors (#20)
+
+S8208 extension: use the exact HTTP Do error tuple slot and a same-block
+nil comparison to identify the successful successor. Traverse instruction
+CFG with a pending resource obligation, stopping at the response-specific
+Close call or deferred registration previously matched by def-use. Flag
+return, explicit panic, or re-entry to the same request before a match.
+A missing/ambiguous success branch remains UNKNOWN. This does not cover
+implicit panic/exception edges, ownership transfer, aliases, unbounded
+resource accumulation through defer in loops, or feasibility of branches.
+NO_BYPASS_IN_CFG is a structural result under these assumptions, not a
+general proof of resource safety. All 7 modeled production Do sites have
+no bypass in this CFG. New positive/negative controls use actual Go SSA,
+including a conditional early return despite the existence of a Close.
+
+An independent rule checks for io.ReadAll tuple error slots with zero
+SSA instruction uses. This is not an official Sonar rule port and does
+not prove a defect by itself. Two candidates out of ten direct ReadAll
+sites: gateway.ChatCompletionStream (non-2xx error-body diagnostic,
+status still returned; no separate defect established) and
+cmd.fetchLatestTag at update.go:304. The latter discards an unexpected EOF
+even for HTTP 200, accepts the syntactically complete JSON prefix and
+reports successful version lookup.
+
+Fixture update_read_error_test.go.txt reuses the existing upstream update
+test environment. Exact upstream e92b230, local HTTP server sends identical
+JSON in both cases; only advertised Content-Length differs. Independent
+HTTP read confirms nil vs unexpected EOF. Normal update --check passes;
+truncated --check returns exit 0 and latest v9.9.9 in two trials.
+No installer runs or external HTTP, no real token used. The fixture
+should be copied into a disposable checkout's cmd/ with .go suffix:
+    go test ./cmd -run '^TestResearchUpdateReadError$' -count=2 -v
+The upstream code is unchanged. This establishes transport-error
+suppression, not an incorrect version value or an unsafe installation.

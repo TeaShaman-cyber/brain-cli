@@ -1,5 +1,5 @@
 package fixture
-import ("os"; "path/filepath"; "net/http"; "context"; "reflect")
+import ("os"; "path/filepath"; "net/http"; "context"; "reflect"; "io")
 func checkedRename(dir string) {
  p:=filepath.Join(dir,"target")
  if _,err:=os.Stat(p);err!=nil { _=os.Rename(p+".tmp",p) }
@@ -26,3 +26,8 @@ func deprecated(v reflect.Value) { _=v.InterfaceData() }
 func notDeprecated(v reflect.Value) { _=v.Kind() }
 func cancelCaptured(ctx context.Context) { _,cancel:=context.WithCancel(ctx); defer cancel(); go func(){cancel()}() }
 func cancelExplicit(ctx context.Context) { _,cancel:=context.WithCancel(ctx); cancel() }
+func closeConditional(c *http.Client, r *http.Request, keep bool) {
+ resp,err:=c.Do(r);if err!=nil{return};if keep{return};resp.Body.Close()
+}
+func readIgnored(r io.Reader) { data,_:=io.ReadAll(r); _=len(data) }
+func readChecked(r io.Reader) error { _,err:=io.ReadAll(r);return err }
