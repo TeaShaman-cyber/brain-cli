@@ -1,0 +1,41 @@
+package cmd
+import("io";"os";"fmt";"path/filepath";"github.com/icheer/brain-cli/internal/i18n")
+func researchSaveImage(data []byte, mime string, stderr io.Writer, g *researchDrawGate) (string, error) {
+	var dirs []string
+	if wd, err := os.Getwd(); err == nil && wd != "" {
+		dirs = append(dirs, wd)
+	}
+	dirs = append(dirs, os.TempDir())
+	var lastErr error
+	for i, dir := range dirs {
+		if i > 0 {
+			fmt.Fprintf(stderr, "brain: %s\n",
+				i18n.Tf("当前目录不可写，改存 %s", "cwd not writable; saving under %s instead", dir))
+		}
+		ext := extFor(data, mime)
+		stamp := g.now().Format("20060102-150405")
+		// 同一秒内 1000 个序号：现有生图模型单张就要数秒，一秒内生成上千张不现实；
+		// 真用尽时 lastErr 为 nil 会返回空路径（issue #3），上限放大只是把这个边界推到不会发生的地方
+		for n := 0; n < 1000; n++ {
+			name := "brain-draw-" + stamp + ext
+			if n > 0 {
+				name = fmt.Sprintf("brain-draw-%s-%d%s", stamp, n+1, ext)
+			}
+			p := filepath.Join(dir, name)
+			if _, serr := g.stat(p); serr == nil {
+				continue // 同秒已有同名文件：序号递增避让（rename 会静默覆盖，不能依赖它报错）
+			}
+			if werr := g.write(p+".tmp", data, 0o644); werr != nil {
+				lastErr = werr
+				break // 本目录写不动（权限/只读），换下一候选目录
+			}
+			if rerr := g.rename(p+".tmp", p); rerr != nil {
+				_ = os.Remove(p + ".tmp")
+				lastErr = rerr
+				break
+			}
+			return p, nil
+		}
+	}
+	return "", lastErr
+}

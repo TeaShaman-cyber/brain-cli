@@ -1,0 +1,10 @@
+test_both_success_overwrite (test_model.ModelTest.test_both_success_overwrite) ... ok
+test_census (test_model.ModelTest.test_census) ... ok
+test_invalid (test_model.ModelTest.test_invalid) ... ok
+test_serial (test_model.ModelTest.test_serial) ... ok
+test_shared_temp_cross_contamination (test_model.ModelTest.test_shared_temp_cross_contamination) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK

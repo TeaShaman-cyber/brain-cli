@@ -1,0 +1,83 @@
+package cmd
+
+import (
+ "encoding/json"
+ "fmt"
+ "io"
+ "os"
+ "path/filepath"
+ "strings"
+ "testing"
+ "time"
+)
+
+// Each hook gates only its first call. Other calls execute real filesystem
+// operations, including fallback after a failed rename.
+type researchDrawGate struct {
+ permit [3]chan struct{}
+ done [3]chan struct{}
+ seen [3]bool
+}
+func (g *researchDrawGate) before(i int) bool {
+ if g.seen[i] {return false}
+ g.seen[i]=true
+ <-g.permit[i]
+ return true
+}
+func (g *researchDrawGate) after(i int, first bool) {if first {close(g.done[i])}}
+func (g *researchDrawGate) stat(p string)(os.FileInfo,error){
+ first:=g.before(0);defer g.after(0,first);return os.Stat(p)
+}
+func (g *researchDrawGate) write(p string,b []byte,m os.FileMode)error{
+ first:=g.before(1);defer g.after(1,first);return os.WriteFile(p,b,m)
+}
+func (g *researchDrawGate) rename(a,b string)error{
+ first:=g.before(2);defer g.after(2,first);return os.Rename(a,b)
+}
+func (g *researchDrawGate) now()time.Time{return time.Date(2026,1,1,0,0,0,0,time.UTC)}
+
+func TestResearchDeterministicDraw(t *testing.T) {
+ for mask:=0;mask<64;mask++{
+  schedule:=""
+  for i:=0;i<6;i++ {if mask&(1<<i)!=0{schedule+="A"}else{schedule+="B"}}
+  if strings.Count(schedule,"A")!=3{continue}
+  t.Run(schedule,func(t *testing.T){
+   main,fallback:=t.TempDir(),t.TempDir()
+   t.Chdir(main);t.Setenv("TMPDIR",fallback)
+   var g [2]researchDrawGate
+   for i:=range g{for j:=0;j<3;j++{g[i].permit[j]=make(chan struct{});g[i].done[j]=make(chan struct{})}}
+   type result struct{path string;err error}
+   var results [2]chan result
+   for i:=range g{
+    results[i]=make(chan result,1)
+    go func(i int){p,e:=researchSaveImage([]byte(string(rune('A'+i))),"image/png",io.Discard,&g[i]);results[i]<-result{p,e}}(i)
+   }
+   count:=[2]int{}
+   for _,a:=range schedule{
+    i:=int(a-'A');j:=count[i];count[i]++
+    close(g[i].permit[j])
+    select {case <-g[i].done[j]:case <-time.After(3*time.Second):t.Fatal("barrier timeout",i,j)}
+   }
+   paths,contents:=[]string{},[]string{}
+   for i:=range results{
+    var r result
+    select{case r=<-results[i]:case <-time.After(3*time.Second):t.Fatal("completion timeout")}
+    if r.err!=nil||r.path==""{t.Fatalf("save failure %q %v",r.path,r.err)}
+    b,e:=os.ReadFile(r.path);if e!=nil{t.Fatal(e)}
+    contents=append(contents,string(b))
+    dir:=filepath.Dir(r.path)
+    name:=filepath.Base(r.path)
+    index:="0"
+    if strings.HasSuffix(name,"-2.png"){index="1"}else if name!="brain-draw-20260101-000000.png"{t.Fatal("unexpected filename",name)}
+    switch dir{case main:paths=append(paths,"main/"+index);case fallback:paths=append(paths,"fallback/"+index);default:t.Fatal("unexpected directory",dir)}
+   }
+   duplicates,mismatches:=0,0
+   if paths[0]==paths[1]{duplicates++}
+   for i,c:=range contents{if c!=string(rune('A'+i)){mismatches++}}
+   row:=map[string]any{"schedule":schedule,"paths":paths,"contents":contents,"duplicates":duplicates,"mismatches":mismatches}
+   raw,e:=json.Marshal(row);if e!=nil{t.Fatal(e)}
+   fmt.Printf("DRAW_ROW %s\n",raw)
+   if os.Getenv("RESEARCH_REQUIRE_SAFE")=="1" && duplicates+mismatches!=0{t.Error("SAVE_CUSTODY_VIOLATED")}
+  })
+ }
+}

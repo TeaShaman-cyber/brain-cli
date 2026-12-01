@@ -1,0 +1,64 @@
+=== RUN   TestResearchDeterministicDraw
+=== RUN   TestResearchDeterministicDraw/AAABBB
+DRAW_ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"paths":["main/0","main/1"],"schedule":"AAABBB"}
+=== RUN   TestResearchDeterministicDraw/AABABB
+DRAW_ROW {"contents":["B","B"],"duplicates":1,"mismatches":1,"paths":["main/0","main/0"],"schedule":"AABABB"}
+=== RUN   TestResearchDeterministicDraw/ABAABB
+DRAW_ROW {"contents":["B","B"],"duplicates":1,"mismatches":1,"paths":["main/0","main/0"],"schedule":"ABAABB"}
+=== RUN   TestResearchDeterministicDraw/BAAABB
+DRAW_ROW {"contents":["B","B"],"duplicates":1,"mismatches":1,"paths":["main/0","main/0"],"schedule":"BAAABB"}
+=== RUN   TestResearchDeterministicDraw/AABBAB
+DRAW_ROW {"contents":["B","B"],"duplicates":0,"mismatches":1,"paths":["main/0","fallback/0"],"schedule":"AABBAB"}
+=== RUN   TestResearchDeterministicDraw/ABABAB
+DRAW_ROW {"contents":["B","B"],"duplicates":0,"mismatches":1,"paths":["main/0","fallback/0"],"schedule":"ABABAB"}
+=== RUN   TestResearchDeterministicDraw/BAABAB
+DRAW_ROW {"contents":["B","B"],"duplicates":0,"mismatches":1,"paths":["main/0","fallback/0"],"schedule":"BAABAB"}
+=== RUN   TestResearchDeterministicDraw/ABBAAB
+DRAW_ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"paths":["main/0","fallback/0"],"schedule":"ABBAAB"}
+=== RUN   TestResearchDeterministicDraw/BABAAB
+DRAW_ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"paths":["main/0","fallback/0"],"schedule":"BABAAB"}
+=== RUN   TestResearchDeterministicDraw/BBAAAB
+DRAW_ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"paths":["main/0","fallback/0"],"schedule":"BBAAAB"}
+=== RUN   TestResearchDeterministicDraw/AABBBA
+DRAW_ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"paths":["fallback/0","main/0"],"schedule":"AABBBA"}
+=== RUN   TestResearchDeterministicDraw/ABABBA
+DRAW_ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"paths":["fallback/0","main/0"],"schedule":"ABABBA"}
+=== RUN   TestResearchDeterministicDraw/BAABBA
+DRAW_ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"paths":["fallback/0","main/0"],"schedule":"BAABBA"}
+=== RUN   TestResearchDeterministicDraw/ABBABA
+DRAW_ROW {"contents":["A","A"],"duplicates":0,"mismatches":1,"paths":["fallback/0","main/0"],"schedule":"ABBABA"}
+=== RUN   TestResearchDeterministicDraw/BABABA
+DRAW_ROW {"contents":["A","A"],"duplicates":0,"mismatches":1,"paths":["fallback/0","main/0"],"schedule":"BABABA"}
+=== RUN   TestResearchDeterministicDraw/BBAABA
+DRAW_ROW {"contents":["A","A"],"duplicates":0,"mismatches":1,"paths":["fallback/0","main/0"],"schedule":"BBAABA"}
+=== RUN   TestResearchDeterministicDraw/ABBBAA
+DRAW_ROW {"contents":["A","A"],"duplicates":1,"mismatches":1,"paths":["main/0","main/0"],"schedule":"ABBBAA"}
+=== RUN   TestResearchDeterministicDraw/BABBAA
+DRAW_ROW {"contents":["A","A"],"duplicates":1,"mismatches":1,"paths":["main/0","main/0"],"schedule":"BABBAA"}
+=== RUN   TestResearchDeterministicDraw/BBABAA
+DRAW_ROW {"contents":["A","A"],"duplicates":1,"mismatches":1,"paths":["main/0","main/0"],"schedule":"BBABAA"}
+=== RUN   TestResearchDeterministicDraw/BBBAAA
+DRAW_ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"paths":["main/1","main/0"],"schedule":"BBBAAA"}
+--- PASS: TestResearchDeterministicDraw (0.02s)
+    --- PASS: TestResearchDeterministicDraw/AAABBB (0.00s)
+    --- PASS: TestResearchDeterministicDraw/AABABB (0.00s)
+    --- PASS: TestResearchDeterministicDraw/ABAABB (0.00s)
+    --- PASS: TestResearchDeterministicDraw/BAAABB (0.00s)
+    --- PASS: TestResearchDeterministicDraw/AABBAB (0.00s)
+    --- PASS: TestResearchDeterministicDraw/ABABAB (0.00s)
+    --- PASS: TestResearchDeterministicDraw/BAABAB (0.00s)
+    --- PASS: TestResearchDeterministicDraw/ABBAAB (0.00s)
+    --- PASS: TestResearchDeterministicDraw/BABAAB (0.00s)
+    --- PASS: TestResearchDeterministicDraw/BBAAAB (0.00s)
+    --- PASS: TestResearchDeterministicDraw/AABBBA (0.00s)
+    --- PASS: TestResearchDeterministicDraw/ABABBA (0.00s)
+    --- PASS: TestResearchDeterministicDraw/BAABBA (0.00s)
+    --- PASS: TestResearchDeterministicDraw/ABBABA (0.00s)
+    --- PASS: TestResearchDeterministicDraw/BABABA (0.00s)
+    --- PASS: TestResearchDeterministicDraw/BBAABA (0.00s)
+    --- PASS: TestResearchDeterministicDraw/ABBBAA (0.00s)
+    --- PASS: TestResearchDeterministicDraw/BABBAA (0.00s)
+    --- PASS: TestResearchDeterministicDraw/BBABAA (0.00s)
+    --- PASS: TestResearchDeterministicDraw/BBBAAA (0.00s)
+PASS
+ok  	github.com/icheer/brain-cli/cmd	1.049s

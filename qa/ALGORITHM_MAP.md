@@ -73,3 +73,15 @@ all 195 #47 statuses match. Earlier arithmetic/resource checks integrated;
 dependent stress fixtures remain separate. Evidence codegraph/evidence/boundary-48.
 Hosted validation on qa/boundary-regression uses pinned upstream source;
 see qa/regression/README.md.
+
+## Deterministic filesystem schedules
+
+Existing #18: qa/concurrency/model.py and replay_draw.py, 20 legal
+two-actor first-call schedules; 12 content violations, six also duplicate
+paths; exact model/native instrumented parity. Evidence
+codegraph/evidence/draw-deterministic-18. Fixed clock and gated OS-call
+boundaries, not arbitrary syscall scheduling. Separate from 325-row
+matrix. Upstream watch is manual-only per user clarification (#51,
+PR52 merged); do not introduce new recurring runs. Next: investigate
+exclusive allocation/unique temp ownership as a counterfactual, or
+apply deterministic schedule controls to other resource operations.

@@ -1,0 +1,77 @@
+=== RUN   TestResearchDeterministicDraw
+=== RUN   TestResearchDeterministicDraw/AAABBB
+DRAW_ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"paths":["main/0","main/1"],"schedule":"AAABBB"}
+=== RUN   TestResearchDeterministicDraw/AABABB
+DRAW_ROW {"contents":["B","B"],"duplicates":1,"mismatches":1,"paths":["main/0","main/0"],"schedule":"AABABB"}
+    research_draw_schedule_test.go:80: SAVE_CUSTODY_VIOLATED
+=== RUN   TestResearchDeterministicDraw/ABAABB
+DRAW_ROW {"contents":["B","B"],"duplicates":1,"mismatches":1,"paths":["main/0","main/0"],"schedule":"ABAABB"}
+    research_draw_schedule_test.go:80: SAVE_CUSTODY_VIOLATED
+=== RUN   TestResearchDeterministicDraw/BAAABB
+DRAW_ROW {"contents":["B","B"],"duplicates":1,"mismatches":1,"paths":["main/0","main/0"],"schedule":"BAAABB"}
+    research_draw_schedule_test.go:80: SAVE_CUSTODY_VIOLATED
+=== RUN   TestResearchDeterministicDraw/AABBAB
+DRAW_ROW {"contents":["B","B"],"duplicates":0,"mismatches":1,"paths":["main/0","fallback/0"],"schedule":"AABBAB"}
+    research_draw_schedule_test.go:80: SAVE_CUSTODY_VIOLATED
+=== RUN   TestResearchDeterministicDraw/ABABAB
+DRAW_ROW {"contents":["B","B"],"duplicates":0,"mismatches":1,"paths":["main/0","fallback/0"],"schedule":"ABABAB"}
+    research_draw_schedule_test.go:80: SAVE_CUSTODY_VIOLATED
+=== RUN   TestResearchDeterministicDraw/BAABAB
+DRAW_ROW {"contents":["B","B"],"duplicates":0,"mismatches":1,"paths":["main/0","fallback/0"],"schedule":"BAABAB"}
+    research_draw_schedule_test.go:80: SAVE_CUSTODY_VIOLATED
+=== RUN   TestResearchDeterministicDraw/ABBAAB
+DRAW_ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"paths":["main/0","fallback/0"],"schedule":"ABBAAB"}
+=== RUN   TestResearchDeterministicDraw/BABAAB
+DRAW_ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"paths":["main/0","fallback/0"],"schedule":"BABAAB"}
+=== RUN   TestResearchDeterministicDraw/BBAAAB
+DRAW_ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"paths":["main/0","fallback/0"],"schedule":"BBAAAB"}
+=== RUN   TestResearchDeterministicDraw/AABBBA
+DRAW_ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"paths":["fallback/0","main/0"],"schedule":"AABBBA"}
+=== RUN   TestResearchDeterministicDraw/ABABBA
+DRAW_ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"paths":["fallback/0","main/0"],"schedule":"ABABBA"}
+=== RUN   TestResearchDeterministicDraw/BAABBA
+DRAW_ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"paths":["fallback/0","main/0"],"schedule":"BAABBA"}
+=== RUN   TestResearchDeterministicDraw/ABBABA
+DRAW_ROW {"contents":["A","A"],"duplicates":0,"mismatches":1,"paths":["fallback/0","main/0"],"schedule":"ABBABA"}
+    research_draw_schedule_test.go:80: SAVE_CUSTODY_VIOLATED
+=== RUN   TestResearchDeterministicDraw/BABABA
+DRAW_ROW {"contents":["A","A"],"duplicates":0,"mismatches":1,"paths":["fallback/0","main/0"],"schedule":"BABABA"}
+    research_draw_schedule_test.go:80: SAVE_CUSTODY_VIOLATED
+=== RUN   TestResearchDeterministicDraw/BBAABA
+DRAW_ROW {"contents":["A","A"],"duplicates":0,"mismatches":1,"paths":["fallback/0","main/0"],"schedule":"BBAABA"}
+    research_draw_schedule_test.go:80: SAVE_CUSTODY_VIOLATED
+=== RUN   TestResearchDeterministicDraw/ABBBAA
+DRAW_ROW {"contents":["A","A"],"duplicates":1,"mismatches":1,"paths":["main/0","main/0"],"schedule":"ABBBAA"}
+    research_draw_schedule_test.go:80: SAVE_CUSTODY_VIOLATED
+=== RUN   TestResearchDeterministicDraw/BABBAA
+DRAW_ROW {"contents":["A","A"],"duplicates":1,"mismatches":1,"paths":["main/0","main/0"],"schedule":"BABBAA"}
+    research_draw_schedule_test.go:80: SAVE_CUSTODY_VIOLATED
+=== RUN   TestResearchDeterministicDraw/BBABAA
+DRAW_ROW {"contents":["A","A"],"duplicates":1,"mismatches":1,"paths":["main/0","main/0"],"schedule":"BBABAA"}
+    research_draw_schedule_test.go:80: SAVE_CUSTODY_VIOLATED
+=== RUN   TestResearchDeterministicDraw/BBBAAA
+DRAW_ROW {"contents":["A","B"],"duplicates":0,"mismatches":0,"paths":["main/1","main/0"],"schedule":"BBBAAA"}
+--- FAIL: TestResearchDeterministicDraw (0.02s)
+    --- PASS: TestResearchDeterministicDraw/AAABBB (0.00s)
+    --- FAIL: TestResearchDeterministicDraw/AABABB (0.00s)
+    --- FAIL: TestResearchDeterministicDraw/ABAABB (0.00s)
+    --- FAIL: TestResearchDeterministicDraw/BAAABB (0.00s)
+    --- FAIL: TestResearchDeterministicDraw/AABBAB (0.00s)
+    --- FAIL: TestResearchDeterministicDraw/ABABAB (0.00s)
+    --- FAIL: TestResearchDeterministicDraw/BAABAB (0.00s)
+    --- PASS: TestResearchDeterministicDraw/ABBAAB (0.00s)
+    --- PASS: TestResearchDeterministicDraw/BABAAB (0.00s)
+    --- PASS: TestResearchDeterministicDraw/BBAAAB (0.00s)
+    --- PASS: TestResearchDeterministicDraw/AABBBA (0.00s)
+    --- PASS: TestResearchDeterministicDraw/ABABBA (0.00s)
+    --- PASS: TestResearchDeterministicDraw/BAABBA (0.00s)
+    --- FAIL: TestResearchDeterministicDraw/ABBABA (0.00s)
+    --- FAIL: TestResearchDeterministicDraw/BABABA (0.00s)
+    --- FAIL: TestResearchDeterministicDraw/BBAABA (0.00s)
+    --- FAIL: TestResearchDeterministicDraw/ABBBAA (0.00s)
+    --- FAIL: TestResearchDeterministicDraw/BABBAA (0.00s)
+    --- FAIL: TestResearchDeterministicDraw/BBABAA (0.00s)
+    --- PASS: TestResearchDeterministicDraw/BBBAAA (0.00s)
+FAIL
+FAIL	github.com/icheer/brain-cli/cmd	0.042s
+FAIL

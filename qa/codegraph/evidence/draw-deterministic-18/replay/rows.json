@@ -1,0 +1,262 @@
+[
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "paths": [
+      "main/0",
+      "main/1"
+    ],
+    "schedule": "AAABBB"
+  },
+  {
+    "contents": [
+      "B",
+      "B"
+    ],
+    "duplicates": 1,
+    "mismatches": 1,
+    "paths": [
+      "main/0",
+      "main/0"
+    ],
+    "schedule": "AABABB"
+  },
+  {
+    "contents": [
+      "B",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 1,
+    "paths": [
+      "main/0",
+      "fallback/0"
+    ],
+    "schedule": "AABBAB"
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "paths": [
+      "fallback/0",
+      "main/0"
+    ],
+    "schedule": "AABBBA"
+  },
+  {
+    "contents": [
+      "B",
+      "B"
+    ],
+    "duplicates": 1,
+    "mismatches": 1,
+    "paths": [
+      "main/0",
+      "main/0"
+    ],
+    "schedule": "ABAABB"
+  },
+  {
+    "contents": [
+      "B",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 1,
+    "paths": [
+      "main/0",
+      "fallback/0"
+    ],
+    "schedule": "ABABAB"
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "paths": [
+      "fallback/0",
+      "main/0"
+    ],
+    "schedule": "ABABBA"
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "paths": [
+      "main/0",
+      "fallback/0"
+    ],
+    "schedule": "ABBAAB"
+  },
+  {
+    "contents": [
+      "A",
+      "A"
+    ],
+    "duplicates": 0,
+    "mismatches": 1,
+    "paths": [
+      "fallback/0",
+      "main/0"
+    ],
+    "schedule": "ABBABA"
+  },
+  {
+    "contents": [
+      "A",
+      "A"
+    ],
+    "duplicates": 1,
+    "mismatches": 1,
+    "paths": [
+      "main/0",
+      "main/0"
+    ],
+    "schedule": "ABBBAA"
+  },
+  {
+    "contents": [
+      "B",
+      "B"
+    ],
+    "duplicates": 1,
+    "mismatches": 1,
+    "paths": [
+      "main/0",
+      "main/0"
+    ],
+    "schedule": "BAAABB"
+  },
+  {
+    "contents": [
+      "B",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 1,
+    "paths": [
+      "main/0",
+      "fallback/0"
+    ],
+    "schedule": "BAABAB"
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "paths": [
+      "fallback/0",
+      "main/0"
+    ],
+    "schedule": "BAABBA"
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "paths": [
+      "main/0",
+      "fallback/0"
+    ],
+    "schedule": "BABAAB"
+  },
+  {
+    "contents": [
+      "A",
+      "A"
+    ],
+    "duplicates": 0,
+    "mismatches": 1,
+    "paths": [
+      "fallback/0",
+      "main/0"
+    ],
+    "schedule": "BABABA"
+  },
+  {
+    "contents": [
+      "A",
+      "A"
+    ],
+    "duplicates": 1,
+    "mismatches": 1,
+    "paths": [
+      "main/0",
+      "main/0"
+    ],
+    "schedule": "BABBAA"
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "paths": [
+      "main/0",
+      "fallback/0"
+    ],
+    "schedule": "BBAAAB"
+  },
+  {
+    "contents": [
+      "A",
+      "A"
+    ],
+    "duplicates": 0,
+    "mismatches": 1,
+    "paths": [
+      "fallback/0",
+      "main/0"
+    ],
+    "schedule": "BBAABA"
+  },
+  {
+    "contents": [
+      "A",
+      "A"
+    ],
+    "duplicates": 1,
+    "mismatches": 1,
+    "paths": [
+      "main/0",
+      "main/0"
+    ],
+    "schedule": "BBABAA"
+  },
+  {
+    "contents": [
+      "A",
+      "B"
+    ],
+    "duplicates": 0,
+    "mismatches": 0,
+    "paths": [
+      "main/1",
+      "main/0"
+    ],
+    "schedule": "BBBAAA"
+  }
+]

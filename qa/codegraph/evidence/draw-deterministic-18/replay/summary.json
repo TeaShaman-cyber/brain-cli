@@ -1,0 +1,9 @@
+{
+  "source": "26c7465cf189a3cd6437c2a3e7d5ff3b729c6de3",
+  "source_sha256": "7c485fc32d47c1c7f96ebcac5e8e12cf67429273a028145424e262598c029719",
+  "schedules": 20,
+  "violations": 12,
+  "duplicates": 6,
+  "mismatches": 12,
+  "both_success": 40
+}
