@@ -120,13 +120,25 @@ func (c *Client) ChatCompletionStream(ctx context.Context, req ChatRequest, onDe
 		nonSSEBuf   strings.Builder
 		sawSSEData  bool
 		sawDone     bool
+		firstLine   = true
+		fragment    string // 解析不成的 data 片段：多行 data 事件已积部分（见循环内拼接）
 	)
 	scanner := bufio.NewScanner(resp.Body)
 	scanner.Buffer(make([]byte, 0, 64*1024), 1<<20)
 	for scanner.Scan() {
-		line := strings.TrimSuffix(scanner.Text(), "\r")
-		if line == "" || strings.HasPrefix(line, ":") {
-			continue // 事件分隔空行与网关 keep-alive 注释
+		line := scanner.Text()
+		if firstLine {
+			// 个别代理在流开头注入 UTF-8 BOM：不剥掉的话首个 data 行被当成非 SSE 文本，首块正文静默丢失
+			line = strings.TrimPrefix(line, "\uFEFF")
+			firstLine = false
+		}
+		line = strings.TrimSuffix(line, "\r")
+		if line == "" {
+			fragment = "" // 空行=事件边界：没拼成 JSON 的片段作废
+			continue
+		}
+		if strings.HasPrefix(line, ":") {
+			continue // 网关 keep-alive 注释
 		}
 		if !strings.HasPrefix(line, "data:") {
 			// 个别网关以 HTTP 200 直接返回普通 JSON 错误体（无 data: 前缀），暂存前 4KiB 兜底识别
@@ -142,9 +154,23 @@ func (c *Client) ChatCompletionStream(ctx context.Context, req ChatRequest, onDe
 			sawDone = true
 			break
 		}
-		var ch streamChunk
-		if err := json.Unmarshal([]byte(payload), &ch); err != nil {
-			continue // 非 JSON 负载跳过
+		// 同一事件的负载跨多个 data 行（WHATWG SSE：LF 拼接后才完整）：已积片段时先拼接再解析——
+		// 不能先试单行，多行事件里嵌套对象那一行单独也是合法 JSON，会被当成空事件提前分派（issue #1 第三轮）。
+		// 单行自成 JSON 的主流网关不经过这里；片段随行累积、遇空行作废、超 1 MiB 丢弃
+		if fragment != "" {
+			joined := fragment + "\n" + payload
+			if _, ok := parseChunk(joined); ok || strings.HasPrefix(strings.TrimSpace(fragment), "{") {
+				payload = joined
+			}
+			// 否则片段既不像 JSON 开头、拼接也不成：当作孤立的垃圾行作废，当前行按独立事件解析（既有容忍不变）
+		}
+		ch, ok := parseChunk(payload)
+		fragment = ""
+		if !ok {
+			if len(payload) <= 1<<20 {
+				fragment = payload // 非 JSON 负载：留作片段，下一 data 行再试
+			}
+			continue
 		}
 		if ch.Error != nil {
 			// 流内错误事件：转成 StatusError 参与退出码/故障转移分类
@@ -206,6 +232,17 @@ func (c *Client) ChatCompletionStream(ctx context.Context, req ChatRequest, onDe
 		res.Incomplete = true
 	}
 	return &res, nil
+}
+
+// parseChunk 解析一个 data 负载；「空块」（无 error / choices / usage）视同未解析——
+// 美化缩进的多行事件里，内层对象的某一行可以单独是合法 JSON，但它不构成事件，
+// 必须留给片段拼接。
+func parseChunk(payload string) (streamChunk, bool) {
+	var ch streamChunk
+	if err := json.Unmarshal([]byte(payload), &ch); err != nil {
+		return ch, false
+	}
+	return ch, ch.Error != nil || len(ch.Choices) > 0 || ch.Usage != nil
 }
 
 func statusErrFromStreamError(e *streamError) *StatusError {

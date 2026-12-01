@@ -1,7 +1,7 @@
 name: Theseus QA
 on:
   push:
-    branches: [main, 'qa/**']
+    branches: [main]
   pull_request:
   workflow_dispatch:
 permissions:
