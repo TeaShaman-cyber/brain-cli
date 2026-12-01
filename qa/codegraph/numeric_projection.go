@@ -14,15 +14,18 @@ import (
 )
 
 type numNode struct {
-	Bits    int      `json:"bits"`
-	Block   int      `json:"block"`
-	Ordinal int      `json:"ordinal"`
-	Line    int      `json:"line"`
-	Type    string   `json:"type"`
-	Op      string   `json:"op"`
-	Args    []string `json:"args,omitempty"`
-	Preds   []int    `json:"preds,omitempty"`
-	Literal string   `json:"literal,omitempty"`
+	Bits       int               `json:"bits"`
+	Block      int               `json:"block"`
+	Ordinal    int               `json:"ordinal"`
+	Line       int               `json:"line"`
+	Type       string            `json:"type"`
+	Op         string            `json:"op"`
+	Args       []string          `json:"args,omitempty"`
+	Preds      []int             `json:"preds,omitempty"`
+	Literal    string            `json:"literal,omitempty"`
+	Callee     string            `json:"callee,omitempty"`
+	ResultSlot int               `json:"result_slot"`
+	CallArgs   map[string]string `json:"call_args,omitempty"`
 }
 type numGuard struct {
 	Block   int    `json:"block"`
@@ -40,13 +43,30 @@ type numSink struct {
 	Slot    int    `json:"slot"`
 	Value   string `json:"value"`
 }
+type numMemory struct {
+	Block   int    `json:"block"`
+	Ordinal int    `json:"ordinal"`
+	Cell    string `json:"cell"`
+	Bits    int    `json:"bits"`
+	Kind    string `json:"kind"`
+	Value   string `json:"value,omitempty"`
+}
+type numReturn struct {
+	Block   int    `json:"block"`
+	Ordinal int    `json:"ordinal"`
+	Slot    int    `json:"slot"`
+	Value   string `json:"value"`
+}
 type numFunction struct {
-	Function string             `json:"function"`
-	Blocks   []int              `json:"blocks"`
-	CFG      [][2]int           `json:"cfg"`
-	Nodes    map[string]numNode `json:"nodes"`
-	Guards   []numGuard         `json:"guards"`
-	Sinks    []numSink          `json:"sinks"`
+	Function   string             `json:"function"`
+	Blocks     []int              `json:"blocks"`
+	CFG        [][2]int           `json:"cfg"`
+	Nodes      map[string]numNode `json:"nodes"`
+	Guards     []numGuard         `json:"guards"`
+	Sinks      []numSink          `json:"sinks"`
+	Memory     []numMemory        `json:"memory,omitempty"`
+	Returns    []numReturn        `json:"returns,omitempty"`
+	ResultBits map[int]int        `json:"result_bits,omitempty"`
 }
 
 func signedBits(t types.Type) int {
@@ -99,6 +119,13 @@ func exportNumeric(out string, funcs []*ssa.Function, ids map[*ssa.Function]stri
 	for _, f := range funcs {
 		row := numFunction{Function: ids[f], Blocks: []int{}, CFG: [][2]int{}, Nodes: map[string]numNode{}, Guards: []numGuard{}, Sinks: []numSink{}}
 		names := map[ssa.Value]string{}
+		coords := map[ssa.Instruction]string{}
+		row.ResultBits = map[int]int{}
+		for j := 0; j < f.Signature.Results().Len(); j++ {
+			if bits := signedBits(f.Signature.Results().At(j).Type()); bits > 0 {
+				row.ResultBits[j] = bits
+			}
+		}
 		register := func(v ssa.Value, id string, b, o, l int) string {
 			if signedBits(v.Type()) == 0 {
 				return ""
@@ -119,6 +146,7 @@ func exportNumeric(out string, funcs []*ssa.Function, ids map[*ssa.Function]stri
 				row.CFG = append(row.CFG, [2]int{b.Index, s.Index})
 			}
 			for i, x := range b.Instrs {
+				coords[x] = fmt.Sprintf("i:%d:%d", b.Index, i)
 				if v, ok := x.(ssa.Value); ok {
 					_, l := pos(x.Pos())
 					line, _ := strconv.Atoi(l)
@@ -142,8 +170,45 @@ func exportNumeric(out string, funcs []*ssa.Function, ids map[*ssa.Function]stri
 			}
 			return register(v, fmt.Sprintf("opaque:%d", len(names)), -1, -1, 0)
 		}
+		cellBits := func(a *ssa.Alloc) int {
+			if !localCell(a) {
+				return 0
+			}
+			p, ok := a.Type().Underlying().(*types.Pointer)
+			if !ok {
+				return 0
+			}
+			return signedBits(p.Elem())
+		}
 		for _, b := range f.Blocks {
 			for i, x := range b.Instrs {
+				// Memory events use the same coordinates as the independently checked RD projection.
+				switch m := x.(type) {
+				case *ssa.Alloc:
+					if bits := cellBits(m); bits > 0 {
+						row.Memory = append(row.Memory, numMemory{b.Index, i, coords[m], bits, "alloc", ""})
+					}
+				case *ssa.Store:
+					if a, ok := m.Addr.(*ssa.Alloc); ok {
+						if bits := cellBits(a); bits > 0 {
+							row.Memory = append(row.Memory, numMemory{b.Index, i, coords[a], bits, "store", get(m.Val)})
+						}
+					}
+				case *ssa.UnOp:
+					if m.Op == token.MUL {
+						if a, ok := m.X.(*ssa.Alloc); ok {
+							if bits := cellBits(a); bits > 0 {
+								row.Memory = append(row.Memory, numMemory{b.Index, i, coords[a], bits, "load", get(m)})
+							}
+						}
+					}
+				case *ssa.Return:
+					for j, v := range m.Results {
+						if id := get(v); id != "" {
+							row.Returns = append(row.Returns, numReturn{b.Index, i, j, id})
+						}
+					}
+				}
 				if v, ok := x.(ssa.Value); ok && names[v] != "" {
 					id := names[v]
 					n := row.Nodes[id]
@@ -179,6 +244,13 @@ func exportNumeric(out string, funcs []*ssa.Function, ids map[*ssa.Function]stri
 							n.Args = args
 							n.Preds = preds
 						}
+					case *ssa.Extract:
+						if c, ok := p.Tuple.(*ssa.Call); ok {
+							if target := c.Common().StaticCallee(); target != nil && ids[target] != "" {
+								n.Op = "copy"
+								n.Args = []string{fmt.Sprintf("%s:s:%d", coords[c], p.Index)}
+							}
+						}
 					case *ssa.Call:
 						if builtin, ok := p.Common().Value.(*ssa.Builtin); ok && builtin.Name() == "len" {
 							n.Op = "len"
@@ -201,6 +273,29 @@ func exportNumeric(out string, funcs []*ssa.Function, ids map[*ssa.Function]stri
 				}
 				if c, ok := x.(*ssa.Call); ok {
 					if target := c.Common().StaticCallee(); target != nil {
+						if callee := ids[target]; callee != "" {
+							args := map[string]string{}
+							for j, a := range c.Common().Args {
+								if id := get(a); id != "" {
+									args[fmt.Sprintf("p:%d", j)] = id
+								}
+							}
+							results := c.Common().Signature().Results()
+							for j := 0; j < results.Len(); j++ {
+								typ := results.At(j).Type()
+								bits := signedBits(typ)
+								if bits == 0 {
+									continue
+								}
+								id := coords[c]
+								if results.Len() > 1 {
+									id = fmt.Sprintf("%s:s:%d", id, j)
+								}
+								_, l := pos(c.Pos())
+								line, _ := strconv.Atoi(l)
+								row.Nodes[id] = numNode{Bits: bits, Block: b.Index, Ordinal: i, Line: line, Type: typ.String(), Op: "call", Callee: callee, ResultSlot: j, CallArgs: args}
+							}
+						}
 						if slot, ok := sinkSlots[target.String()]; ok && slot < len(c.Common().Args) {
 							if v := get(c.Common().Args[slot]); v != "" {
 								_, l := pos(x.Pos())
