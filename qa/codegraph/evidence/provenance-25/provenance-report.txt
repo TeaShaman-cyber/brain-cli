@@ -1,0 +1,50 @@
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('provenance endpoint PASS') ELSE "error"('missing provenance endpoint') END │
+│                                                      varchar                                                      │
+├───────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ provenance endpoint PASS                                                                                          │
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('provenance identity PASS') ELSE "error"('duplicate provenance node') END │
+│                                                     varchar                                                     │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ provenance identity PASS                                                                                        │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('operand origin PASS') ELSE "error"('missing operand origin') END │
+│                                                 varchar                                                 │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ operand origin PASS                                                                                     │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌──────────────────┬──────────────┐
+│       kind       │ count_star() │
+│     varchar      │    int64     │
+├──────────────────┼──────────────┤
+│ call_argument    │         1966 │
+│ call_return      │         1024 │
+│ capture          │          142 │
+│ compute          │         2306 │
+│ convert          │         1054 │
+│ extract          │          466 │
+│ field            │            2 │
+│ local_store_load │          134 │
+│ phi              │          744 │
+│ return           │          953 │
+└──────────────────┴──────────────┘
+  10 rows               2 columns
+┌─────────────────────────────────────────────────────────────────────────────┬───────┬────────────────────┬─────────┬───────────────┐
+│                                   caller                                    │ line  │ direct_return_flow │ len_use │ json_consumer │
+│                                   varchar                                   │ int64 │      boolean       │ boolean │    boolean    │
+├─────────────────────────────────────────────────────────────────────────────┼───────┼────────────────────┼─────────┼───────────────┤
+│ (*github.com/icheer/brain-cli/internal/decide.Client).post                  │   150 │ true               │ false   │ false         │
+│ (*github.com/icheer/brain-cli/internal/draw.Client).download                │   544 │ true               │ false   │ false         │
+│ (*github.com/icheer/brain-cli/internal/draw.Client).post                    │   509 │ true               │ false   │ true          │
+│ (*github.com/icheer/brain-cli/internal/gateway.Client).ChatCompletionStream │   108 │ false              │ false   │ false         │
+│ (*github.com/icheer/brain-cli/internal/gateway.Client).do                   │   169 │ false              │ false   │ true          │
+│ github.com/icheer/brain-cli/cmd.fetchLatestTag                              │   304 │ false              │ false   │ true          │
+│ github.com/icheer/brain-cli/cmd.runDraw                                     │   304 │ false              │ true    │ false         │
+│ github.com/icheer/brain-cli/internal/app.Assemble                           │    95 │ false              │ true    │ false         │
+│ github.com/icheer/brain-cli/internal/app.LoadImage                          │    48 │ false              │ false   │ false         │
+│ github.com/icheer/brain-cli/internal/app.readTextFile                       │   168 │ true               │ true    │ false         │
+└─────────────────────────────────────────────────────────────────────────────┴───────┴────────────────────┴─────────┴───────────────┘
+  10 rows                                                                                                                  5 columns
