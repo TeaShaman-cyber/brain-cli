@@ -1,0 +1,5 @@
+6cc22fe8250206579f86f8c093a16ee6b11f2b0ef95a2e043f09a24acbc43653  ./catalog.json
+3021d6a6c2e4a65dda308192b3fd6b2b0fd59e54e00bb52a554e1919c7e7d7e6  ./provenance.txt
+da670e35ae82955bdcf13b068d4ce616c979e64b8cd5053ee0cbba835116805b  ./sonar-catalog-report.txt
+088d2c4ec996e232accad006da59bcbbd8bc7d5ad8eda639f83c541c3b249828  ./sonar_cancel_audit.json
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  ./sonar_deprecated_interface_data.json
