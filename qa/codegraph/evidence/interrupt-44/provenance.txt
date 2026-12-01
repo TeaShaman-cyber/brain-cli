@@ -1,0 +1,3 @@
+source_commit=26c7465cf189a3cd6437c2a3e7d5ff3b729c6de3
+go version go1.27.3 linux/amd64
+388a431996415af352bb8b8e12b765d9bc61796ddd8dc72988084085aa5b118c  brain

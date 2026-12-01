@@ -27,3 +27,18 @@ Baseline production source: icheer/brain-cli 26c7465cf189a3cd6437c2a3e7d5ff3b729
 #35: 157 previously flagged arithmetic sites = 91 safe within supported models, 41 abstract witnesses, 25 unknown. #38 verifies the arithmetic obligations independently, does not alter counts. #39 discharges 3 further sites: 94 safe, 41 abstract witnesses, 22 unknown; 13 generated relational obligations verified with Gobra. Keep previous witnesses, do not erase unknowns merely because a different analyzer is silent. Actual defects require runtime evidence. External-tool backlog #36 remains open. PR #6 synchronization separate from research; do not infer acceptance from green research runs.
 
 For a new experiment: read only the matching implementation + receipt, confirm exact graph provenance, use existing fixtures and deterministic QA, persist new source/receipt. A generated certificate is an explicit contract between layers; a proof of arithmetic does not establish that its preconditions hold in the original program.
+
+## Practical validation continuation (2026-12-01)
+
+After #39, prioritize application-level counterexamples over enlarging
+the analyzer without a concrete need. #40 edit-distance oracle and ranking
+defect (upstream #12); #41 council permutation census and blind diagnostics
+(upstream #13/#14); #42 state census and early JSON envelope (upstream #15);
+#43 multi-model failure matrix and blind aggregate metadata (local only);
+#44 process interruption and response custody (local only).
+Receipts under codegraph/evidence/{suggest-40,council-41,state-42,failures-43,interrupt-44}.
+Next: compare mixed-success cancellation, then response parsing/metadata
+contracts. Keep upstream reports consolidated and distinguish verified
+defects from documentation/diagnostic candidates. PR6 sync remains separate.
+Full analyzer graphs are reproducible from whole_run.sh and archived hashes;
+seven rebuilt directories retired during Cloud Shell #14 cleanup.
