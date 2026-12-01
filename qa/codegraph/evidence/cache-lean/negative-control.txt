@@ -1,0 +1,12 @@
+/tmp/tmp.M2YjSYYy45/CacheState.lean:111:74: error: Tactic `decide` proved that the proposition
+  (rows.all fun r => r.snd.snd == 3) = true
+is false
+'CacheState.distinct_commute' depends on axioms: [propext, Quot.sound]
+'CacheState.committed_value_survives' depends on axioms: [propext]
+'CacheState.stale_replacement_loses' depends on axioms: [propext]
+'CacheState.legal_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CacheState.schedule_count' does not depend on any axioms
+'CacheState.stale_lost_count' depends on axioms: [propext]
+'CacheState.merge_all_schedules' depends on axioms: [propext, sorryAx]
+'CacheState.barrier_counterexample' depends on axioms: [propext]
+'CacheState.sequential_control' depends on axioms: [propext]

@@ -122,3 +122,26 @@ non-atomic reread/merge/rename sequence would not establish it.
 A clean-checkout replay of the exact source and original extractor yielded
 byte-identical slice.json. The small evidence files and Wolfram receipt are
 versioned; the generated DuckDB and temporary worktrees are not committed.
+
+## Lean proof layer (#11)
+
+Run `python3 qa/codegraph/lean_verify.py` from the tooling checkout (pinned
+Lean v4.28.0). It kernel-checks CacheState.lean, then compares every computed
+schedule row to the versioned Python and Wolfram results from #10.
+
+The general map model proves that a commit sets its own value, preserves
+every other key, commutes with a distinct-key commit, and preserves a
+committed value across any finite sequence of writes to other keys. A
+separate theorem contrasts replacement of a stale snapshot with atomic
+update of current state. The finite two-process model proves completeness
+of the schedule generator (length six, three A operations), 20 schedules,
+18 lost updates for stale replacement, preservation for all 20 atomic
+merges, and the barrier/sequential controls. This model assumes successful
+commits, distinct keys, and no eviction. No Go implementation or filesystem
+synchronization is proved. The two abstractions are not a mechanically
+verified refinement of SSA.
+
+All 20 rows agree exactly across Lean, Python and Wolfram. The Lean source
+contains no sorry; printed dependencies are standard Lean axioms. A negative
+control changes A's merge to use its stale snapshot; Lean rejects the
+all-schedules preservation theorem. Evidence in evidence/cache-lean.
