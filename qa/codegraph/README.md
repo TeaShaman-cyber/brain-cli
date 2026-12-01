@@ -475,3 +475,13 @@ and saves a 128 MiB PNG missing final byte of IEND, reporting exit0 in both.
 Expected policy: reject incomplete/oversized full payloads or process them
 completely; do not silently accept prefixes. Diagnostic excerpts are distinct.
 No live provider, production edits, real credentials or paid inference.
+
+The initial projection missed compiler-generated return cells in functions
+with defer. The refined projection adds last-store-to-load edges within
+the same basic block only, for non-heap Alloc nodes whose uses are all
+direct loads/stores or debug references. The deferred-return fixture
+failed before this change and passes afterward. This is not a general
+reaching-definitions or heap analysis. The audit now identifies direct
+return flow in the draw download/post, decide post and readTextFile
+functions. The readTextFile path is guarded, so the mere existence of
+a return flow is not a defect.

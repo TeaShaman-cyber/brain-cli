@@ -50,6 +50,7 @@ func exportProvenance(out string, funcs []*ssa.Function, ids map[*ssa.Function]s
 			}
 		}
 		for _, b := range f.Blocks {
+			stored := map[*ssa.Alloc]string{}
 			for i, x := range b.Instrs {
 				site := id + "|" + fmt.Sprintf("i:%d:%d", b.Index, i)
 				origin := func(v ssa.Value, slot int) string {
@@ -111,7 +112,16 @@ func exportProvenance(out string, funcs []*ssa.Function, ids map[*ssa.Function]s
 				case *ssa.BinOp:
 					transfer(v.X, 0, "compute")
 					transfer(v.Y, 1, "compute")
+				case *ssa.Store:
+					if a, ok := v.Addr.(*ssa.Alloc); ok && localCell(a) {
+						stored[a] = origin(v.Val, 1)
+					}
 				case *ssa.UnOp:
+					if v.Op == token.MUL {
+						if a, ok := v.X.(*ssa.Alloc); ok && localCell(a) {
+							edge(stored[a], site, "local_store_load", "")
+						}
+					}
 					if v.Op != token.MUL && v.Op != token.ARROW {
 						transfer(v.X, 0, "compute")
 					}
@@ -129,4 +139,28 @@ func exportProvenance(out string, funcs []*ssa.Function, ids map[*ssa.Function]s
 			}
 		}
 	}
+}
+
+// Only nonescaping cells used solely by direct loads/stores.
+// Any other use (including closure capture) excludes the allocation.
+func localCell(a *ssa.Alloc) bool {
+	if a.Heap || a.Referrers() == nil {
+		return false
+	}
+	for _, r := range *a.Referrers() {
+		switch v := r.(type) {
+		case *ssa.Store:
+			if v.Addr != a || v.Val == a {
+				return false
+			}
+		case *ssa.UnOp:
+			if v.Op != token.MUL || v.X != a {
+				return false
+			}
+		case *ssa.DebugRef:
+		default:
+			return false
+		}
+	}
+	return true
 }

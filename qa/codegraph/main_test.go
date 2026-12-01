@@ -201,6 +201,7 @@ import "io"
 func pair(a,b string)(string,string){return a,b}
 func relay(a,b string)string{x,_:=pair(a,b);return x}
 func capture(a string)func()string{return func()string{return a}}
+func deferred(a string)string{defer func(){}();return a}
 func read(r io.Reader,n int64)([]byte,error){return io.ReadAll(io.LimitReader(r,n))}
 func main(){_ = relay("a","b");_ = capture("x")}
 `)
@@ -228,6 +229,9 @@ func main(){_ = relay("a","b");_ = capture("x")}
 		if r[2] == "return" && r[0] == "provenancefixture.pair|p:1" && r[1] == "provenancefixture.pair|r:0" {
 			t.Fatal("cross-slot contamination")
 		}
+		if r[2] == "local_store_load" && r[0] == "provenancefixture.deferred|p:0" {
+			found["memory"] = true
+		}
 		if r[2] == "capture" && r[1] == "provenancefixture.capture$1|f:0" {
 			found["capture"] = true
 		}
@@ -235,7 +239,7 @@ func main(){_ = relay("a","b");_ = capture("x")}
 			found["call"] = true
 		}
 	}
-	for _, k := range []string{"slot0", "slot1", "capture", "call"} {
+	for _, k := range []string{"slot0", "slot1", "capture", "call", "memory"} {
 		if !found[k] {
 			t.Errorf("missing %s", k)
 		}
