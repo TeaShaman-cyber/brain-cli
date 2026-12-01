@@ -1,0 +1,51 @@
+{
+  "vertices": 247,
+  "edges": 512,
+  "pairs": 2097,
+  "digest": "7aea9127ebe7be6666c6e1b9d399d2018e4c9980a84aa72fcec413e210225c60",
+  "components": 247,
+  "nontrivial_components": [],
+  "wolfram": "MATCH",
+  "dispatch": [
+    {
+      "layer": "app_cha",
+      "sites": 78,
+      "candidates": 970,
+      "local_candidates": 545,
+      "unresolved": 25
+    },
+    {
+      "layer": "app_vta",
+      "sites": 78,
+      "candidates": 46,
+      "local_candidates": 43,
+      "unresolved": 55
+    },
+    {
+      "layer": "deps_cha",
+      "sites": 78,
+      "candidates": 18526,
+      "local_candidates": 545,
+      "unresolved": 0
+    },
+    {
+      "layer": "deps_vta",
+      "sites": 78,
+      "candidates": 607,
+      "local_candidates": 67,
+      "unresolved": 1
+    }
+  ],
+  "scope": [
+    {
+      "scope": "application_bodies",
+      "ssa_universe": 3284,
+      "functions_with_bodies": 623
+    },
+    {
+      "scope": "dependency_bodies",
+      "ssa_universe": 20748,
+      "functions_with_bodies": 20178
+    }
+  ]
+}

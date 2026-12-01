@@ -1,0 +1,5 @@
+[{"layer":"deps_vta","caller":"github.com/icheer/brain-cli/cmd.runAsk$2","block":0,"ordinal":2,"callee":"(*context.cancelCtx).Done","scope":"external_or_unmodeled"},
+{"layer":"deps_vta","caller":"github.com/icheer/brain-cli/cmd.runAsk$2","block":0,"ordinal":2,"callee":"(*context.timerCtx).Done","scope":"external_or_unmodeled"},
+{"layer":"deps_vta","caller":"github.com/icheer/brain-cli/cmd.runAsk$2","block":2,"ordinal":3,"callee":"context.WithCancel$1","scope":"external_or_unmodeled"},
+{"layer":"deps_vta","caller":"github.com/icheer/brain-cli/cmd.runAsk$2","block":2,"ordinal":3,"callee":"context.WithDeadlineCause$1","scope":"external_or_unmodeled"},
+{"layer":"deps_vta","caller":"github.com/icheer/brain-cli/cmd.runAsk$2","block":2,"ordinal":3,"callee":"context.WithDeadlineCause$3","scope":"external_or_unmodeled"}]
