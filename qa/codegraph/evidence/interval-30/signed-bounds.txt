@@ -1,0 +1,5 @@
+'SignedBounds.wrap_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedBounds.guarded_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedBounds.old_max_wraps' does not depend on any axioms
+'SignedBounds.new_max_saturates' does not depend on any axioms
+'SignedBounds.duration_adjacent_boundaries' does not depend on any axioms

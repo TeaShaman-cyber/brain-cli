@@ -1,0 +1,58 @@
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('integer interval arithmetic parity PASS') ELSE "error"('integer arithmetic mismatch') END │
+│                                                             varchar                                                              │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ integer interval arithmetic parity PASS                                                                                          │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('numeric operation endpoint PASS') ELSE "error"('missing numeric operation') END │
+│                                                        varchar                                                         │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ numeric operation endpoint PASS                                                                                        │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('numeric sink endpoint PASS') ELSE "error"('missing numeric sink') END │
+│                                                   varchar                                                    │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ numeric sink endpoint PASS                                                                                   │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌────────────┬───────────────┐
+│ operations │ possible_wrap │
+│   int64    │     int64     │
+├────────────┼───────────────┤
+│        171 │           167 │
+└────────────┴───────────────┘
+┌─────────────────────────────────────────────────────────────────────────────┬───────┬─────────────────────┬──────────────────────┬─────────────────────┬─────────┐
+│                                  function                                   │ line  │       callee        │          lo          │         hi          │ acyclic │
+│                                   varchar                                   │ int64 │       varchar       │        int64         │        int64        │ boolean │
+├─────────────────────────────────────────────────────────────────────────────┼───────┼─────────────────────┼──────────────────────┼─────────────────────┼─────────┤
+│ (*github.com/icheer/brain-cli/internal/gateway.Client).ChatCompletionStream │   108 │ io.LimitReader      │              1048576 │             1048576 │ false   │
+│ github.com/icheer/brain-cli/cmd.probeChain                                  │   194 │ context.WithTimeout │ -9223372036854775808 │ 9223372036854775807 │ false   │
+│ github.com/icheer/brain-cli/cmd.runAsk                                      │   285 │ context.WithTimeout │ -9223372036854775808 │ 9223372036854775807 │ false   │
+│ github.com/icheer/brain-cli/cmd.runCompare                                  │   322 │ context.WithTimeout │ -9223372036854775808 │ 9223372036854775807 │ false   │
+│ github.com/icheer/brain-cli/cmd.runCouncil$5                                │   595 │ context.WithTimeout │ -9223372036854775808 │ 9223372036854775807 │ true    │
+│ github.com/icheer/brain-cli/cmd.runDecide                                   │   312 │ context.WithTimeout │ -9223372036854775808 │ 9223372036854775807 │ false   │
+│ github.com/icheer/brain-cli/cmd.runDraw                                     │   363 │ context.WithTimeout │ -9223372036854775808 │ 9223372036854775807 │ false   │
+│ github.com/icheer/brain-cli/internal/app.LoadImage                          │    48 │ io.LimitReader      │             20971521 │            20971521 │ true    │
+│ github.com/icheer/brain-cli/internal/gateway.ReadAllLimited                 │    16 │ io.LimitReader      │                    1 │ 9223372036854775807 │ true    │
+└─────────────────────────────────────────────────────────────────────────────┴───────┴─────────────────────┴──────────────────────┴─────────────────────┴─────────┘
+┌───────────────────────────────────────────────────────────────┬───────┬──────────────────────┬─────────────────────┬────────────┬────────────┬──────────┐
+│                           function                            │ line  │        lhs_lo        │       lhs_hi        │   rhs_lo   │   rhs_hi   │ may_wrap │
+│                            varchar                            │ int64 │        int64         │        int64        │   int64    │   int64    │ boolean  │
+├───────────────────────────────────────────────────────────────┼───────┼──────────────────────┼─────────────────────┼────────────┼────────────┼──────────┤
+│ (*github.com/icheer/brain-cli/internal/app.AskEngine).backoff │   140 │ -9223372036854775808 │ 9223372036854775807 │          2 │          2 │ true     │
+│ (*github.com/icheer/brain-cli/internal/decide.Client).Do      │    89 │ -9223372036854775808 │ 9223372036854775807 │ 1000000000 │ 1000000000 │ true     │
+│ github.com/icheer/brain-cli/cmd.fetchLatestTag                │   288 │ -9223372036854775808 │ 9223372036854775807 │ 1000000000 │ 1000000000 │ true     │
+│ github.com/icheer/brain-cli/cmd.probeChain                    │   185 │ -9223372036854775808 │ 9223372036854775807 │ 1000000000 │ 1000000000 │ true     │
+│ github.com/icheer/brain-cli/cmd.runAsk                        │   284 │ -9223372036854775808 │ 9223372036854775807 │ 1000000000 │ 1000000000 │ true     │
+│ github.com/icheer/brain-cli/cmd.runCompare                    │   321 │ -9223372036854775808 │ 9223372036854775807 │ 1000000000 │ 1000000000 │ true     │
+│ github.com/icheer/brain-cli/cmd.runCouncil                    │   560 │ -9223372036854775808 │ 9223372036854775807 │ 1000000000 │ 1000000000 │ true     │
+│ github.com/icheer/brain-cli/cmd.runDecide                     │   296 │ -9223372036854775808 │ 9223372036854775807 │ 1000000000 │ 1000000000 │ true     │
+│ github.com/icheer/brain-cli/cmd.runDecide                     │   311 │ -9223372036854775808 │ 9223372036854775807 │ 1000000000 │ 1000000000 │ true     │
+│ github.com/icheer/brain-cli/cmd.runDraw                       │   347 │ -9223372036854775808 │ 9223372036854775807 │ 1000000000 │ 1000000000 │ true     │
+│ github.com/icheer/brain-cli/cmd.runDraw                       │   362 │ -9223372036854775808 │ 9223372036854775807 │ 1000000000 │ 1000000000 │ true     │
+│ github.com/icheer/brain-cli/cmd.runModels                     │    72 │ -9223372036854775808 │ 9223372036854775807 │ 1000000000 │ 1000000000 │ true     │
+│ github.com/icheer/brain-cli/cmd.runPing                       │   118 │ -9223372036854775808 │ 9223372036854775807 │ 1000000000 │ 1000000000 │ true     │
+│ github.com/icheer/brain-cli/internal/gateway.RetryAfter       │   195 │                    0 │ 9223372036854775807 │ 1000000000 │ 1000000000 │ true     │
+└───────────────────────────────────────────────────────────────┴───────┴──────────────────────┴─────────────────────┴────────────┴────────────┴──────────┘
+  14 rows                                                                                                                                       7 columns

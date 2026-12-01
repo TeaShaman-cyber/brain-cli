@@ -1,0 +1,54 @@
+=== RUN   TestResearchDurationBoundary
+=== RUN   TestResearchDurationBoundary/timeout-5
+    research_duration_boundary_test.go:23: ROW timeout=5 exit=0 requests=1
+=== RUN   TestResearchDurationBoundary/timeout-9223372036
+    research_duration_boundary_test.go:23: ROW timeout=9223372036 exit=0 requests=1
+=== RUN   TestResearchDurationBoundary/timeout-9223372037
+    research_duration_boundary_test.go:23: ROW timeout=9223372037 exit=4 requests=0
+    research_duration_boundary_test.go:28: POSITIVE_TIMEOUT_WRAPPED
+=== RUN   TestResearchDurationBoundary/retry-after-9223372036
+    research_duration_boundary_test.go:48: ROW retry_after=9223372036 exit=4 requests=1
+=== RUN   TestResearchDurationBoundary/retry-after-9223372037
+    research_duration_boundary_test.go:48: ROW retry_after=9223372037 exit=0 requests=2
+    research_duration_boundary_test.go:50: RETRY_AFTER_BUDGET_NOT_HONORED: {"content":"ok","model":"fixture","requested_model":"fixture","usage":null,"latency_ms":1001,"finish_reason":"stop","error":null}
+         brain: fixture 失败（网关返回 HTTP 429: {"error":{"message":"rate limit"}}），1.0s 后重试
+        brain: 1.0s | 模型 fixture
+--- FAIL: TestResearchDurationBoundary (1.04s)
+    --- PASS: TestResearchDurationBoundary/timeout-5 (0.02s)
+    --- PASS: TestResearchDurationBoundary/timeout-9223372036 (0.00s)
+    --- FAIL: TestResearchDurationBoundary/timeout-9223372037 (0.00s)
+    --- PASS: TestResearchDurationBoundary/retry-after-9223372036 (0.00s)
+    --- FAIL: TestResearchDurationBoundary/retry-after-9223372037 (1.00s)
+=== RUN   TestResearchOversizedHTTPStatus
+=== RUN   TestResearchOversizedHTTPStatus/models/401/false
+    research_oversized_status_test.go:42: ROW mode=models status=401 large=false exit=2 requests=1
+=== RUN   TestResearchOversizedHTTPStatus/models/401/true
+    research_oversized_status_test.go:42: ROW mode=models status=401 large=true exit=5 requests=1
+    research_oversized_status_test.go:44: STATUS_LOST want=2 got=5 stderr=brain: 网关响应超过 1 MiB 上限
+=== RUN   TestResearchOversizedHTTPStatus/models/429/false
+    research_oversized_status_test.go:42: ROW mode=models status=429 large=false exit=3 requests=1
+=== RUN   TestResearchOversizedHTTPStatus/models/429/true
+    research_oversized_status_test.go:42: ROW mode=models status=429 large=true exit=5 requests=1
+    research_oversized_status_test.go:44: STATUS_LOST want=3 got=5 stderr=brain: 网关响应超过 1 MiB 上限
+=== RUN   TestResearchOversizedHTTPStatus/decide/401/false
+    research_oversized_status_test.go:42: ROW mode=decide status=401 large=false exit=2 requests=1
+=== RUN   TestResearchOversizedHTTPStatus/decide/401/true
+    research_oversized_status_test.go:42: ROW mode=decide status=401 large=true exit=5 requests=3
+    research_oversized_status_test.go:44: STATUS_LOST want=2 got=5 stderr=brain: 响应超过 1 MiB 上限
+=== RUN   TestResearchOversizedHTTPStatus/decide/429/false
+    research_oversized_status_test.go:42: ROW mode=decide status=429 large=false exit=3 requests=3
+=== RUN   TestResearchOversizedHTTPStatus/decide/429/true
+    research_oversized_status_test.go:42: ROW mode=decide status=429 large=true exit=5 requests=3
+    research_oversized_status_test.go:44: STATUS_LOST want=3 got=5 stderr=brain: 响应超过 1 MiB 上限
+--- FAIL: TestResearchOversizedHTTPStatus (9.35s)
+    --- PASS: TestResearchOversizedHTTPStatus/models/401/false (0.00s)
+    --- FAIL: TestResearchOversizedHTTPStatus/models/401/true (0.03s)
+    --- PASS: TestResearchOversizedHTTPStatus/models/429/false (0.00s)
+    --- FAIL: TestResearchOversizedHTTPStatus/models/429/true (0.02s)
+    --- PASS: TestResearchOversizedHTTPStatus/decide/401/false (0.00s)
+    --- FAIL: TestResearchOversizedHTTPStatus/decide/401/true (3.06s)
+    --- PASS: TestResearchOversizedHTTPStatus/decide/429/false (3.01s)
+    --- FAIL: TestResearchOversizedHTTPStatus/decide/429/true (3.22s)
+FAIL
+FAIL	github.com/icheer/brain-cli/cmd	10.453s
+FAIL

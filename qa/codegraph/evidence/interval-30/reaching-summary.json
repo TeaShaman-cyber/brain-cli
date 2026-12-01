@@ -1,0 +1,10 @@
+{
+  "cells": 23,
+  "events": 342,
+  "loads": 173,
+  "definition_load_pairs": 150,
+  "cross_block_pairs": 5,
+  "zero_definition_pairs": 0,
+  "loads_with_definition": 150,
+  "value_edges": 150
+}
