@@ -1,0 +1,202 @@
+[
+  {
+    "phase": "closed",
+    "intervening": "none",
+    "mode": "blind",
+    "version": 1,
+    "value": "old",
+    "outcome": "applied",
+    "first_exit": -9,
+    "pre_replay_sha256": "ccd41f26fe5a05243935c8ef2bb5742611e2b98660c96ace4e7b53ff3d957dfe",
+    "repeat_outcome": "already_current",
+    "logs": [
+      "CHECKPOINT closed\n",
+      "OUTCOME applied\nPASS\n",
+      "OUTCOME already_current\nPASS\n"
+    ]
+  },
+  {
+    "phase": "closed",
+    "intervening": "none",
+    "mode": "guarded",
+    "version": 1,
+    "value": "old",
+    "outcome": "applied",
+    "first_exit": -9,
+    "pre_replay_sha256": "ccd41f26fe5a05243935c8ef2bb5742611e2b98660c96ace4e7b53ff3d957dfe",
+    "repeat_outcome": "already_current",
+    "logs": [
+      "CHECKPOINT closed\n",
+      "OUTCOME applied\nPASS\n",
+      "OUTCOME already_current\nPASS\n"
+    ]
+  },
+  {
+    "phase": "closed",
+    "intervening": "newer",
+    "mode": "blind",
+    "version": 1,
+    "value": "old",
+    "outcome": "applied",
+    "first_exit": -9,
+    "pre_replay_sha256": "8f3c6f197d8c95bac0e7b80529d670d343079f17a529de38af08d845bdc3efb1",
+    "repeat_outcome": "already_current",
+    "logs": [
+      "CHECKPOINT closed\n",
+      "OUTCOME applied\nPASS\n",
+      "OUTCOME applied\nPASS\n",
+      "OUTCOME already_current\nPASS\n"
+    ]
+  },
+  {
+    "phase": "closed",
+    "intervening": "newer",
+    "mode": "guarded",
+    "version": 2,
+    "value": "newer",
+    "outcome": "superseded",
+    "first_exit": -9,
+    "pre_replay_sha256": "8f3c6f197d8c95bac0e7b80529d670d343079f17a529de38af08d845bdc3efb1",
+    "repeat_outcome": "superseded",
+    "logs": [
+      "CHECKPOINT closed\n",
+      "OUTCOME applied\nPASS\n",
+      "OUTCOME superseded\nPASS\n",
+      "OUTCOME superseded\nPASS\n"
+    ]
+  },
+  {
+    "phase": "closed",
+    "intervening": "conflict",
+    "mode": "blind",
+    "version": 1,
+    "value": "old",
+    "outcome": "applied",
+    "first_exit": -9,
+    "pre_replay_sha256": "cbe0710aefd4bbc48612703750bf500c49f3ab28b57e072dbec55db329151fea",
+    "repeat_outcome": "already_current",
+    "logs": [
+      "CHECKPOINT closed\n",
+      "OUTCOME applied\nPASS\n",
+      "OUTCOME applied\nPASS\n",
+      "OUTCOME already_current\nPASS\n"
+    ]
+  },
+  {
+    "phase": "closed",
+    "intervening": "conflict",
+    "mode": "guarded",
+    "version": 1,
+    "value": "other",
+    "outcome": "conflict",
+    "first_exit": -9,
+    "pre_replay_sha256": "cbe0710aefd4bbc48612703750bf500c49f3ab28b57e072dbec55db329151fea",
+    "repeat_outcome": "conflict",
+    "logs": [
+      "CHECKPOINT closed\n",
+      "OUTCOME applied\nPASS\n",
+      "OUTCOME conflict\nPASS\n",
+      "OUTCOME conflict\nPASS\n"
+    ]
+  },
+  {
+    "phase": "renamed",
+    "intervening": "none",
+    "mode": "blind",
+    "version": 1,
+    "value": "old",
+    "outcome": "applied",
+    "first_exit": -9,
+    "pre_replay_sha256": "b8bfa422cfb051e3272e2bd91ef6cfda930b3dc9da6e999bdd15ec6122ea1ab5",
+    "repeat_outcome": "already_current",
+    "logs": [
+      "CHECKPOINT renamed\n",
+      "OUTCOME applied\nPASS\n",
+      "OUTCOME already_current\nPASS\n"
+    ]
+  },
+  {
+    "phase": "renamed",
+    "intervening": "none",
+    "mode": "guarded",
+    "version": 1,
+    "value": "old",
+    "outcome": "already_current",
+    "first_exit": -9,
+    "pre_replay_sha256": "b8bfa422cfb051e3272e2bd91ef6cfda930b3dc9da6e999bdd15ec6122ea1ab5",
+    "repeat_outcome": "already_current",
+    "logs": [
+      "CHECKPOINT renamed\n",
+      "OUTCOME already_current\nPASS\n",
+      "OUTCOME already_current\nPASS\n"
+    ]
+  },
+  {
+    "phase": "renamed",
+    "intervening": "newer",
+    "mode": "blind",
+    "version": 1,
+    "value": "old",
+    "outcome": "applied",
+    "first_exit": -9,
+    "pre_replay_sha256": "8f3c6f197d8c95bac0e7b80529d670d343079f17a529de38af08d845bdc3efb1",
+    "repeat_outcome": "already_current",
+    "logs": [
+      "CHECKPOINT renamed\n",
+      "OUTCOME applied\nPASS\n",
+      "OUTCOME applied\nPASS\n",
+      "OUTCOME already_current\nPASS\n"
+    ]
+  },
+  {
+    "phase": "renamed",
+    "intervening": "newer",
+    "mode": "guarded",
+    "version": 2,
+    "value": "newer",
+    "outcome": "superseded",
+    "first_exit": -9,
+    "pre_replay_sha256": "8f3c6f197d8c95bac0e7b80529d670d343079f17a529de38af08d845bdc3efb1",
+    "repeat_outcome": "superseded",
+    "logs": [
+      "CHECKPOINT renamed\n",
+      "OUTCOME applied\nPASS\n",
+      "OUTCOME superseded\nPASS\n",
+      "OUTCOME superseded\nPASS\n"
+    ]
+  },
+  {
+    "phase": "renamed",
+    "intervening": "conflict",
+    "mode": "blind",
+    "version": 1,
+    "value": "old",
+    "outcome": "applied",
+    "first_exit": -9,
+    "pre_replay_sha256": "cbe0710aefd4bbc48612703750bf500c49f3ab28b57e072dbec55db329151fea",
+    "repeat_outcome": "already_current",
+    "logs": [
+      "CHECKPOINT renamed\n",
+      "OUTCOME applied\nPASS\n",
+      "OUTCOME applied\nPASS\n",
+      "OUTCOME already_current\nPASS\n"
+    ]
+  },
+  {
+    "phase": "renamed",
+    "intervening": "conflict",
+    "mode": "guarded",
+    "version": 1,
+    "value": "other",
+    "outcome": "conflict",
+    "first_exit": -9,
+    "pre_replay_sha256": "cbe0710aefd4bbc48612703750bf500c49f3ab28b57e072dbec55db329151fea",
+    "repeat_outcome": "conflict",
+    "logs": [
+      "CHECKPOINT renamed\n",
+      "OUTCOME applied\nPASS\n",
+      "OUTCOME conflict\nPASS\n",
+      "OUTCOME conflict\nPASS\n"
+    ]
+  }
+]

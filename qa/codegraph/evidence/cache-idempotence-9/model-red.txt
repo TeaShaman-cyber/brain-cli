@@ -1,0 +1,19 @@
+test_cache_replay (unittest.loader._FailedTest.test_cache_replay) ... ERROR
+
+======================================================================
+ERROR: test_cache_replay (unittest.loader._FailedTest.test_cache_replay)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_cache_replay
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/exedev/work/brain-cli-qa/qa/concurrency/test_cache_replay.py", line 2, in <module>
+    from cache_replay import transition, cases
+ModuleNotFoundError: No module named 'cache_replay'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

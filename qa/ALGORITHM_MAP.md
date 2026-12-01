@@ -109,3 +109,12 @@ control. Seven old / two new valid states, three orphan staging cases,
 nine successful lock-release and recovery controls. Evidence
 codegraph/evidence/cache-failure-9. Process death != power-loss durability.
 No production patch or new upstream report; manual replay only.
+
+#9 ambiguous completion: qa/concurrency/replay_cache_idempotence.py,
+12 SIGKILL/replay scenarios, four unconditional overwrites versus zero
+guarded; 12 stable repeated guards; four indistinguishable historical
+pairs after intervening writes. Evidence codegraph/evidence/cache-idempotence-9.
+Synthetic logical versions only; state convergence != historical receipt.
+Next: evaluate atomic operation-ID receipt with effect, including
+duplicate ID/different payload and crash-before/after transaction commit,
+using an isolated test store if useful to Theseus projects.

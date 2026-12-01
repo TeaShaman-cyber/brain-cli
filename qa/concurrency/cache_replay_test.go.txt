@@ -1,0 +1,51 @@
+//go:build linux
+
+package app
+
+import (
+ "fmt"
+ "os"
+ "path/filepath"
+ "strconv"
+ "syscall"
+ "testing"
+ "time"
+)
+
+// Logical versions are represented as synthetic seconds in this test only.
+func TestResearchCacheReplayChild(t *testing.T) {
+ mode:=os.Getenv("RESEARCH_REPLAY_MODE")
+ if mode==""{return}
+ version,e:=strconv.ParseInt(os.Getenv("RESEARCH_REPLAY_VERSION"),10,64)
+ if e!=nil{t.Fatal(e)}
+ payload:=os.Getenv("RESEARCH_REPLAY_PAYLOAD")
+ if payload==""{t.Fatal("missing payload")}
+ p,e:=cachePath();if e!=nil{t.Fatal(e)}
+ f,e:=os.OpenFile(filepath.Join(filepath.Dir(p),"models.lock"),os.O_CREATE|os.O_RDWR,0600)
+ if e!=nil{t.Fatal(e)}
+ defer f.Close()
+ if e=syscall.Flock(int(f.Fd()),syscall.LOCK_EX);e!=nil{t.Fatal(e)}
+ defer syscall.Flock(int(f.Fd()),syscall.LOCK_UN)
+ c:=readCache()
+ current,ok:=c.Entries["target"]
+ if !ok||len(current.Models)!=1{t.Fatal("missing fixture target")}
+ if mode=="guarded"{
+  switch {
+  case current.FetchedAt.Unix()>version:
+   fmt.Println("OUTCOME superseded");return
+  case current.FetchedAt.Unix()==version:
+   if current.Models[0]==payload{fmt.Println("OUTCOME already_current")}else{fmt.Println("OUTCOME conflict")}
+   return
+  }
+ }else if mode!="blind"&&mode!="first"{t.Fatal("invalid mode")}
+ c.Entries["target"]=modelsCacheEntry{FetchedAt:time.Unix(version,0).UTC(),Models:[]string{payload}}
+ if mode=="first"{
+  researchWriteCache(c,&failureHook{"kill",os.Getenv("RESEARCH_REPLAY_PHASE")})
+ }else{
+  writeCache(c)
+ }
+ // Do not infer success from the void writeCache return.
+ got:=readCache().Entries["target"]
+ if got.FetchedAt.Unix()!=version||len(got.Models)!=1||got.Models[0]!=payload{t.Fatal("readback mismatch")}
+ fmt.Println("OUTCOME applied")
+}

@@ -1,0 +1,14 @@
+{
+  "source": "26c7465cf189a3cd6437c2a3e7d5ff3b729c6de3",
+  "cases": 12,
+  "stable_repeats": 12,
+  "indistinguishable_history_pairs": 4,
+  "blind_overwrites": 4,
+  "guarded_overwrites": 0,
+  "guarded_outcomes": {
+    "applied": 1,
+    "already_current": 1,
+    "superseded": 2,
+    "conflict": 2
+  }
+}

@@ -1,0 +1,166 @@
+[
+  {
+    "phase": "closed",
+    "intervening": "none",
+    "mode": "blind",
+    "version": 1,
+    "value": "old",
+    "outcome": "applied",
+    "first_exit": -9,
+    "logs": [
+      "CHECKPOINT closed\n",
+      "OUTCOME applied\nPASS\n"
+    ]
+  },
+  {
+    "phase": "closed",
+    "intervening": "none",
+    "mode": "guarded",
+    "version": 1,
+    "value": "old",
+    "outcome": "applied",
+    "first_exit": -9,
+    "logs": [
+      "CHECKPOINT closed\n",
+      "OUTCOME applied\nPASS\n"
+    ]
+  },
+  {
+    "phase": "closed",
+    "intervening": "newer",
+    "mode": "blind",
+    "version": 1,
+    "value": "old",
+    "outcome": "applied",
+    "first_exit": -9,
+    "logs": [
+      "CHECKPOINT closed\n",
+      "OUTCOME applied\nPASS\n",
+      "OUTCOME applied\nPASS\n"
+    ]
+  },
+  {
+    "phase": "closed",
+    "intervening": "newer",
+    "mode": "guarded",
+    "version": 2,
+    "value": "newer",
+    "outcome": "superseded",
+    "first_exit": -9,
+    "logs": [
+      "CHECKPOINT closed\n",
+      "OUTCOME applied\nPASS\n",
+      "OUTCOME superseded\nPASS\n"
+    ]
+  },
+  {
+    "phase": "closed",
+    "intervening": "conflict",
+    "mode": "blind",
+    "version": 1,
+    "value": "old",
+    "outcome": "applied",
+    "first_exit": -9,
+    "logs": [
+      "CHECKPOINT closed\n",
+      "OUTCOME applied\nPASS\n",
+      "OUTCOME applied\nPASS\n"
+    ]
+  },
+  {
+    "phase": "closed",
+    "intervening": "conflict",
+    "mode": "guarded",
+    "version": 1,
+    "value": "other",
+    "outcome": "conflict",
+    "first_exit": -9,
+    "logs": [
+      "CHECKPOINT closed\n",
+      "OUTCOME applied\nPASS\n",
+      "OUTCOME conflict\nPASS\n"
+    ]
+  },
+  {
+    "phase": "renamed",
+    "intervening": "none",
+    "mode": "blind",
+    "version": 1,
+    "value": "old",
+    "outcome": "applied",
+    "first_exit": -9,
+    "logs": [
+      "CHECKPOINT renamed\n",
+      "OUTCOME applied\nPASS\n"
+    ]
+  },
+  {
+    "phase": "renamed",
+    "intervening": "none",
+    "mode": "guarded",
+    "version": 1,
+    "value": "old",
+    "outcome": "already_current",
+    "first_exit": -9,
+    "logs": [
+      "CHECKPOINT renamed\n",
+      "OUTCOME already_current\nPASS\n"
+    ]
+  },
+  {
+    "phase": "renamed",
+    "intervening": "newer",
+    "mode": "blind",
+    "version": 1,
+    "value": "old",
+    "outcome": "applied",
+    "first_exit": -9,
+    "logs": [
+      "CHECKPOINT renamed\n",
+      "OUTCOME applied\nPASS\n",
+      "OUTCOME applied\nPASS\n"
+    ]
+  },
+  {
+    "phase": "renamed",
+    "intervening": "newer",
+    "mode": "guarded",
+    "version": 2,
+    "value": "newer",
+    "outcome": "superseded",
+    "first_exit": -9,
+    "logs": [
+      "CHECKPOINT renamed\n",
+      "OUTCOME applied\nPASS\n",
+      "OUTCOME superseded\nPASS\n"
+    ]
+  },
+  {
+    "phase": "renamed",
+    "intervening": "conflict",
+    "mode": "blind",
+    "version": 1,
+    "value": "old",
+    "outcome": "applied",
+    "first_exit": -9,
+    "logs": [
+      "CHECKPOINT renamed\n",
+      "OUTCOME applied\nPASS\n",
+      "OUTCOME applied\nPASS\n"
+    ]
+  },
+  {
+    "phase": "renamed",
+    "intervening": "conflict",
+    "mode": "guarded",
+    "version": 1,
+    "value": "other",
+    "outcome": "conflict",
+    "first_exit": -9,
+    "logs": [
+      "CHECKPOINT renamed\n",
+      "OUTCOME applied\nPASS\n",
+      "OUTCOME conflict\nPASS\n"
+    ]
+  }
+]
