@@ -1,0 +1,14 @@
+{
+  "baseline": {
+    "modes": 24,
+    "normal_pass": 24,
+    "fault_trials": 48,
+    "false_success": 48
+  },
+  "prototype": {
+    "modes": 24,
+    "normal_pass": 24,
+    "fault_trials": 48,
+    "false_success": 0
+  }
+}

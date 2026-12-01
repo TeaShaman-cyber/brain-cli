@@ -1,0 +1,55 @@
+--- a/cmd/root.go
++++ b/cmd/root.go
+@@ -7,6 +7,7 @@
+ 	"fmt"
+ 	"io"
+ 	"os"
++	"sync"
+ 
+ 	"github.com/spf13/cobra"
+ 
+@@ -142,7 +143,34 @@
+ 	return runContext(context.Background(), args, stdout, stderr)
+ }
+ 
++// Research prototype: observe required output writes at the CLI boundary.
++type outputObserver struct {
++	mu       sync.Mutex
++	target   io.Writer
++	firstErr error
++}
++
++func (w *outputObserver) Write(p []byte) (int, error) {
++	w.mu.Lock()
++	defer w.mu.Unlock()
++	n, err := w.target.Write(p)
++	if err == nil && n != len(p) {
++		err = io.ErrShortWrite
++	}
++	if err != nil && w.firstErr == nil {
++		w.firstErr = err
++	}
++	return n, err
++}
++func (w *outputObserver) Err() error {
++	w.mu.Lock()
++	defer w.mu.Unlock()
++	return w.firstErr
++}
++
+ func runContext(ctx context.Context, args []string, stdout, stderr io.Writer) int {
++	observed := &outputObserver{target: stdout}
++	stdout = observed
+ 	if ctx == nil {
+ 		ctx = context.Background()
+ 	}
+@@ -159,5 +187,9 @@
+ 		fmt.Fprintln(stderr, "brain:", err)
+ 		return exitcode.Usage
+ 	}
++	if err := observed.Err(); err != nil {
++		fmt.Fprintf(stderr, "brain: stdout write failed: %v\n", err)
++		return exitcode.Usage // Prototype only: upstream owns the final code taxonomy.
++	}
+ 	return exitcode.OK
+ }

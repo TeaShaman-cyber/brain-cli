@@ -1,0 +1,163 @@
+package cmd
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
+	"strings"
+	"sync"
+	"syscall"
+	"testing"
+)
+
+// A conforming writer that accepts exactly a bounded prefix, then ENOSPC.
+type researchBoundedWriter struct {
+	mu                     sync.Mutex
+	left, attempts, failed int
+	data                   bytes.Buffer
+}
+
+func (w *researchBoundedWriter) Write(p []byte) (int, error) {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	w.attempts++
+	n := min(w.left, len(p))
+	w.data.Write(p[:n])
+	w.left -= n
+	if n < len(p) {
+		w.failed++
+		return n, syscall.ENOSPC
+	}
+	return n, nil
+}
+
+func TestResearchOutputMatrix(t *testing.T) {
+	type mode struct {
+		name  string
+		args  []string
+		setup func(*testing.T)
+		json  bool
+		draw  bool
+	}
+	ask := func(t *testing.T) { s, _ := fakeGateway(t, 200, "fixture answer"); setupConfig(t, s.URL+"/v1") }
+	compare := func(t *testing.T) { s, _ := fakeCompareGateway(t, nil); setupConfig(t, s.URL+"/v1") }
+	council := func(t *testing.T) { s, _ := fakeCouncilGateway(t, nil); setupConfig(t, s.URL+"/v1") }
+	decide := func(t *testing.T) { s, _ := fakeDecideGateway(t, 200); setupDecideConfig(t, s.URL, "jev-latest") }
+	draw := func(t *testing.T) {
+		s := fakeDrawGateway(t, 0)
+		setupDrawConfig(t, s.URL, "gpt-image-x", "openai")
+		t.Chdir(t.TempDir())
+		t.Setenv("TMPDIR", t.TempDir())
+	}
+	ping := func(t *testing.T) {
+		s := probeGateway(t, map[string]bool{"m-a": true, "m-b": true})
+		setupConfig(t, s.URL+"/v1")
+	}
+	update := func(t *testing.T) {
+		e := setupUpdateEnv(t, "v9.9.9", "#!/bin/sh\nexit 99\n")
+		updateExePathFn = func() (string, error) { return e.binPath, nil }
+		updateVersionFn = func() string { return "0.12.1" }
+	}
+	cases := []mode{
+		{"ask-text", []string{"ask", "-m", "fast", "q"}, ask, false, false},
+		{"ask-json", []string{"ask", "-m", "fast", "--json", "q"}, ask, true, false},
+		{"ask-stream", []string{"ask", "-m", "fast", "--stream", "q"}, ask, false, false},
+		{"ask-dry", []string{"ask", "-m", "fast", "--dry-run", "q"}, ask, true, false},
+		{"compare-text", []string{"compare", "-m", "fast", "q"}, compare, false, false},
+		{"compare-json", []string{"compare", "-m", "fast", "--json", "q"}, compare, true, false},
+		{"compare-dry", []string{"compare", "-m", "fast", "--dry-run", "q"}, compare, true, false},
+		{"council-text", []string{"council", "-m", "fast", "q"}, council, false, false},
+		{"council-json", []string{"council", "-m", "fast", "--json", "q"}, council, true, false},
+		{"council-dry", []string{"council", "-m", "fast", "--dry-run", "q"}, council, true, false},
+		{"decide-text", []string{"decide", "--noul", "q=x", "state"}, decide, true, false},
+		{"decide-json", []string{"decide", "--json", "--noul", "q=x", "state"}, decide, true, false},
+		{"decide-dry", []string{"decide", "--dry-run", "--noul", "q=x", "state"}, decide, true, false},
+		{"draw-path", []string{"draw", "a cat"}, draw, false, true},
+		{"draw-json", []string{"draw", "--json", "a cat"}, draw, true, true},
+		{"draw-dry", []string{"draw", "--dry-run", "a cat"}, draw, true, false},
+		{"models-text", []string{"models", "--refresh"}, ask, false, false},
+		{"models-json", []string{"models", "--refresh", "--json"}, ask, true, false},
+		{"ping-text", []string{"ping", "-m", "fast"}, ping, false, false},
+		{"ping-json", []string{"ping", "-m", "fast", "--json"}, ping, true, false},
+		{"config-path", []string{"config", "path"}, ask, false, false},
+		{"config-get", []string{"config", "get", "default_model"}, ask, false, false},
+		{"config-list", []string{"config", "list"}, ask, false, false},
+		{"update-check", []string{"update", "--check"}, update, false, false},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			for _, arm := range []string{"normal", "zero", "partial"} {
+				t.Run(arm, func(t *testing.T) {
+					c.setup(t)
+					var diagnostics bytes.Buffer
+					limit := 1 << 20
+					if arm == "zero" {
+						limit = 0
+					}
+					if arm == "partial" {
+						limit = 3
+					}
+					sink := &researchBoundedWriter{left: limit}
+					code := runContext(context.Background(), c.args, sink, &diagnostics)
+					if c.draw {
+						paths, e := filepath.Glob("brain-draw-*.png")
+						if e != nil || len(paths) != 1 {
+							t.Fatalf("draw fixture files %v %v", paths, e)
+						}
+						b, e := os.ReadFile(paths[0])
+						if e != nil || !bytes.Equal(b, drawPNG) {
+							t.Fatalf("draw bytes mismatch %v", e)
+						}
+					}
+					t.Logf("ROW mode=%s arm=%s exit=%d bytes=%d failures=%d", c.name, arm, code, sink.data.Len(), sink.failed)
+					if arm == "normal" {
+						if code != 0 || sink.data.Len() <= 3 || sink.failed != 0 {
+							t.Fatalf("bad normal control %s", diagnostics.String())
+						}
+						if c.json && !json.Valid(sink.data.Bytes()) {
+							t.Fatal("normal JSON invalid")
+						}
+						if c.draw && !c.json && !filepath.IsAbs(strings.TrimSpace(sink.data.String())) {
+							t.Fatal("missing normal path")
+						}
+					} else {
+						if sink.failed == 0 || sink.data.Len() != limit {
+							t.Fatalf("fault not reached")
+						}
+						if code == 0 {
+							t.Errorf("FALSE_OUTPUT_SUCCESS %s %s", c.name, arm)
+						}
+					}
+				})
+			}
+		})
+	}
+	// Diagnostic-only failure must not invalidate successfully delivered output.
+	t.Run("stderr-control", func(t *testing.T) {
+		ask(t)
+		var out bytes.Buffer
+		sink := &researchBoundedWriter{}
+		code := runContext(context.Background(), []string{"ask", "-m", "fast", "q"}, &out, sink)
+		if code != 0 || out.String() != "fixture answer\n" || sink.failed == 0 {
+			t.Fatalf("diagnostic control code=%d out=%q failed=%d", code, out.String(), sink.failed)
+		}
+		fmt.Println("STDERR_CONTROL PASS")
+	})
+	t.Run("error-precedence", func(t *testing.T) {
+		s, _ := fakeGateway(t, 401, "")
+		setupConfig(t, s.URL+"/v1")
+		args := []string{"ask", "--json", "-m", "fast", "q"}
+		normal, _, _ := runBrain(args...)
+		var stderr bytes.Buffer
+		sink := &researchBoundedWriter{}
+		failed := runContext(context.Background(), args, sink, &stderr)
+		if normal != 2 || failed != normal || sink.failed == 0 {
+			t.Fatalf("precedence: normal=%d failed=%d writes=%d", normal, failed, sink.failed)
+		}
+		t.Log("ERROR_PRECEDENCE PASS")
+	})
+
+}

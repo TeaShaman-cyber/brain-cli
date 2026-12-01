@@ -1,0 +1,3 @@
+a271302db09bbb845b3b0e46304165f9b077c7fd207422ede36727ba06fb1fc5  qa/codegraph/fixtures/output_matrix_test.go.txt
+cc8af7cbeceb166eb6318721a9846a7191f9048398510839e769a4143c85807d  qa/codegraph/fixtures/output_observer.patch
+c7f68ce59039f9f53b8097f595a38c4d8ba5dba014db8a06be4f0a24c16c0e26  qa/codegraph/fixtures/verify_output_matrix.py
