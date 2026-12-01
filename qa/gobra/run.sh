@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+root="$(git -C "$here" rev-parse --show-toplevel)"
+out="${RUNNER_TEMP:?}/gobra-evidence"
+mkdir -p "$out/generated" "$out/logs"
+image=ghcr.io/viperproject/gobra@sha256:5e96431b06c2e6209aa767df9153bb4cf8b2620598598f1d7d3f3a74c09c14f9
+printf '%s\n' "$image" > "$out/image.txt"
+git -C "$root" rev-parse HEAD > "$out/experiment.txt"
+sha256sum "$root/qa/codegraph/evidence/loop-35/certificates.jsonl" > "$out/certificate-input.sha256"
+(cd "$here" && python3 -B -m unittest test_generate) 2>&1 | tee "$out/generator-tests.txt"
+python3 -B "$here/generate.py" "$root/qa/codegraph/evidence/loop-35/certificates.jsonl" "$out/generated"
+cp "$here"/fixtures/*.gobra "$out/generated/"
+docker pull "$image"
+docker image inspect "$image" >"$out/image-inspect.json"
+docker run --rm --network none "$image" --help >"$out/help.txt" 2>&1
+grep -q -- '--overflow' "$out/help.txt"
+for arm in loops obligations invalid-invariant overflow invalid-post; do
+  set +e
+  /usr/bin/time -v -o "$out/logs/$arm.time" timeout 180 docker run --rm --network none --memory 6g --cpus 2 -v "$out/generated:/input:ro" "$image" --overflow -i "/input/$arm.gobra" >"$out/logs/$arm.txt" 2>&1
+  rc=$?
+  set -e
+  echo "$rc" >"$out/logs/$arm.exit"
+  tail -20 "$out/logs/$arm.txt"
+done
+python3 -B "$here/verify.py" "$out"

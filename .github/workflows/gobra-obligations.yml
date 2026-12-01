@@ -1,0 +1,28 @@
+name: Gobra loop obligations
+on:
+  push:
+    branches: [qa/gobra-obligations]
+    paths: ['qa/gobra/*.py', 'qa/gobra/run.sh', 'qa/gobra/fixtures/**', '.github/workflows/gobra-obligations.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: qa/gobra/run.sh
+      - name: Manifest
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/gobra-evidence"
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: gobra-obligations-${{ github.run_id }}
+          path: ${{ runner.temp }}/gobra-evidence
+          if-no-files-found: error
+          retention-days: 7
