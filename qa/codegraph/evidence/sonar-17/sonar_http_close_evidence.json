@@ -1,0 +1,7 @@
+[{"function_id":"(*github.com/icheer/brain-cli/internal/decide.Client).post","request_block":5,"request_ordinal":2,"request_line":142,"close_block":7,"close_ordinal":2,"close_line":149,"close_kind":"*ssa.Defer"},
+{"function_id":"(*github.com/icheer/brain-cli/internal/draw.Client).download","request_block":2,"request_ordinal":6,"request_line":536,"close_block":4,"close_ordinal":2,"close_line":543,"close_kind":"*ssa.Defer"},
+{"function_id":"(*github.com/icheer/brain-cli/internal/draw.Client).post","request_block":8,"request_ordinal":2,"request_line":501,"close_block":10,"close_ordinal":2,"close_line":508,"close_kind":"*ssa.Defer"},
+{"function_id":"(*github.com/icheer/brain-cli/internal/gateway.Client).ChatCompletionStream","request_block":7,"request_ordinal":2,"request_line":98,"close_block":9,"close_ordinal":2,"close_line":105,"close_kind":"*ssa.Defer"},
+{"function_id":"(*github.com/icheer/brain-cli/internal/gateway.Client).do","request_block":8,"request_ordinal":2,"request_line":159,"close_block":10,"close_ordinal":2,"close_line":167,"close_kind":"*ssa.Defer"},
+{"function_id":"github.com/icheer/brain-cli/cmd.fetchLatestTag","request_block":10,"request_ordinal":0,"request_line":299,"close_block":12,"close_ordinal":9,"close_line":305,"close_kind":"*ssa.Call"},
+{"function_id":"github.com/icheer/brain-cli/cmd.fetchLatestTagViaRedirect","request_block":4,"request_ordinal":3,"request_line":355,"close_block":6,"close_ordinal":2,"close_line":359,"close_kind":"*ssa.Call"}]

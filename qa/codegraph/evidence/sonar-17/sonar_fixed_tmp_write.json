@@ -1,0 +1,2 @@
+[{"function_id":"github.com/icheer/brain-cli/cmd.saveImage","block":14,"ordinal":1,"line":527,"path_expr":"t56 + \".tmp\":string"},
+{"function_id":"github.com/icheer/brain-cli/internal/config.Save","block":6,"ordinal":1,"line":205,"path_expr":"t1 + \".tmp\":string"}]

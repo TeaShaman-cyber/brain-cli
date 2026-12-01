@@ -1,0 +1,7 @@
+[{"function_id":"(*github.com/icheer/brain-cli/internal/decide.Client).post","block":5,"ordinal":2,"request_line":142,"matched_closes":1,"status":"CLOSE_EVIDENCE"},
+{"function_id":"(*github.com/icheer/brain-cli/internal/draw.Client).download","block":2,"ordinal":6,"request_line":536,"matched_closes":1,"status":"CLOSE_EVIDENCE"},
+{"function_id":"(*github.com/icheer/brain-cli/internal/draw.Client).post","block":8,"ordinal":2,"request_line":501,"matched_closes":1,"status":"CLOSE_EVIDENCE"},
+{"function_id":"(*github.com/icheer/brain-cli/internal/gateway.Client).ChatCompletionStream","block":7,"ordinal":2,"request_line":98,"matched_closes":1,"status":"CLOSE_EVIDENCE"},
+{"function_id":"(*github.com/icheer/brain-cli/internal/gateway.Client).do","block":8,"ordinal":2,"request_line":159,"matched_closes":1,"status":"CLOSE_EVIDENCE"},
+{"function_id":"github.com/icheer/brain-cli/cmd.fetchLatestTag","block":10,"ordinal":0,"request_line":299,"matched_closes":1,"status":"CLOSE_EVIDENCE"},
+{"function_id":"github.com/icheer/brain-cli/cmd.fetchLatestTagViaRedirect","block":4,"ordinal":3,"request_line":355,"matched_closes":1,"status":"CLOSE_EVIDENCE"}]

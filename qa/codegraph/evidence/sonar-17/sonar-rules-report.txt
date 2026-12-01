@@ -1,0 +1,39 @@
+┌───────────────────────────────────────────┬─────────────┬───────────────┬────────────┬──────────────┬────────────────┬─────────────┬───────────┬─────────────┐
+│                function_id                │ check_block │ check_ordinal │ check_line │ rename_block │ rename_ordinal │ rename_line │ def_block │ def_ordinal │
+│                  varchar                  │    int64    │     int64     │   int64    │    int64     │     int64      │    int64    │   int64   │    int64    │
+├───────────────────────────────────────────┼─────────────┼───────────────┼────────────┼──────────────┼────────────────┼─────────────┼───────────┼─────────────┤
+│ github.com/icheer/brain-cli/cmd.runUpdate │          29 │             0 │        189 │           33 │              0 │         189 │         0 │           2 │
+│ github.com/icheer/brain-cli/cmd.runUpdate │          41 │             0 │        213 │           44 │              0 │         218 │         0 │           2 │
+│ github.com/icheer/brain-cli/cmd.saveImage │          12 │             8 │        524 │           16 │              1 │         531 │        12 │           7 │
+└───────────────────────────────────────────┴─────────────┴───────────────┴────────────┴──────────────┴────────────────┴─────────────┴───────────┴─────────────┘
+┌─────────────────────────────────────────────────────────────────────────────┬───────┬─────────┬──────────────┬────────────────┬────────────────┐
+│                                 function_id                                 │ block │ ordinal │ request_line │ matched_closes │     status     │
+│                                   varchar                                   │ int64 │  int64  │    int64     │     int64      │    varchar     │
+├─────────────────────────────────────────────────────────────────────────────┼───────┼─────────┼──────────────┼────────────────┼────────────────┤
+│ (*github.com/icheer/brain-cli/internal/decide.Client).post                  │     5 │       2 │          142 │              1 │ CLOSE_EVIDENCE │
+│ (*github.com/icheer/brain-cli/internal/draw.Client).download                │     2 │       6 │          536 │              1 │ CLOSE_EVIDENCE │
+│ (*github.com/icheer/brain-cli/internal/draw.Client).post                    │     8 │       2 │          501 │              1 │ CLOSE_EVIDENCE │
+│ (*github.com/icheer/brain-cli/internal/gateway.Client).ChatCompletionStream │     7 │       2 │           98 │              1 │ CLOSE_EVIDENCE │
+│ (*github.com/icheer/brain-cli/internal/gateway.Client).do                   │     8 │       2 │          159 │              1 │ CLOSE_EVIDENCE │
+│ github.com/icheer/brain-cli/cmd.fetchLatestTag                              │    10 │       0 │          299 │              1 │ CLOSE_EVIDENCE │
+│ github.com/icheer/brain-cli/cmd.fetchLatestTagViaRedirect                   │     4 │       3 │          355 │              1 │ CLOSE_EVIDENCE │
+└─────────────────────────────────────────────────────────────────────────────┴───────┴─────────┴──────────────┴────────────────┴────────────────┘
+┌────────────────┬───────────────┬───────┬────────┬───────────────────────────────────────────┬────────────┬─────────────┐
+│      name      │     path      │ line  │  crap  │              source_function              │ check_line │ rename_line │
+│    varchar     │    varchar    │ int64 │ double │                  varchar                  │   int64    │    int64    │
+├────────────────┼───────────────┼───────┼────────┼───────────────────────────────────────────┼────────────┼─────────────┤
+│ newUpdateCmd$1 │ cmd/update.go │    76 │   NULL │ github.com/icheer/brain-cli/cmd.runUpdate │        213 │         218 │
+│ newUpdateCmd$1 │ cmd/update.go │    76 │   NULL │ github.com/icheer/brain-cli/cmd.runUpdate │        189 │         189 │
+│ runUpdate      │ cmd/update.go │    88 │  30.02 │ github.com/icheer/brain-cli/cmd.runUpdate │        189 │         189 │
+│ runUpdate      │ cmd/update.go │    88 │  30.02 │ github.com/icheer/brain-cli/cmd.runUpdate │        213 │         218 │
+│ newDrawCmd$1   │ cmd/draw.go   │   111 │   NULL │ github.com/icheer/brain-cli/cmd.saveImage │        524 │         531 │
+│ runDraw        │ cmd/draw.go   │   168 │  69.87 │ github.com/icheer/brain-cli/cmd.saveImage │        524 │         531 │
+│ saveImage      │ cmd/draw.go   │   504 │  11.95 │ github.com/icheer/brain-cli/cmd.saveImage │        524 │         531 │
+└────────────────┴───────────────┴───────┴────────┴───────────────────────────────────────────┴────────────┴─────────────┘
+┌──────────────────────────────────────────────────┬───────┬─────────┬───────┬─────────────────────┐
+│                   function_id                    │ block │ ordinal │ line  │      path_expr      │
+│                     varchar                      │ int64 │  int64  │ int64 │       varchar       │
+├──────────────────────────────────────────────────┼───────┼─────────┼───────┼─────────────────────┤
+│ github.com/icheer/brain-cli/cmd.saveImage        │    14 │       1 │   527 │ t56 + ".tmp":string │
+│ github.com/icheer/brain-cli/internal/config.Save │     6 │       1 │   205 │ t1 + ".tmp":string  │
+└──────────────────────────────────────────────────┴───────┴─────────┴───────┴─────────────────────┘
