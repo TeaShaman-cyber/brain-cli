@@ -42,3 +42,11 @@ contracts. Keep upstream reports consolidated and distinguish verified
 defects from documentation/diagnostic candidates. PR6 sync remains separate.
 Full analyzer graphs are reproducible from whole_run.sh and archived hashes;
 seven rebuilt directories retired during Cloud Shell #14 cleanup.
+
+#45 mixed-success compare cancellation (four heartbeat-synchronized
+native signal arms, exit0 as documented); terminal SSE metadata controls;
+blind permissive incomplete-stream warning suppression reproduced in
+compare/council, local only. Malformed middle-event tolerance boundary
+recorded separately. Evidence codegraph/evidence/mixed-45.
+Next: evaluate retry/failover custody with thinking-only and text deltas,
+then prioritize outstanding practical defects and regression tests.
