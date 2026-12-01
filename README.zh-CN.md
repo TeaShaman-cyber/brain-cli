@@ -3,7 +3,7 @@
 [English](README.md) | **简体中文**
 
 <p align="center">
-  <img src="banner.jpg" alt="brain — 给宿主 Agent 用的大模型网关外脑 CLI">
+  <img src="banner.zh-CN.jpg" alt="brain — 给宿主 Agent 用的大模型外脑 CLI，支持咨询、并行互证、多轮辩论、分类打分和图像生成">
 </p>
 
 > 仓库名 `brain-cli`，二进制命令名为 **`brain`**。
@@ -215,7 +215,7 @@ brain draw -m grok-imagine-image-2.0 --extra-body '{"aspect_ratio":"16:9"}' "...
 | 退出码 | 含义 | 处理 |
 |---|---|---|
 | 0 | 成功 | — |
-| 1 | 用法错误 | 修正参数 |
+| 1 | 用法错误；或结果已生成但写入 stdout 失败（输出未送达） | 修正参数；写失败时检查磁盘空间或重定向目标，这次输出不能当作有效结果 |
 | 2 | 鉴权失败 | 检查 `api_key`，不要重试 |
 | 3 | 限流耗尽 | 稍后再试 |
 | 4 | 超时 | 可换更快的模型重试；消息说明剩余预算不够等待下一次重试时（多见于限流后），调大 `--timeout` 或稍后再试 |
@@ -247,7 +247,7 @@ brain draw -m grok-imagine-image-2.0 --extra-body '{"aspect_ratio":"16:9"}' "...
 
 ## 状态与路线
 
-**:rocket: v0.13.6 已发布**（M0–M13）——里程碑与验收状态见 [DESIGN.md](DESIGN.md) 第 7 节。
+**:rocket: v0.13.7 已发布**（M0–M13）——里程碑与验收状态见 [DESIGN.md](DESIGN.md) 第 7 节。
 
 | 里程碑 | 内容 | 状态 |
 | --- | --- | --- |
@@ -288,6 +288,10 @@ brain draw -m grok-imagine-image-2.0 --extra-body '{"aspect_ratio":"16:9"}' "...
 
 - [LINUX DO (`linux.do`)](https://linux.do/) — 新的理想型社区
 - [V2EX (`v2ex.com`)](https://www.v2ex.com/) — Way to explore.
+
+## 参与贡献
+
+欢迎提交 PR：问题请带上可复现的最小命令与期望行为；修 bug 请附回归测试（修前失败、修后通过），行为变更请同步更新 DESIGN.md 与 `skills/brain/SKILL.md`。
 
 ## 许可证
 

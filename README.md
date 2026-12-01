@@ -3,7 +3,7 @@
 **English** | [简体中文](README.zh-CN.md)
 
 <p align="center">
-  <img src="banner.jpg" alt="brain — LLM gateway side-brain CLI for host agents">
+  <img src="banner.jpg" alt="brain — side-brain CLI for AI agents, with ask, compare, council, decide, and draw">
 </p>
 
 > The repo is named `brain-cli`; the binary command is **`brain`**.
@@ -220,7 +220,7 @@ Start with compare; move to council when the answers clearly diverge or the ques
 | Exit code | Meaning | Action |
 |---|---|---|
 | 0 | success | — |
-| 1 | usage error | fix the arguments |
+| 1 | usage error; or the result was produced but writing it to stdout failed (output not delivered) | fix the arguments; on a write failure check disk space or the redirect target — this output is not a valid result |
 | 2 | auth failure | check `api_key`; do not retry |
 | 3 | rate limit exhausted | retry later |
 | 4 | timeout | retry with a faster model; when the message says the remaining time budget was too short for the next retry (usually after rate limiting), raise `--timeout` or retry later |
@@ -252,7 +252,7 @@ Start with compare; move to council when the answers clearly diverge or the ques
 
 ## Status & roadmap
 
-**:rocket: v0.13.6 released** (M0–M13) — milestone details in [DESIGN.md](DESIGN.md) section 7 (in Chinese).
+**:rocket: v0.13.7 released** (M0–M13) — milestone details in [DESIGN.md](DESIGN.md) section 7 (in Chinese).
 
 | Milestone | Scope | Status |
 | --- | --- | --- |
@@ -291,6 +291,10 @@ That same month, at the China International Supply Chain Expo in Beijing, he was
 
 - [LINUX DO (`linux.do`)](https://linux.do/) — Where possible begins.
 - [V2EX (`v2ex.com`)](https://www.v2ex.com/) — Way to explore.
+
+## Contributing
+
+Pull requests are welcome. For bug reports, include a minimal reproducible command and the behavior you expected; for fixes, add a regression test that fails before and passes after; for behavior changes, update DESIGN.md and `skills/brain/SKILL.md` alongside.
 
 ## License
 

@@ -301,7 +301,7 @@ func runDraw(cmd *cobra.Command, args []string, drawOpts *drawOptions) (retErr e
 		promptParts = append(promptParts, strings.Join(args, "\n\n"))
 	}
 	if stdinPiped && stdin != nil {
-		data, rerr := io.ReadAll(io.LimitReader(stdin, cfg.MaxInputBytes+1))
+		data, rerr := gateway.ReadAllLimited(stdin, cfg.MaxInputBytes)
 		if rerr != nil {
 			return exitcode.Fail(stderr, exitcode.Usage, "%s: %v",
 				i18n.T("读取管道 stdin 失败", "failed to read piped stdin"), rerr)
@@ -515,7 +515,9 @@ func saveImage(data []byte, mime string, stderr io.Writer) (string, error) {
 		}
 		ext := extFor(data, mime)
 		stamp := time.Now().Format("20060102-150405")
-		for n := 0; n < 100; n++ {
+		// 同一秒内 1000 个序号：现有生图模型单张就要数秒，一秒内生成上千张不现实；
+		// 真用尽时 lastErr 为 nil 会返回空路径（issue #3），上限放大只是把这个边界推到不会发生的地方
+		for n := 0; n < 1000; n++ {
 			name := "brain-draw-" + stamp + ext
 			if n > 0 {
 				name = fmt.Sprintf("brain-draw-%s-%d%s", stamp, n+1, ext)
