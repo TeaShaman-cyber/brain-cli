@@ -50,3 +50,11 @@ compare/council, local only. Malformed middle-event tolerance boundary
 recorded separately. Evidence codegraph/evidence/mixed-45.
 Next: evaluate retry/failover custody with thinking-only and text deltas,
 then prioritize outstanding practical defects and regression tests.
+
+#46 retry/failover custody: 120 native CLI cases plus six quiet warning
+controls (126 cases/210 requests). No stdout/JSON cross-attempt mixing;
+stream-thinking stderr can contain failed and successful attempts, as
+stdout-only commitment policy allows. Quiet drops permissive incomplete
+warning in ask/compare/council: same root as #45 blind suppression.
+Evidence codegraph/evidence/retry-46. Next: consolidate practical findings
+and assess reproducible regression coverage before further analyzer work.
