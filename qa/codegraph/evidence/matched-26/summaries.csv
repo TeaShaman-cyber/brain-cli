@@ -1,0 +1,13 @@
+parameter,return_slot
+(github.com/icheer/brain-cli/cmd.councilLang).T|p:1,(github.com/icheer/brain-cli/cmd.councilLang).T|r:0
+(github.com/icheer/brain-cli/cmd.councilLang).T|p:2,(github.com/icheer/brain-cli/cmd.councilLang).T|r:0
+github.com/icheer/brain-cli/cmd.councilRules|p:2,github.com/icheer/brain-cli/cmd.councilRules|r:0
+github.com/icheer/brain-cli/cmd.firstLine|p:0,github.com/icheer/brain-cli/cmd.firstLine|r:0
+github.com/icheer/brain-cli/cmd.isIdentByte|p:0,github.com/icheer/brain-cli/cmd.isIdentByte|r:0
+github.com/icheer/brain-cli/cmd.pickModels$1|p:0,github.com/icheer/brain-cli/cmd.pickModels$1|r:0
+github.com/icheer/brain-cli/cmd.runCompare$2|p:0,github.com/icheer/brain-cli/cmd.runCompare$2|r:0
+github.com/icheer/brain-cli/internal/app.PrepareImage|p:0,github.com/icheer/brain-cli/internal/app.PrepareImage|r:0
+github.com/icheer/brain-cli/internal/draw.nonzero|p:0,github.com/icheer/brain-cli/internal/draw.nonzero|r:0
+github.com/icheer/brain-cli/internal/draw.nonzero|p:1,github.com/icheer/brain-cli/internal/draw.nonzero|r:0
+github.com/icheer/brain-cli/internal/i18n.T|p:0,github.com/icheer/brain-cli/internal/i18n.T|r:0
+github.com/icheer/brain-cli/internal/i18n.T|p:1,github.com/icheer/brain-cli/internal/i18n.T|r:0

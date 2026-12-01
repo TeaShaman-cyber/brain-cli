@@ -1,0 +1,10 @@
+{
+  "parameters": 395,
+  "summaries": 12,
+  "shortcuts": 647,
+  "flat_pairs": 7227,
+  "matched_pairs": 689,
+  "unmatched_only": 6538,
+  "explicit_stack_parity": true,
+  "explicit_argument_pair_parity": true
+}
