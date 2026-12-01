@@ -13,7 +13,9 @@ import (
 	"strconv"
 	"strings"
 
+	"golang.org/x/tools/go/callgraph"
 	"golang.org/x/tools/go/callgraph/cha"
+	"golang.org/x/tools/go/callgraph/vta"
 	"golang.org/x/tools/go/packages"
 	"golang.org/x/tools/go/ssa"
 	"golang.org/x/tools/go/ssa/ssautil"
@@ -49,12 +51,22 @@ func main() {
 	check(err)
 	out := os.Args[2]
 	check(os.MkdirAll(out, 0755))
-	pkgs, err := packages.Load(&packages.Config{Dir: root, Mode: packages.LoadSyntax}, "./...")
+	mode := packages.LoadSyntax
+	fullDeps := os.Getenv("CODEGRAPH_FULL_DEPS") == "1"
+	if fullDeps {
+		mode = packages.LoadAllSyntax
+	}
+	pkgs, err := packages.Load(&packages.Config{Dir: root, Mode: mode}, "./...")
 	check(err)
 	if packages.PrintErrors(pkgs) > 0 {
 		panic("package load failed")
 	}
-	prog, _ := ssautil.Packages(pkgs, ssa.InstantiateGenerics)
+	var prog *ssa.Program
+	if fullDeps {
+		prog, _ = ssautil.AllPackages(pkgs, ssa.InstantiateGenerics)
+	} else {
+		prog, _ = ssautil.Packages(pkgs, ssa.InstantiateGenerics)
+	}
 	prog.Build()
 	selected := map[string]bool{}
 	for _, p := range pkgs {
@@ -117,6 +129,22 @@ func main() {
 	uses := openTable(out, "defuse", "function_id", "def_block", "def_ordinal", "use_block", "use_ordinal", "operand")
 	// CHA candidates are a separate layer: loaded SSA universe only.
 	cg := cha.CallGraph(prog)
+	refined := vta.CallGraph(all, cg)
+	scope := "application_bodies"
+	if fullDeps {
+		scope = "dependency_bodies"
+	}
+	dispatchScope := openTable(out, "dispatch_scope", "scope", "ssa_universe", "functions_with_bodies")
+	defer dispatchScope.close()
+	bodies := 0
+	for f := range all {
+		if len(f.Blocks) > 0 {
+			bodies++
+		}
+	}
+	dispatchScope.row(scope, n(len(all)), n(bodies))
+	vtaRows := openTable(out, "dynamic_vta", "caller", "block", "ordinal", "callee", "scope")
+	defer vtaRows.close()
 	dynamic := openTable(out, "dynamic", "caller", "block", "ordinal", "callee", "scope")
 	boundary := openTable(out, "boundary", "caller", "block", "ordinal", "callee", "kind", "slot", "value", "type", "origin")
 	defer dynamic.close()
@@ -248,27 +276,32 @@ func main() {
 						}
 					}
 					if kind == "interface" || kind == "indirect" {
-						candidates := map[string]string{}
-						if node := cg.Nodes[f]; node != nil {
-							for _, edge := range node.Out {
-								if edge.Site != c {
-									continue
+						for _, layer := range []struct {
+							graph *callgraph.Graph
+							table *table
+						}{{cg, dynamic}, {refined, vtaRows}} {
+							candidates := map[string]string{}
+							if node := layer.graph.Nodes[f]; node != nil {
+								for _, edge := range node.Out {
+									if edge.Site != c {
+										continue
+									}
+									target := edge.Callee.Func
+									scope := "external_or_unmodeled"
+									if ids[target] != "" {
+										scope = "local"
+									}
+									candidates[target.String()] = scope
 								}
-								target := edge.Callee.Func
-								scope := "external_or_unmodeled"
-								if ids[target] != "" {
-									scope = "local"
-								}
-								candidates[target.String()] = scope
 							}
-						}
-						keys := make([]string, 0, len(candidates))
-						for key := range candidates {
-							keys = append(keys, key)
-						}
-						sort.Strings(keys)
-						for _, key := range keys {
-							dynamic.row(id, n(b.Index), n(i), key, candidates[key])
+							keys := make([]string, 0, len(candidates))
+							for key := range candidates {
+								keys = append(keys, key)
+							}
+							sort.Strings(keys)
+							for _, key := range keys {
+								layer.table.row(id, n(b.Index), n(i), key, candidates[key])
+							}
 						}
 					}
 					if kind == "static_local" {

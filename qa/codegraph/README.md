@@ -411,3 +411,41 @@ all return exit 0 with /dev/full (ENOSPC) despite failure to deliver output.
 Normal controls pass. Four requests total to a local synthetic SSE server,
 no paid inference. This is a delivery failure, not model failure. The
 fixture returns nonzero on the observed defect; not a mandatory CI gate.
+
+## Variable-type dispatch refinement (#24)
+
+Use the existing pinned x/tools v0.53.0 VTA algorithm, not a bespoke
+points-to implementation. The exporter keeps CHA (signature/type-based
+candidates) and VTA (type/function-value propagation) separately.
+Default scope loads application bodies; CODEGRAPH_FULL_DEPS=1 uses
+LoadAllSyntax and ssautil.AllPackages in an independent run. The whole_run
+pipeline now does both, using a separate dependency-dispatch directory,
+soft Go heap limit and timeout for the larger projection. It checks byte
+identity of application functions/calls/instructions/def-use across scopes.
+A failure in the dependency projection fails the full run, not a silent
+fallback to an incomplete graph.
+
+DuckDB dispatch_audit retains every dynamic site including zero candidates;
+dispatch_candidates holds all four layers. VTA edges must be a subset of
+their own initial CHA at the exact callsite; static reachability preserved.
+refined_edges/refined_reach project dependency-body VTA onto application
+functions only, not through arbitrary dependency internals. Independent
+Python/Wolfram all-pairs closure and Lean reachability certificates verify
+the graph computations, NOT semantic soundness of the underlying analyzer.
+CHA and previous rules are retained; VTA is an additional advisory layer.
+The loaded universe, reflection, unsafe, assembly, native callbacks and
+test/build/platform coverage constrain the analysis. Zero targets is
+UNRESOLVED, never a proof of impossibility. Not a general object-level
+alias, memory ordering or context-sensitive analysis.
+
+Actual fixture tests higher-order parameters, interface receiver types,
+closure captures and external cancellation. On the pinned production
+tree, application-body CHA/VTA 970/46 candidates, 25/55 unresolved sites;
+dependency-body CHA/VTA 18526/607, 0/1 unresolved, 545/67 local candidates.
+The one remaining unresolved dependency-body VTA site is IsTimeout's
+(net.Error).Timeout after errors.As; opaque/reflection-sensitive, no
+runtime impossibility asserted. The prior five-closure cancellation SCC
+disappears from the refined local graph; real context cancel closures now
+appear as external candidates. 247 vertices, 512 unique local edges,
+2097 reachable pairs and 247 singleton SCCs. These are candidate-graph
+properties, not runtime recursion proof. No production changes.

@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/csv"
+	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -113,6 +114,75 @@ func ignoredTuple(){ _,_=leaf() }
 	cmd.Stdin = strings.NewReader(string(sql) + "\nSELECT origin_function,discard_function FROM forwarded_error_discards WHERE origin_function='errfixture.wrap' AND discard_function='errfixture.drop';")
 	if b, e := cmd.CombinedOutput(); e != nil || !strings.Contains(string(b), "errfixture.wrap,errfixture.drop") {
 		t.Fatalf("missing transitive discard: %v %s", e, b)
+	}
+
+}
+
+func TestValueDispatch(t *testing.T) {
+	root := t.TempDir()
+	write := func(name, content string) {
+		t.Helper()
+		if e := os.WriteFile(filepath.Join(root, name), []byte(content), 0600); e != nil {
+			t.Fatal(e)
+		}
+	}
+	write("go.mod", "module dispatchfixture\n\ngo 1.27.3\n")
+	write("main.go", `package main
+import "context"
+type I interface { Work() int }
+type A struct{}
+type B struct{}
+func (A) Work() int {return 1}
+func (B) Work() int {return 2}
+func one() int {return 1}
+func two() int {return 2}
+func apply(f func() int) int {return f()}
+func invoke(x I) int {return x.Work()}
+func other(x I) int {return x.Work()}
+func captured() func() int { f:=one; return func() int {return f()} }
+func cancel(ctx context.Context) {_,f:=context.WithCancel(ctx); f()}
+func main(){_ = apply(one); _=two(); _=invoke(A{}); _=other(B{}); _=captured()();cancel(context.Background())}
+`)
+	for _, full := range []bool{false, true} {
+		t.Run(fmt.Sprint(full), func(t *testing.T) {
+			out := filepath.Join(root, fmt.Sprint(full))
+			cmd := exec.Command("go", "run", "-mod=readonly", ".", root, out)
+			cmd.Env = append(os.Environ(), "CODEGRAPH_FULL_DEPS="+map[bool]string{false: "0", true: "1"}[full], "GOMEMLIMIT=1300MiB")
+			if b, e := cmd.CombinedOutput(); e != nil {
+				t.Fatalf("%v %s", e, b)
+			}
+			f, e := os.Open(filepath.Join(out, "dynamic_vta.csv"))
+			if e != nil {
+				t.Fatal(e)
+			}
+			defer f.Close()
+			rows, e := csv.NewReader(f).ReadAll()
+			if e != nil {
+				t.Fatal(e)
+			}
+			got := map[string][]string{}
+			cancelExternal := false
+			for _, r := range rows[1:] {
+				if r[0] == "dispatchfixture.cancel" && strings.HasPrefix(r[3], "context.WithCancel") && r[4] == "external_or_unmodeled" {
+					cancelExternal = true
+				}
+				if r[4] == "local" {
+					got[r[0]] = append(got[r[0]], r[3])
+				}
+			}
+			for caller, want := range map[string]string{"dispatchfixture.apply": "dispatchfixture.one", "dispatchfixture.invoke": "(dispatchfixture.A).Work", "dispatchfixture.other": "(dispatchfixture.B).Work", "dispatchfixture.captured$1": "dispatchfixture.one"} {
+				if len(got[caller]) != 1 || got[caller][0] != want {
+					t.Errorf("%s got %v want %s", caller, got[caller], want)
+				}
+			}
+			// No invented local cancellation function from unrelated same-signature code.
+			if len(got["dispatchfixture.cancel"]) != 0 {
+				t.Errorf("opaque context cancellation: %v", got["dispatchfixture.cancel"])
+			}
+			if full && !cancelExternal {
+				t.Fatal("missing external context cancellation target")
+			}
+		})
 	}
 
 }

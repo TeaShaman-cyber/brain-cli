@@ -20,3 +20,9 @@ python3 -B "$tool_dir/effects.py" "$out/codegraph.duckdb" "$out/effects" "$@"
 duckdb -bail "$out/codegraph.duckdb" -c "CREATE TABLE sonar_rule_catalog AS SELECT * FROM read_json_auto('$tool_dir/evidence/sonar-19/catalog.json'); SELECT status,count(*) AS rules,count(*) FILTER(WHERE active) AS active FROM sonar_rule_catalog GROUP BY status ORDER BY status;" | tee "$out/sonar-catalog-report.txt"
 (cd "$out" && duckdb -bail codegraph.duckdb < "$tool_dir/obligations.sql") | tee "$out/obligations-report.txt"
 (cd "$out" && duckdb -bail codegraph.duckdb < "$tool_dir/error_flow.sql") | tee "$out/error-flow-report.txt"
+# Separate dependency-body analysis; bounded memory/elapsed time; no replacement of baseline CHA.
+(cd "$tool_dir" && CODEGRAPH_FULL_DEPS=1 GOMEMLIMIT=1300MiB timeout 120s go run -mod=readonly . "$root" "$out/dependency-dispatch")
+for f in functions.csv calls.csv instructions.csv defuse.csv; do cmp "$out/$f" "$out/dependency-dispatch/$f"; done
+(cd "$out" && duckdb -bail codegraph.duckdb < "$tool_dir/value_flow.sql") | tee "$out/value-flow-report.txt"
+python3 -B "$tool_dir/value_verify.py" "$out/codegraph.duckdb" "$out/value-verification" "$@"
+python3 -B "$tool_dir/lean_graph_verify.py" "$out/value-verification" --single

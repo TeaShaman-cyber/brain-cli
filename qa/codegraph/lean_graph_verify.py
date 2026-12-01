@@ -13,6 +13,7 @@ def lean_list(values):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("graph_directory",type=pathlib.Path)
+    parser.add_argument("--single",action="store_true",help="verify a single certificate directory")
     args=parser.parse_args()
     qa=pathlib.Path(__file__).resolve().parents[1]
     lean=str(pathlib.Path.home()/".elan/bin/lean")
@@ -20,8 +21,8 @@ def main():
         # Keep import local to avoid mutating the source checkout with .olean.
         work=pathlib.Path(temp)
         core=(qa/"GraphCertificate.lean").read_text()
-        for name in ("static","possible"):
-            d=args.graph_directory/name
+        for name in (("refined",) if args.single else ("static","possible")):
+            d=args.graph_directory if args.single else args.graph_directory/name
             data=json.loads((d/"certificate.json").read_text())
             n=data["vertices"]
             assert len(data["rows"])==len(data["witnesses"])==n
