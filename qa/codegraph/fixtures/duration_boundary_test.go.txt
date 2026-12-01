@@ -1,0 +1,54 @@
+package cmd
+
+import (
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"sync/atomic"
+	"testing"
+)
+
+func TestResearchDurationBoundary(t *testing.T) {
+	for _, seconds := range []string{"5", "9223372036", "9223372037"} {
+		t.Run("timeout-"+seconds, func(t *testing.T) {
+			var requests atomic.Int64
+			srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				requests.Add(1)
+				w.Header().Set("Content-Type", "text/event-stream")
+				fmt.Fprint(w, "data: {\"choices\":[{\"delta\":{\"content\":\"ok\"}}]}\n\ndata: {\"choices\":[{\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n")
+			}))
+			defer srv.Close()
+			setupConfig(t, srv.URL+"/v1")
+			code, out, stderr := runBrain("ask", "--json", "-m", "fixture", "--timeout", seconds, "fixture")
+			t.Logf("ROW timeout=%s exit=%d requests=%d", seconds, code, requests.Load())
+			if seconds != "9223372037" && (code != 0 || requests.Load() != 1) {
+				t.Fatalf("control: %s %s", out, stderr)
+			}
+			if seconds == "9223372037" && code == 4 && requests.Load() == 0 {
+				t.Error("POSITIVE_TIMEOUT_WRAPPED")
+			}
+		})
+	}
+	for _, seconds := range []string{"9223372036", "9223372037"} {
+		t.Run("retry-after-"+seconds, func(t *testing.T) {
+			var requests atomic.Int64
+			srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				if requests.Add(1) == 1 {
+					w.Header().Set("Retry-After", seconds)
+					w.WriteHeader(429)
+					fmt.Fprint(w, `{"error":{"message":"rate limit"}}`)
+					return
+				}
+				w.Header().Set("Content-Type", "text/event-stream")
+				fmt.Fprint(w, "data: {\"choices\":[{\"delta\":{\"content\":\"ok\"}}]}\n\ndata: {\"choices\":[{\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n")
+			}))
+			defer srv.Close()
+			writeConfig(t, fmt.Sprintf("base_url: %s/v1\napi_key: fixture\nretry_max: 1\ntimeout_seconds: 5\n", srv.URL))
+			code, out, stderr := runBrain("ask", "--json", "-m", "fixture", "fixture")
+			t.Logf("ROW retry_after=%s exit=%d requests=%d", seconds, code, requests.Load())
+			if code != 4 || requests.Load() != 1 {
+				t.Errorf("RETRY_AFTER_BUDGET_NOT_HONORED: %s %s", out, stderr)
+			}
+		})
+	}
+}
