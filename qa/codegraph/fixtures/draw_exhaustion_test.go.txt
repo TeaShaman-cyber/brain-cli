@@ -1,0 +1,49 @@
+package cmd
+
+import (
+ "encoding/json"
+ "fmt"
+ "os"
+ "path/filepath"
+ "testing"
+ "time"
+)
+
+// Uses upstream's fake image gateway and real saveImage through runBrain.
+// All writes are confined to disposable directories.
+func TestResearchDrawExhaustedNames(t *testing.T) {
+ srv := fakeDrawGateway(t, 0)
+ setupDrawConfig(t, srv.URL, "gpt-image-x", "openai")
+ cwd, fallback := t.TempDir(), t.TempDir()
+ t.Chdir(cwd)
+ t.Setenv("TMPDIR", fallback)
+ if os.TempDir() != fallback { t.Fatal("fixture requires Unix TMPDIR semantics") }
+ center := time.Now().Truncate(time.Second)
+ for _, dir := range []string{cwd, fallback} {
+  for sec := -10; sec <= 10; sec++ {
+   stamp := center.Add(time.Duration(sec)*time.Second).Format("20060102-150405")
+   for n:=0; n<100; n++ {
+    name := "brain-draw-"+stamp+".png"
+    if n>0 { name=fmt.Sprintf("brain-draw-%s-%d.png",stamp,n+1) }
+    if err:=os.WriteFile(filepath.Join(dir,name),nil,0600); err!=nil { t.Fatal(err) }
+   }
+  }
+ }
+ if time.Since(center)>8*time.Second { t.Fatal("fixture preparation exceeded time window") }
+ code,out,stderr:=runBrain("draw","--json","a test image")
+ if time.Since(center)>10*time.Second { t.Fatal("fixture execution exceeded time window") }
+ var payload drawJSON
+ if err:=json.Unmarshal([]byte(out),&payload);err!=nil { t.Fatalf("JSON: %v; output=%q stderr=%q",err,out,stderr) }
+ // All available filenames were occupied. Any reported success must refer
+ // to an actual newly saved regular image, never an existing directory.
+ if code==0 {
+  info,err:=os.Stat(payload.SavedPath)
+  if err!=nil || !info.Mode().IsRegular() {
+   t.Fatalf("FALSE_SAVE_SUCCESS exit=%d saved_path=%q bytes=%d error=%v stderr=%q",code,payload.SavedPath,payload.Bytes,payload.Error,stderr)
+  }
+  data,err:=os.ReadFile(payload.SavedPath)
+  if err!=nil || string(data)!=string(drawPNG) {
+   t.Fatalf("FALSE_SAVE_SUCCESS exit=%d saved_path=%q image bytes not saved",code,payload.SavedPath)
+  }
+ }
+}

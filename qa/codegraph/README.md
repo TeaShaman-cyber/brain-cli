@@ -222,3 +222,54 @@ indirect calls are to context cancellation functions, not to one another:
 CHA's same-signature candidates explain this overapproximation. No actual
 runtime recursion established. This motivates closure/value-flow refinement
 rather than a bug report. No production changes.
+
+## Whole-graph finite effect fixpoint (#15)
+
+The existing one-command whole_run pipeline now adds effects.py/effects.sql.
+Run it on a clean tooling checkout and clean source checkout; --wolfram
+enables independent Wolfram FixedPoint verification, as for the prior graph
+layers. All state facts have source-callsite witnesses in DuckDB.
+
+Repo Search evidence-mode retrieval of the fixing-the-fixpoint corpus
+(commit 1375dbbb16607aaa3b4ae6fdf831b423d3e62902, catalog
+46520e15ed5e97636f3730c2ac2e95402b100676b6a026fdba4452bf4e29ff9d)
+returned DBSP.Practical.Expressiveness.funcIterStream_add_fixpoint and
+DBSP/Convergence/FPDetector.lean StFP1, plus recursive stabilization
+evidence in DBSP/ZSets/Recursive.lean. These are conceptual references to
+iteration/convergence, not imported or mechanically applied DBSP theorems.
+No external source copied or new dependency.
+
+The finite domain is a powerset of 14 labels, seeded by exact API names
+and opaque/unresolved call boundaries. Worklist union propagates from callee
+to caller, separately for static and CHA candidate graphs. DuckDB checks
+both a join to prior reachability and an independent recursive CTE from
+seeds; Wolfram iterates a synchronous transfer to FixedPoint and compares
+every integer bitmask. Lean EffectFixpoint.lean kernel-proves monotonicity,
+fixedness and leastness for the inductively generated facts, without axioms.
+These are mathematical properties of the abstraction, not a proof of
+runtime effects or of the Python/Go implementation.
+
+14 label vocabulary; 286 distinct direct (function,effect) seeds, 1075
+callsite/label records (not necessarily distinct callsites). Static 566
+facts, 138 worklist updates; possible 599 facts, 164 updates. All three
+computational routes agree. Absence of a label is NOT proof of absence of
+a runtime effect: external calls are opaque or have narrowly annotated
+effects; no full API summaries, alias analysis, path feasibility or temporal
+ordering. Error inspection/construction is not equivalent to error handling.
+No purity claims; unresolved calls remain explicitly labeled even with CHA
+candidates. This is a may-summary layer, not a full abstract interpreter.
+
+Effect candidate query: file metadata + write + rename, joined with CRAP.
+Source inspection of saveImage (CRAP 11.95) revealed exhausted name slots can
+leave lastErr nil, returning an empty path; runDraw converts it to cwd and
+reports success. The separate failing regression in
+fixtures/draw_exhaustion_test.go.txt is not installed in production tests.
+To reproduce, copy it into cmd/research_draw_exhaustion_test.go in a disposable
+checkout of source 75b882f and run:
+```sh
+go test ./cmd -run '^TestDrawOpenAIJSONContract$' -count=1 -v
+go test ./cmd -run '^TestResearchDrawExhaustedNames$' -count=1 -v
+```
+Control passes, regression fails with FALSE_SAVE_SUCCESS exit=0 on the
+unmodified source. Synthetic high-collision case using the existing loopback
+gateway and isolated dirs; no real inference or production changes.

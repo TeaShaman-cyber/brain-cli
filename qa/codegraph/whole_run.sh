@@ -12,3 +12,6 @@ python3 -B "$tool_dir/whole_verify.py" "$out/codegraph.duckdb" "$out/verificatio
 python3 -B "$tool_dir/lean_graph_verify.py" "$out/verification"
 python3 -B "$tool_dir/algorithms.py" "$out/verification" "$out/algorithms" "$@"
 (cd "$out" && duckdb -bail codegraph.duckdb < "$tool_dir/algorithms.sql") | tee "$out/algorithms-report.txt"
+python3 -B "$tool_dir/effects.py" "$out/codegraph.duckdb" "$out/effects" "$@"
+(cd "$out" && duckdb -bail codegraph.duckdb < "$tool_dir/effects.sql") | tee "$out/effects-report.txt"
+(cd "$tool_dir/.." && ~/.elan/bin/lean EffectFixpoint.lean) | tee "$out/effects-lean.txt"

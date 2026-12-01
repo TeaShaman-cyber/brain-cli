@@ -1,0 +1,6 @@
+=== RUN   TestResearchDrawExhaustedNames
+    research_draw_exhaustion_test.go:42: FALSE_SAVE_SUCCESS exit=0 saved_path="/tmp/TestResearchDrawExhaustedNames2370333321/002" bytes=70 error=<nil> stderr="brain: draw · gpt-image-x · openai images · http://127.0.0.1:45773/v1/images/generations\nbrain: 当前目录不可写，改存 /tmp/TestResearchDrawExhaustedNames2370333321/003\nbrain: 已保存 /tmp/TestResearchDrawExhaustedNames2370333321/002（70B, image/png, 0ms）\n"
+--- FAIL: TestResearchDrawExhaustedNames (0.17s)
+FAIL
+FAIL	github.com/icheer/brain-cli/cmd	0.172s
+FAIL
