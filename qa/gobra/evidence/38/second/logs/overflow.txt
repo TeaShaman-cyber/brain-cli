@@ -1,0 +1,6 @@
+Gobra 0.1.0-SNAPSHOT (<revision>@<branch>)
+(c) Copyright ETH Zurich 2012 - 2026
+18:10:05.064 [main] INFO viper.gobra.Gobra - Verifying package .. - badoverflow [18:10:05]
+18:10:09.256 [ForkJoinPool-3-worker-1] ERROR viper.gobra.reporting.FileWriterReporter - Error at: </input/overflow.gobra:5:12> Expression may cause integer overflow. 
+Expression x + 1 might cause integer overflow.
+18:10:09.268 [thread-1] ERROR viper.gobra.Gobra - Gobra found 1 error.

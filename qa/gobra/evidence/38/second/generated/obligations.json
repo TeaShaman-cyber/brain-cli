@@ -1,0 +1,2610 @@
+[
+  {
+    "name": "c000_base_00",
+    "kind": "base",
+    "certificate": 0,
+    "function": "(*github.com/icheer/brain-cli/internal/app.AskEngine).Ask",
+    "value": "i:1:2",
+    "part": 0
+  },
+  {
+    "name": "c000_latch_00",
+    "kind": "latch",
+    "certificate": 0,
+    "function": "(*github.com/icheer/brain-cli/internal/app.AskEngine).Ask",
+    "value": "i:1:2",
+    "part": 0
+  },
+  {
+    "name": "c000_latch_01",
+    "kind": "latch",
+    "certificate": 0,
+    "function": "(*github.com/icheer/brain-cli/internal/app.AskEngine).Ask",
+    "value": "i:1:2",
+    "part": 1
+  },
+  {
+    "name": "c000_target_00",
+    "kind": "target",
+    "certificate": 0,
+    "function": "(*github.com/icheer/brain-cli/internal/app.AskEngine).Ask",
+    "value": "i:1:2",
+    "part": 0
+  },
+  {
+    "name": "c001_base_00",
+    "kind": "base",
+    "certificate": 1,
+    "function": "(*github.com/icheer/brain-cli/internal/app.AskEngine).Ask",
+    "value": "i:20:0",
+    "part": 0
+  },
+  {
+    "name": "c001_latch_00",
+    "kind": "latch",
+    "certificate": 1,
+    "function": "(*github.com/icheer/brain-cli/internal/app.AskEngine).Ask",
+    "value": "i:20:0",
+    "part": 0
+  },
+  {
+    "name": "c001_target_00",
+    "kind": "target",
+    "certificate": 1,
+    "function": "(*github.com/icheer/brain-cli/internal/app.AskEngine).Ask",
+    "value": "i:20:0",
+    "part": 0
+  },
+  {
+    "name": "c002_base_00",
+    "kind": "base",
+    "certificate": 2,
+    "function": "(*github.com/icheer/brain-cli/internal/app.AskEngine).backoff",
+    "value": "i:2:1",
+    "part": 0
+  },
+  {
+    "name": "c002_latch_00",
+    "kind": "latch",
+    "certificate": 2,
+    "function": "(*github.com/icheer/brain-cli/internal/app.AskEngine).backoff",
+    "value": "i:2:1",
+    "part": 0
+  },
+  {
+    "name": "c002_target_00",
+    "kind": "target",
+    "certificate": 2,
+    "function": "(*github.com/icheer/brain-cli/internal/app.AskEngine).backoff",
+    "value": "i:2:1",
+    "part": 0
+  },
+  {
+    "name": "c003_base_00",
+    "kind": "base",
+    "certificate": 3,
+    "function": "(*github.com/icheer/brain-cli/internal/decide.Client).Do",
+    "value": "i:19:0",
+    "part": 0
+  },
+  {
+    "name": "c003_latch_00",
+    "kind": "latch",
+    "certificate": 3,
+    "function": "(*github.com/icheer/brain-cli/internal/decide.Client).Do",
+    "value": "i:19:0",
+    "part": 0
+  },
+  {
+    "name": "c003_target_00",
+    "kind": "target",
+    "certificate": 3,
+    "function": "(*github.com/icheer/brain-cli/internal/decide.Client).Do",
+    "value": "i:19:0",
+    "part": 0
+  },
+  {
+    "name": "c004_base_00",
+    "kind": "base",
+    "certificate": 4,
+    "function": "(*github.com/icheer/brain-cli/internal/decide.QuestionBuilder).AddJSON",
+    "value": "i:3:1",
+    "part": 0
+  },
+  {
+    "name": "c004_latch_00",
+    "kind": "latch",
+    "certificate": 4,
+    "function": "(*github.com/icheer/brain-cli/internal/decide.QuestionBuilder).AddJSON",
+    "value": "i:3:1",
+    "part": 0
+  },
+  {
+    "name": "c004_target_00",
+    "kind": "target",
+    "certificate": 4,
+    "function": "(*github.com/icheer/brain-cli/internal/decide.QuestionBuilder).AddJSON",
+    "value": "i:3:1",
+    "part": 0
+  },
+  {
+    "name": "c005_base_00",
+    "kind": "base",
+    "certificate": 5,
+    "function": "(*github.com/icheer/brain-cli/internal/decide.QuestionBuilder).Raw",
+    "value": "i:3:1",
+    "part": 0
+  },
+  {
+    "name": "c005_latch_00",
+    "kind": "latch",
+    "certificate": 5,
+    "function": "(*github.com/icheer/brain-cli/internal/decide.QuestionBuilder).Raw",
+    "value": "i:3:1",
+    "part": 0
+  },
+  {
+    "name": "c005_target_00",
+    "kind": "target",
+    "certificate": 5,
+    "function": "(*github.com/icheer/brain-cli/internal/decide.QuestionBuilder).Raw",
+    "value": "i:3:1",
+    "part": 0
+  },
+  {
+    "name": "c006_base_00",
+    "kind": "base",
+    "certificate": 6,
+    "function": "(*github.com/icheer/brain-cli/internal/draw.Client).gemini",
+    "value": "i:1:2",
+    "part": 0
+  },
+  {
+    "name": "c006_latch_00",
+    "kind": "latch",
+    "certificate": 6,
+    "function": "(*github.com/icheer/brain-cli/internal/draw.Client).gemini",
+    "value": "i:1:2",
+    "part": 0
+  },
+  {
+    "name": "c006_target_00",
+    "kind": "target",
+    "certificate": 6,
+    "function": "(*github.com/icheer/brain-cli/internal/draw.Client).gemini",
+    "value": "i:1:2",
+    "part": 0
+  },
+  {
+    "name": "c007_base_00",
+    "kind": "base",
+    "certificate": 7,
+    "function": "(*github.com/icheer/brain-cli/internal/draw.Client).gemini",
+    "value": "i:21:1",
+    "part": 0
+  },
+  {
+    "name": "c007_latch_00",
+    "kind": "latch",
+    "certificate": 7,
+    "function": "(*github.com/icheer/brain-cli/internal/draw.Client).gemini",
+    "value": "i:21:1",
+    "part": 0
+  },
+  {
+    "name": "c007_latch_01",
+    "kind": "latch",
+    "certificate": 7,
+    "function": "(*github.com/icheer/brain-cli/internal/draw.Client).gemini",
+    "value": "i:21:1",
+    "part": 1
+  },
+  {
+    "name": "c007_target_00",
+    "kind": "target",
+    "certificate": 7,
+    "function": "(*github.com/icheer/brain-cli/internal/draw.Client).gemini",
+    "value": "i:21:1",
+    "part": 0
+  },
+  {
+    "name": "c008_base_00",
+    "kind": "base",
+    "certificate": 8,
+    "function": "(*github.com/icheer/brain-cli/internal/draw.Client).gemini",
+    "value": "i:24:1",
+    "part": 0
+  },
+  {
+    "name": "c008_latch_00",
+    "kind": "latch",
+    "certificate": 8,
+    "function": "(*github.com/icheer/brain-cli/internal/draw.Client).gemini",
+    "value": "i:24:1",
+    "part": 0
+  },
+  {
+    "name": "c008_latch_01",
+    "kind": "latch",
+    "certificate": 8,
+    "function": "(*github.com/icheer/brain-cli/internal/draw.Client).gemini",
+    "value": "i:24:1",
+    "part": 1
+  },
+  {
+    "name": "c008_latch_02",
+    "kind": "latch",
+    "certificate": 8,
+    "function": "(*github.com/icheer/brain-cli/internal/draw.Client).gemini",
+    "value": "i:24:1",
+    "part": 2
+  },
+  {
+    "name": "c008_latch_03",
+    "kind": "latch",
+    "certificate": 8,
+    "function": "(*github.com/icheer/brain-cli/internal/draw.Client).gemini",
+    "value": "i:24:1",
+    "part": 3
+  },
+  {
+    "name": "c008_latch_04",
+    "kind": "latch",
+    "certificate": 8,
+    "function": "(*github.com/icheer/brain-cli/internal/draw.Client).gemini",
+    "value": "i:24:1",
+    "part": 4
+  },
+  {
+    "name": "c008_latch_05",
+    "kind": "latch",
+    "certificate": 8,
+    "function": "(*github.com/icheer/brain-cli/internal/draw.Client).gemini",
+    "value": "i:24:1",
+    "part": 5
+  },
+  {
+    "name": "c008_target_00",
+    "kind": "target",
+    "certificate": 8,
+    "function": "(*github.com/icheer/brain-cli/internal/draw.Client).gemini",
+    "value": "i:24:1",
+    "part": 0
+  },
+  {
+    "name": "c009_base_00",
+    "kind": "base",
+    "certificate": 9,
+    "function": "(*github.com/icheer/brain-cli/internal/draw.Client).openai",
+    "value": "i:11:1",
+    "part": 0
+  },
+  {
+    "name": "c009_latch_00",
+    "kind": "latch",
+    "certificate": 9,
+    "function": "(*github.com/icheer/brain-cli/internal/draw.Client).openai",
+    "value": "i:11:1",
+    "part": 0
+  },
+  {
+    "name": "c009_latch_01",
+    "kind": "latch",
+    "certificate": 9,
+    "function": "(*github.com/icheer/brain-cli/internal/draw.Client).openai",
+    "value": "i:11:1",
+    "part": 1
+  },
+  {
+    "name": "c009_latch_02",
+    "kind": "latch",
+    "certificate": 9,
+    "function": "(*github.com/icheer/brain-cli/internal/draw.Client).openai",
+    "value": "i:11:1",
+    "part": 2
+  },
+  {
+    "name": "c009_target_00",
+    "kind": "target",
+    "certificate": 9,
+    "function": "(*github.com/icheer/brain-cli/internal/draw.Client).openai",
+    "value": "i:11:1",
+    "part": 0
+  },
+  {
+    "name": "c010_base_00",
+    "kind": "base",
+    "certificate": 10,
+    "function": "(*github.com/icheer/brain-cli/internal/draw.Client).openai",
+    "value": "i:17:1",
+    "part": 0
+  },
+  {
+    "name": "c010_latch_00",
+    "kind": "latch",
+    "certificate": 10,
+    "function": "(*github.com/icheer/brain-cli/internal/draw.Client).openai",
+    "value": "i:17:1",
+    "part": 0
+  },
+  {
+    "name": "c010_target_00",
+    "kind": "target",
+    "certificate": 10,
+    "function": "(*github.com/icheer/brain-cli/internal/draw.Client).openai",
+    "value": "i:17:1",
+    "part": 0
+  },
+  {
+    "name": "c011_base_00",
+    "kind": "base",
+    "certificate": 11,
+    "function": "(*github.com/icheer/brain-cli/internal/draw.Client).openai",
+    "value": "i:36:1",
+    "part": 0
+  },
+  {
+    "name": "c011_latch_00",
+    "kind": "latch",
+    "certificate": 11,
+    "function": "(*github.com/icheer/brain-cli/internal/draw.Client).openai",
+    "value": "i:36:1",
+    "part": 0
+  },
+  {
+    "name": "c011_latch_01",
+    "kind": "latch",
+    "certificate": 11,
+    "function": "(*github.com/icheer/brain-cli/internal/draw.Client).openai",
+    "value": "i:36:1",
+    "part": 1
+  },
+  {
+    "name": "c011_latch_02",
+    "kind": "latch",
+    "certificate": 11,
+    "function": "(*github.com/icheer/brain-cli/internal/draw.Client).openai",
+    "value": "i:36:1",
+    "part": 2
+  },
+  {
+    "name": "c011_latch_03",
+    "kind": "latch",
+    "certificate": 11,
+    "function": "(*github.com/icheer/brain-cli/internal/draw.Client).openai",
+    "value": "i:36:1",
+    "part": 3
+  },
+  {
+    "name": "c011_latch_04",
+    "kind": "latch",
+    "certificate": 11,
+    "function": "(*github.com/icheer/brain-cli/internal/draw.Client).openai",
+    "value": "i:36:1",
+    "part": 4
+  },
+  {
+    "name": "c011_target_00",
+    "kind": "target",
+    "certificate": 11,
+    "function": "(*github.com/icheer/brain-cli/internal/draw.Client).openai",
+    "value": "i:36:1",
+    "part": 0
+  },
+  {
+    "name": "c012_base_00",
+    "kind": "base",
+    "certificate": 12,
+    "function": "(*github.com/icheer/brain-cli/internal/gateway.Client).ListModels",
+    "value": "i:3:2",
+    "part": 0
+  },
+  {
+    "name": "c012_latch_00",
+    "kind": "latch",
+    "certificate": 12,
+    "function": "(*github.com/icheer/brain-cli/internal/gateway.Client).ListModels",
+    "value": "i:3:2",
+    "part": 0
+  },
+  {
+    "name": "c012_target_00",
+    "kind": "target",
+    "certificate": 12,
+    "function": "(*github.com/icheer/brain-cli/internal/gateway.Client).ListModels",
+    "value": "i:3:2",
+    "part": 0
+  },
+  {
+    "name": "c013_base_00",
+    "kind": "base",
+    "certificate": 13,
+    "function": "github.com/icheer/brain-cli/cmd.assembleMessages",
+    "value": "i:8:2",
+    "part": 0
+  },
+  {
+    "name": "c013_latch_00",
+    "kind": "latch",
+    "certificate": 13,
+    "function": "github.com/icheer/brain-cli/cmd.assembleMessages",
+    "value": "i:8:2",
+    "part": 0
+  },
+  {
+    "name": "c013_target_00",
+    "kind": "target",
+    "certificate": 13,
+    "function": "github.com/icheer/brain-cli/cmd.assembleMessages",
+    "value": "i:8:2",
+    "part": 0
+  },
+  {
+    "name": "c014_base_00",
+    "kind": "base",
+    "certificate": 14,
+    "function": "github.com/icheer/brain-cli/cmd.cmpVersion",
+    "value": "i:6:1",
+    "part": 0
+  },
+  {
+    "name": "c014_latch_00",
+    "kind": "latch",
+    "certificate": 14,
+    "function": "github.com/icheer/brain-cli/cmd.cmpVersion",
+    "value": "i:6:1",
+    "part": 0
+  },
+  {
+    "name": "c014_target_00",
+    "kind": "target",
+    "certificate": 14,
+    "function": "github.com/icheer/brain-cli/cmd.cmpVersion",
+    "value": "i:6:1",
+    "part": 0
+  },
+  {
+    "name": "c015_base_00",
+    "kind": "base",
+    "certificate": 15,
+    "function": "github.com/icheer/brain-cli/cmd.cmpVersion$1",
+    "value": "i:1:2",
+    "part": 0
+  },
+  {
+    "name": "c015_latch_00",
+    "kind": "latch",
+    "certificate": 15,
+    "function": "github.com/icheer/brain-cli/cmd.cmpVersion$1",
+    "value": "i:1:2",
+    "part": 0
+  },
+  {
+    "name": "c015_target_00",
+    "kind": "target",
+    "certificate": 15,
+    "function": "github.com/icheer/brain-cli/cmd.cmpVersion$1",
+    "value": "i:1:2",
+    "part": 0
+  },
+  {
+    "name": "c016_base_00",
+    "kind": "base",
+    "certificate": 16,
+    "function": "github.com/icheer/brain-cli/cmd.compareWorstCode",
+    "value": "i:1:2",
+    "part": 0
+  },
+  {
+    "name": "c016_latch_00",
+    "kind": "latch",
+    "certificate": 16,
+    "function": "github.com/icheer/brain-cli/cmd.compareWorstCode",
+    "value": "i:1:2",
+    "part": 0
+  },
+  {
+    "name": "c016_latch_01",
+    "kind": "latch",
+    "certificate": 16,
+    "function": "github.com/icheer/brain-cli/cmd.compareWorstCode",
+    "value": "i:1:2",
+    "part": 1
+  },
+  {
+    "name": "c016_target_00",
+    "kind": "target",
+    "certificate": 16,
+    "function": "github.com/icheer/brain-cli/cmd.compareWorstCode",
+    "value": "i:1:2",
+    "part": 0
+  },
+  {
+    "name": "c017_base_00",
+    "kind": "base",
+    "certificate": 17,
+    "function": "github.com/icheer/brain-cli/cmd.councilTranscriptPart",
+    "value": "i:3:1",
+    "part": 0
+  },
+  {
+    "name": "c017_latch_00",
+    "kind": "latch",
+    "certificate": 17,
+    "function": "github.com/icheer/brain-cli/cmd.councilTranscriptPart",
+    "value": "i:3:1",
+    "part": 0
+  },
+  {
+    "name": "c017_latch_01",
+    "kind": "latch",
+    "certificate": 17,
+    "function": "github.com/icheer/brain-cli/cmd.councilTranscriptPart",
+    "value": "i:3:1",
+    "part": 1
+  },
+  {
+    "name": "c017_target_00",
+    "kind": "target",
+    "certificate": 17,
+    "function": "github.com/icheer/brain-cli/cmd.councilTranscriptPart",
+    "value": "i:3:1",
+    "part": 0
+  },
+  {
+    "name": "c018_base_00",
+    "kind": "base",
+    "certificate": 18,
+    "function": "github.com/icheer/brain-cli/cmd.fetchLatestTag",
+    "value": "i:3:1",
+    "part": 0
+  },
+  {
+    "name": "c018_latch_00",
+    "kind": "latch",
+    "certificate": 18,
+    "function": "github.com/icheer/brain-cli/cmd.fetchLatestTag",
+    "value": "i:3:1",
+    "part": 0
+  },
+  {
+    "name": "c018_target_00",
+    "kind": "target",
+    "certificate": 18,
+    "function": "github.com/icheer/brain-cli/cmd.fetchLatestTag",
+    "value": "i:3:1",
+    "part": 0
+  },
+  {
+    "name": "c019_base_00",
+    "kind": "base",
+    "certificate": 19,
+    "function": "github.com/icheer/brain-cli/cmd.findSkillDir",
+    "value": "i:15:1",
+    "part": 0
+  },
+  {
+    "name": "c019_latch_00",
+    "kind": "latch",
+    "certificate": 19,
+    "function": "github.com/icheer/brain-cli/cmd.findSkillDir",
+    "value": "i:15:1",
+    "part": 0
+  },
+  {
+    "name": "c019_target_00",
+    "kind": "target",
+    "certificate": 19,
+    "function": "github.com/icheer/brain-cli/cmd.findSkillDir",
+    "value": "i:15:1",
+    "part": 0
+  },
+  {
+    "name": "c020_base_00",
+    "kind": "base",
+    "certificate": 20,
+    "function": "github.com/icheer/brain-cli/cmd.findSkillDir",
+    "value": "i:12:1",
+    "part": 0
+  },
+  {
+    "name": "c020_latch_00",
+    "kind": "latch",
+    "certificate": 20,
+    "function": "github.com/icheer/brain-cli/cmd.findSkillDir",
+    "value": "i:12:1",
+    "part": 0
+  },
+  {
+    "name": "c020_target_00",
+    "kind": "target",
+    "certificate": 20,
+    "function": "github.com/icheer/brain-cli/cmd.findSkillDir",
+    "value": "i:12:1",
+    "part": 0
+  },
+  {
+    "name": "c021_base_00",
+    "kind": "base",
+    "certificate": 21,
+    "function": "github.com/icheer/brain-cli/cmd.firstNonEmpty",
+    "value": "i:1:1",
+    "part": 0
+  },
+  {
+    "name": "c021_latch_00",
+    "kind": "latch",
+    "certificate": 21,
+    "function": "github.com/icheer/brain-cli/cmd.firstNonEmpty",
+    "value": "i:1:1",
+    "part": 0
+  },
+  {
+    "name": "c021_target_00",
+    "kind": "target",
+    "certificate": 21,
+    "function": "github.com/icheer/brain-cli/cmd.firstNonEmpty",
+    "value": "i:1:1",
+    "part": 0
+  },
+  {
+    "name": "c022_base_00",
+    "kind": "base",
+    "certificate": 22,
+    "function": "github.com/icheer/brain-cli/cmd.hasAliasAssignmentKey",
+    "value": "i:1:1",
+    "part": 0
+  },
+  {
+    "name": "c022_latch_00",
+    "kind": "latch",
+    "certificate": 22,
+    "function": "github.com/icheer/brain-cli/cmd.hasAliasAssignmentKey",
+    "value": "i:1:1",
+    "part": 0
+  },
+  {
+    "name": "c022_target_00",
+    "kind": "target",
+    "certificate": 22,
+    "function": "github.com/icheer/brain-cli/cmd.hasAliasAssignmentKey",
+    "value": "i:1:1",
+    "part": 0
+  },
+  {
+    "name": "c023_base_00",
+    "kind": "base",
+    "certificate": 23,
+    "function": "github.com/icheer/brain-cli/cmd.initAliases",
+    "value": "i:4:1",
+    "part": 0
+  },
+  {
+    "name": "c023_latch_00",
+    "kind": "latch",
+    "certificate": 23,
+    "function": "github.com/icheer/brain-cli/cmd.initAliases",
+    "value": "i:4:1",
+    "part": 0
+  },
+  {
+    "name": "c023_target_00",
+    "kind": "target",
+    "certificate": 23,
+    "function": "github.com/icheer/brain-cli/cmd.initAliases",
+    "value": "i:4:1",
+    "part": 0
+  },
+  {
+    "name": "c024_base_00",
+    "kind": "base",
+    "certificate": 24,
+    "function": "github.com/icheer/brain-cli/cmd.initAliases",
+    "value": "i:8:1",
+    "part": 0
+  },
+  {
+    "name": "c024_latch_00",
+    "kind": "latch",
+    "certificate": 24,
+    "function": "github.com/icheer/brain-cli/cmd.initAliases",
+    "value": "i:8:1",
+    "part": 0
+  },
+  {
+    "name": "c024_latch_01",
+    "kind": "latch",
+    "certificate": 24,
+    "function": "github.com/icheer/brain-cli/cmd.initAliases",
+    "value": "i:8:1",
+    "part": 1
+  },
+  {
+    "name": "c024_target_00",
+    "kind": "target",
+    "certificate": 24,
+    "function": "github.com/icheer/brain-cli/cmd.initAliases",
+    "value": "i:8:1",
+    "part": 0
+  },
+  {
+    "name": "c025_base_00",
+    "kind": "base",
+    "certificate": 25,
+    "function": "github.com/icheer/brain-cli/cmd.newConfigCmd$4",
+    "value": "i:3:1",
+    "part": 0
+  },
+  {
+    "name": "c025_latch_00",
+    "kind": "latch",
+    "certificate": 25,
+    "function": "github.com/icheer/brain-cli/cmd.newConfigCmd$4",
+    "value": "i:3:1",
+    "part": 0
+  },
+  {
+    "name": "c025_target_00",
+    "kind": "target",
+    "certificate": 25,
+    "function": "github.com/icheer/brain-cli/cmd.newConfigCmd$4",
+    "value": "i:3:1",
+    "part": 0
+  },
+  {
+    "name": "c026_base_00",
+    "kind": "base",
+    "certificate": 26,
+    "function": "github.com/icheer/brain-cli/cmd.parseExtrasJSON",
+    "value": "i:1:1",
+    "part": 0
+  },
+  {
+    "name": "c026_latch_00",
+    "kind": "latch",
+    "certificate": 26,
+    "function": "github.com/icheer/brain-cli/cmd.parseExtrasJSON",
+    "value": "i:1:1",
+    "part": 0
+  },
+  {
+    "name": "c026_target_00",
+    "kind": "target",
+    "certificate": 26,
+    "function": "github.com/icheer/brain-cli/cmd.parseExtrasJSON",
+    "value": "i:1:1",
+    "part": 0
+  },
+  {
+    "name": "c027_base_00",
+    "kind": "base",
+    "certificate": 27,
+    "function": "github.com/icheer/brain-cli/cmd.pickModels",
+    "value": "i:1:2",
+    "part": 0
+  },
+  {
+    "name": "c027_latch_00",
+    "kind": "latch",
+    "certificate": 27,
+    "function": "github.com/icheer/brain-cli/cmd.pickModels",
+    "value": "i:1:2",
+    "part": 0
+  },
+  {
+    "name": "c027_latch_01",
+    "kind": "latch",
+    "certificate": 27,
+    "function": "github.com/icheer/brain-cli/cmd.pickModels",
+    "value": "i:1:2",
+    "part": 1
+  },
+  {
+    "name": "c027_latch_02",
+    "kind": "latch",
+    "certificate": 27,
+    "function": "github.com/icheer/brain-cli/cmd.pickModels",
+    "value": "i:1:2",
+    "part": 2
+  },
+  {
+    "name": "c027_target_00",
+    "kind": "target",
+    "certificate": 27,
+    "function": "github.com/icheer/brain-cli/cmd.pickModels",
+    "value": "i:1:2",
+    "part": 0
+  },
+  {
+    "name": "c028_base_00",
+    "kind": "base",
+    "certificate": 28,
+    "function": "github.com/icheer/brain-cli/cmd.probeChain",
+    "value": "i:5:2",
+    "part": 0
+  },
+  {
+    "name": "c028_latch_00",
+    "kind": "latch",
+    "certificate": 28,
+    "function": "github.com/icheer/brain-cli/cmd.probeChain",
+    "value": "i:5:2",
+    "part": 0
+  },
+  {
+    "name": "c028_target_00",
+    "kind": "target",
+    "certificate": 28,
+    "function": "github.com/icheer/brain-cli/cmd.probeChain",
+    "value": "i:5:2",
+    "part": 0
+  },
+  {
+    "name": "c029_base_00",
+    "kind": "base",
+    "certificate": 29,
+    "function": "github.com/icheer/brain-cli/cmd.redactMessages",
+    "value": "i:1:1",
+    "part": 0
+  },
+  {
+    "name": "c029_latch_00",
+    "kind": "latch",
+    "certificate": 29,
+    "function": "github.com/icheer/brain-cli/cmd.redactMessages",
+    "value": "i:1:1",
+    "part": 0
+  },
+  {
+    "name": "c029_latch_01",
+    "kind": "latch",
+    "certificate": 29,
+    "function": "github.com/icheer/brain-cli/cmd.redactMessages",
+    "value": "i:1:1",
+    "part": 1
+  },
+  {
+    "name": "c029_target_00",
+    "kind": "target",
+    "certificate": 29,
+    "function": "github.com/icheer/brain-cli/cmd.redactMessages",
+    "value": "i:1:1",
+    "part": 0
+  },
+  {
+    "name": "c030_base_00",
+    "kind": "base",
+    "certificate": 30,
+    "function": "github.com/icheer/brain-cli/cmd.redactMessages",
+    "value": "i:5:1",
+    "part": 0
+  },
+  {
+    "name": "c030_latch_00",
+    "kind": "latch",
+    "certificate": 30,
+    "function": "github.com/icheer/brain-cli/cmd.redactMessages",
+    "value": "i:5:1",
+    "part": 0
+  },
+  {
+    "name": "c030_latch_01",
+    "kind": "latch",
+    "certificate": 30,
+    "function": "github.com/icheer/brain-cli/cmd.redactMessages",
+    "value": "i:5:1",
+    "part": 1
+  },
+  {
+    "name": "c030_latch_02",
+    "kind": "latch",
+    "certificate": 30,
+    "function": "github.com/icheer/brain-cli/cmd.redactMessages",
+    "value": "i:5:1",
+    "part": 2
+  },
+  {
+    "name": "c030_latch_03",
+    "kind": "latch",
+    "certificate": 30,
+    "function": "github.com/icheer/brain-cli/cmd.redactMessages",
+    "value": "i:5:1",
+    "part": 3
+  },
+  {
+    "name": "c030_target_00",
+    "kind": "target",
+    "certificate": 30,
+    "function": "github.com/icheer/brain-cli/cmd.redactMessages",
+    "value": "i:5:1",
+    "part": 0
+  },
+  {
+    "name": "c031_base_00",
+    "kind": "base",
+    "certificate": 31,
+    "function": "github.com/icheer/brain-cli/cmd.refSummaries",
+    "value": "i:1:2",
+    "part": 0
+  },
+  {
+    "name": "c031_latch_00",
+    "kind": "latch",
+    "certificate": 31,
+    "function": "github.com/icheer/brain-cli/cmd.refSummaries",
+    "value": "i:1:2",
+    "part": 0
+  },
+  {
+    "name": "c031_target_00",
+    "kind": "target",
+    "certificate": 31,
+    "function": "github.com/icheer/brain-cli/cmd.refSummaries",
+    "value": "i:1:2",
+    "part": 0
+  },
+  {
+    "name": "c032_base_00",
+    "kind": "base",
+    "certificate": 32,
+    "function": "github.com/icheer/brain-cli/cmd.runAsk",
+    "value": "i:20:1",
+    "part": 0
+  },
+  {
+    "name": "c032_latch_00",
+    "kind": "latch",
+    "certificate": 32,
+    "function": "github.com/icheer/brain-cli/cmd.runAsk",
+    "value": "i:20:1",
+    "part": 0
+  },
+  {
+    "name": "c032_target_00",
+    "kind": "target",
+    "certificate": 32,
+    "function": "github.com/icheer/brain-cli/cmd.runAsk",
+    "value": "i:20:1",
+    "part": 0
+  },
+  {
+    "name": "c033_base_00",
+    "kind": "base",
+    "certificate": 33,
+    "function": "github.com/icheer/brain-cli/cmd.runCompare",
+    "value": "i:14:1",
+    "part": 0
+  },
+  {
+    "name": "c033_latch_00",
+    "kind": "latch",
+    "certificate": 33,
+    "function": "github.com/icheer/brain-cli/cmd.runCompare",
+    "value": "i:14:1",
+    "part": 0
+  },
+  {
+    "name": "c033_target_00",
+    "kind": "target",
+    "certificate": 33,
+    "function": "github.com/icheer/brain-cli/cmd.runCompare",
+    "value": "i:14:1",
+    "part": 0
+  },
+  {
+    "name": "c034_base_00",
+    "kind": "base",
+    "certificate": 34,
+    "function": "github.com/icheer/brain-cli/cmd.runCompare",
+    "value": "i:41:2",
+    "part": 0
+  },
+  {
+    "name": "c034_latch_00",
+    "kind": "latch",
+    "certificate": 34,
+    "function": "github.com/icheer/brain-cli/cmd.runCompare",
+    "value": "i:41:2",
+    "part": 0
+  },
+  {
+    "name": "c034_target_00",
+    "kind": "target",
+    "certificate": 34,
+    "function": "github.com/icheer/brain-cli/cmd.runCompare",
+    "value": "i:41:2",
+    "part": 0
+  },
+  {
+    "name": "c035_base_00",
+    "kind": "base",
+    "certificate": 35,
+    "function": "github.com/icheer/brain-cli/cmd.runCompare",
+    "value": "i:51:1",
+    "part": 0
+  },
+  {
+    "name": "c035_latch_00",
+    "kind": "latch",
+    "certificate": 35,
+    "function": "github.com/icheer/brain-cli/cmd.runCompare",
+    "value": "i:51:1",
+    "part": 0
+  },
+  {
+    "name": "c035_target_00",
+    "kind": "target",
+    "certificate": 35,
+    "function": "github.com/icheer/brain-cli/cmd.runCompare",
+    "value": "i:51:1",
+    "part": 0
+  },
+  {
+    "name": "c036_base_00",
+    "kind": "base",
+    "certificate": 36,
+    "function": "github.com/icheer/brain-cli/cmd.runCompare",
+    "value": "i:54:2",
+    "part": 0
+  },
+  {
+    "name": "c036_latch_00",
+    "kind": "latch",
+    "certificate": 36,
+    "function": "github.com/icheer/brain-cli/cmd.runCompare",
+    "value": "i:54:2",
+    "part": 0
+  },
+  {
+    "name": "c036_latch_01",
+    "kind": "latch",
+    "certificate": 36,
+    "function": "github.com/icheer/brain-cli/cmd.runCompare",
+    "value": "i:54:2",
+    "part": 1
+  },
+  {
+    "name": "c036_target_00",
+    "kind": "target",
+    "certificate": 36,
+    "function": "github.com/icheer/brain-cli/cmd.runCompare",
+    "value": "i:54:2",
+    "part": 0
+  },
+  {
+    "name": "c037_base_00",
+    "kind": "base",
+    "certificate": 37,
+    "function": "github.com/icheer/brain-cli/cmd.runCompare",
+    "value": "i:72:1",
+    "part": 0
+  },
+  {
+    "name": "c037_latch_00",
+    "kind": "latch",
+    "certificate": 37,
+    "function": "github.com/icheer/brain-cli/cmd.runCompare",
+    "value": "i:72:1",
+    "part": 0
+  },
+  {
+    "name": "c037_latch_01",
+    "kind": "latch",
+    "certificate": 37,
+    "function": "github.com/icheer/brain-cli/cmd.runCompare",
+    "value": "i:72:1",
+    "part": 1
+  },
+  {
+    "name": "c037_target_00",
+    "kind": "target",
+    "certificate": 37,
+    "function": "github.com/icheer/brain-cli/cmd.runCompare",
+    "value": "i:72:1",
+    "part": 0
+  },
+  {
+    "name": "c038_base_00",
+    "kind": "base",
+    "certificate": 38,
+    "function": "github.com/icheer/brain-cli/cmd.runCompare",
+    "value": "i:79:2",
+    "part": 0
+  },
+  {
+    "name": "c038_latch_00",
+    "kind": "latch",
+    "certificate": 38,
+    "function": "github.com/icheer/brain-cli/cmd.runCompare",
+    "value": "i:79:2",
+    "part": 0
+  },
+  {
+    "name": "c038_latch_01",
+    "kind": "latch",
+    "certificate": 38,
+    "function": "github.com/icheer/brain-cli/cmd.runCompare",
+    "value": "i:79:2",
+    "part": 1
+  },
+  {
+    "name": "c038_latch_02",
+    "kind": "latch",
+    "certificate": 38,
+    "function": "github.com/icheer/brain-cli/cmd.runCompare",
+    "value": "i:79:2",
+    "part": 2
+  },
+  {
+    "name": "c038_target_00",
+    "kind": "target",
+    "certificate": 38,
+    "function": "github.com/icheer/brain-cli/cmd.runCompare",
+    "value": "i:79:2",
+    "part": 0
+  },
+  {
+    "name": "c039_base_00",
+    "kind": "base",
+    "certificate": 39,
+    "function": "github.com/icheer/brain-cli/cmd.runCompare",
+    "value": "i:85:2",
+    "part": 0
+  },
+  {
+    "name": "c039_latch_00",
+    "kind": "latch",
+    "certificate": 39,
+    "function": "github.com/icheer/brain-cli/cmd.runCompare",
+    "value": "i:85:2",
+    "part": 0
+  },
+  {
+    "name": "c039_latch_01",
+    "kind": "latch",
+    "certificate": 39,
+    "function": "github.com/icheer/brain-cli/cmd.runCompare",
+    "value": "i:85:2",
+    "part": 1
+  },
+  {
+    "name": "c039_target_00",
+    "kind": "target",
+    "certificate": 39,
+    "function": "github.com/icheer/brain-cli/cmd.runCompare",
+    "value": "i:85:2",
+    "part": 0
+  },
+  {
+    "name": "c040_base_00",
+    "kind": "base",
+    "certificate": 40,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:100:2",
+    "part": 0
+  },
+  {
+    "name": "c040_latch_00",
+    "kind": "latch",
+    "certificate": 40,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:100:2",
+    "part": 0
+  },
+  {
+    "name": "c040_latch_01",
+    "kind": "latch",
+    "certificate": 40,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:100:2",
+    "part": 1
+  },
+  {
+    "name": "c040_target_00",
+    "kind": "target",
+    "certificate": 40,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:100:2",
+    "part": 0
+  },
+  {
+    "name": "c041_base_00",
+    "kind": "base",
+    "certificate": 41,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:105:2",
+    "part": 0
+  },
+  {
+    "name": "c041_latch_00",
+    "kind": "latch",
+    "certificate": 41,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:105:2",
+    "part": 0
+  },
+  {
+    "name": "c041_latch_01",
+    "kind": "latch",
+    "certificate": 41,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:105:2",
+    "part": 1
+  },
+  {
+    "name": "c041_latch_02",
+    "kind": "latch",
+    "certificate": 41,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:105:2",
+    "part": 2
+  },
+  {
+    "name": "c041_target_00",
+    "kind": "target",
+    "certificate": 41,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:105:2",
+    "part": 0
+  },
+  {
+    "name": "c042_base_00",
+    "kind": "base",
+    "certificate": 42,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:110:1",
+    "part": 0
+  },
+  {
+    "name": "c042_latch_00",
+    "kind": "latch",
+    "certificate": 42,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:110:1",
+    "part": 0
+  },
+  {
+    "name": "c042_latch_01",
+    "kind": "latch",
+    "certificate": 42,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:110:1",
+    "part": 1
+  },
+  {
+    "name": "c042_target_00",
+    "kind": "target",
+    "certificate": 42,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:110:1",
+    "part": 0
+  },
+  {
+    "name": "c043_base_00",
+    "kind": "base",
+    "certificate": 43,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:119:2",
+    "part": 0
+  },
+  {
+    "name": "c043_latch_00",
+    "kind": "latch",
+    "certificate": 43,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:119:2",
+    "part": 0
+  },
+  {
+    "name": "c043_target_00",
+    "kind": "target",
+    "certificate": 43,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:119:2",
+    "part": 0
+  },
+  {
+    "name": "c044_base_00",
+    "kind": "base",
+    "certificate": 44,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:122:1",
+    "part": 0
+  },
+  {
+    "name": "c044_latch_00",
+    "kind": "latch",
+    "certificate": 44,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:122:1",
+    "part": 0
+  },
+  {
+    "name": "c044_latch_01",
+    "kind": "latch",
+    "certificate": 44,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:122:1",
+    "part": 1
+  },
+  {
+    "name": "c044_target_00",
+    "kind": "target",
+    "certificate": 44,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:122:1",
+    "part": 0
+  },
+  {
+    "name": "c045_base_00",
+    "kind": "base",
+    "certificate": 45,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:129:2",
+    "part": 0
+  },
+  {
+    "name": "c045_latch_00",
+    "kind": "latch",
+    "certificate": 45,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:129:2",
+    "part": 0
+  },
+  {
+    "name": "c045_latch_01",
+    "kind": "latch",
+    "certificate": 45,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:129:2",
+    "part": 1
+  },
+  {
+    "name": "c045_latch_02",
+    "kind": "latch",
+    "certificate": 45,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:129:2",
+    "part": 2
+  },
+  {
+    "name": "c045_target_00",
+    "kind": "target",
+    "certificate": 45,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:129:2",
+    "part": 0
+  },
+  {
+    "name": "c046_base_00",
+    "kind": "base",
+    "certificate": 46,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:23:1",
+    "part": 0
+  },
+  {
+    "name": "c046_latch_00",
+    "kind": "latch",
+    "certificate": 46,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:23:1",
+    "part": 0
+  },
+  {
+    "name": "c046_target_00",
+    "kind": "target",
+    "certificate": 46,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:23:1",
+    "part": 0
+  },
+  {
+    "name": "c047_base_00",
+    "kind": "base",
+    "certificate": 47,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:44:2",
+    "part": 0
+  },
+  {
+    "name": "c047_latch_00",
+    "kind": "latch",
+    "certificate": 47,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:44:2",
+    "part": 0
+  },
+  {
+    "name": "c047_target_00",
+    "kind": "target",
+    "certificate": 47,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:44:2",
+    "part": 0
+  },
+  {
+    "name": "c048_base_00",
+    "kind": "base",
+    "certificate": 48,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:52:1",
+    "part": 0
+  },
+  {
+    "name": "c048_latch_00",
+    "kind": "latch",
+    "certificate": 48,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:52:1",
+    "part": 0
+  },
+  {
+    "name": "c048_latch_01",
+    "kind": "latch",
+    "certificate": 48,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:52:1",
+    "part": 1
+  },
+  {
+    "name": "c048_latch_02",
+    "kind": "latch",
+    "certificate": 48,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:52:1",
+    "part": 2
+  },
+  {
+    "name": "c048_target_00",
+    "kind": "target",
+    "certificate": 48,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:52:1",
+    "part": 0
+  },
+  {
+    "name": "c049_base_00",
+    "kind": "base",
+    "certificate": 49,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:57:1",
+    "part": 0
+  },
+  {
+    "name": "c049_latch_00",
+    "kind": "latch",
+    "certificate": 49,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:57:1",
+    "part": 0
+  },
+  {
+    "name": "c049_target_00",
+    "kind": "target",
+    "certificate": 49,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:57:1",
+    "part": 0
+  },
+  {
+    "name": "c050_base_00",
+    "kind": "base",
+    "certificate": 50,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:66:2",
+    "part": 0
+  },
+  {
+    "name": "c050_latch_00",
+    "kind": "latch",
+    "certificate": 50,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:66:2",
+    "part": 0
+  },
+  {
+    "name": "c050_target_00",
+    "kind": "target",
+    "certificate": 50,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:66:2",
+    "part": 0
+  },
+  {
+    "name": "c051_base_00",
+    "kind": "base",
+    "certificate": 51,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:76:1",
+    "part": 0
+  },
+  {
+    "name": "c051_latch_00",
+    "kind": "latch",
+    "certificate": 51,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:76:1",
+    "part": 0
+  },
+  {
+    "name": "c051_target_00",
+    "kind": "target",
+    "certificate": 51,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:76:1",
+    "part": 0
+  },
+  {
+    "name": "c052_base_00",
+    "kind": "base",
+    "certificate": 52,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:85:1",
+    "part": 0
+  },
+  {
+    "name": "c052_latch_00",
+    "kind": "latch",
+    "certificate": 52,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:85:1",
+    "part": 0
+  },
+  {
+    "name": "c052_target_00",
+    "kind": "target",
+    "certificate": 52,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:85:1",
+    "part": 0
+  },
+  {
+    "name": "c053_base_00",
+    "kind": "base",
+    "certificate": 53,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:88:1",
+    "part": 0
+  },
+  {
+    "name": "c053_latch_00",
+    "kind": "latch",
+    "certificate": 53,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:88:1",
+    "part": 0
+  },
+  {
+    "name": "c053_target_00",
+    "kind": "target",
+    "certificate": 53,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:88:1",
+    "part": 0
+  },
+  {
+    "name": "c054_base_00",
+    "kind": "base",
+    "certificate": 54,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:90:1",
+    "part": 0
+  },
+  {
+    "name": "c054_latch_00",
+    "kind": "latch",
+    "certificate": 54,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:90:1",
+    "part": 0
+  },
+  {
+    "name": "c054_latch_01",
+    "kind": "latch",
+    "certificate": 54,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:90:1",
+    "part": 1
+  },
+  {
+    "name": "c054_target_00",
+    "kind": "target",
+    "certificate": 54,
+    "function": "github.com/icheer/brain-cli/cmd.runCouncil",
+    "value": "i:90:1",
+    "part": 0
+  },
+  {
+    "name": "c055_base_00",
+    "kind": "base",
+    "certificate": 55,
+    "function": "github.com/icheer/brain-cli/cmd.runDecide",
+    "value": "i:34:1",
+    "part": 0
+  },
+  {
+    "name": "c055_latch_00",
+    "kind": "latch",
+    "certificate": 55,
+    "function": "github.com/icheer/brain-cli/cmd.runDecide",
+    "value": "i:34:1",
+    "part": 0
+  },
+  {
+    "name": "c055_target_00",
+    "kind": "target",
+    "certificate": 55,
+    "function": "github.com/icheer/brain-cli/cmd.runDecide",
+    "value": "i:34:1",
+    "part": 0
+  },
+  {
+    "name": "c056_base_00",
+    "kind": "base",
+    "certificate": 56,
+    "function": "github.com/icheer/brain-cli/cmd.runDecide",
+    "value": "i:42:1",
+    "part": 0
+  },
+  {
+    "name": "c056_latch_00",
+    "kind": "latch",
+    "certificate": 56,
+    "function": "github.com/icheer/brain-cli/cmd.runDecide",
+    "value": "i:42:1",
+    "part": 0
+  },
+  {
+    "name": "c056_target_00",
+    "kind": "target",
+    "certificate": 56,
+    "function": "github.com/icheer/brain-cli/cmd.runDecide",
+    "value": "i:42:1",
+    "part": 0
+  },
+  {
+    "name": "c057_base_00",
+    "kind": "base",
+    "certificate": 57,
+    "function": "github.com/icheer/brain-cli/cmd.runDecide",
+    "value": "i:7:1",
+    "part": 0
+  },
+  {
+    "name": "c057_latch_00",
+    "kind": "latch",
+    "certificate": 57,
+    "function": "github.com/icheer/brain-cli/cmd.runDecide",
+    "value": "i:7:1",
+    "part": 0
+  },
+  {
+    "name": "c057_target_00",
+    "kind": "target",
+    "certificate": 57,
+    "function": "github.com/icheer/brain-cli/cmd.runDecide",
+    "value": "i:7:1",
+    "part": 0
+  },
+  {
+    "name": "c058_base_00",
+    "kind": "base",
+    "certificate": 58,
+    "function": "github.com/icheer/brain-cli/cmd.runDraw",
+    "value": "i:61:2",
+    "part": 0
+  },
+  {
+    "name": "c058_latch_00",
+    "kind": "latch",
+    "certificate": 58,
+    "function": "github.com/icheer/brain-cli/cmd.runDraw",
+    "value": "i:61:2",
+    "part": 0
+  },
+  {
+    "name": "c058_target_00",
+    "kind": "target",
+    "certificate": 58,
+    "function": "github.com/icheer/brain-cli/cmd.runDraw",
+    "value": "i:61:2",
+    "part": 0
+  },
+  {
+    "name": "c059_base_00",
+    "kind": "base",
+    "certificate": 59,
+    "function": "github.com/icheer/brain-cli/cmd.runDraw",
+    "value": "i:7:1",
+    "part": 0
+  },
+  {
+    "name": "c059_latch_00",
+    "kind": "latch",
+    "certificate": 59,
+    "function": "github.com/icheer/brain-cli/cmd.runDraw",
+    "value": "i:7:1",
+    "part": 0
+  },
+  {
+    "name": "c059_target_00",
+    "kind": "target",
+    "certificate": 59,
+    "function": "github.com/icheer/brain-cli/cmd.runDraw",
+    "value": "i:7:1",
+    "part": 0
+  },
+  {
+    "name": "c060_base_00",
+    "kind": "base",
+    "certificate": 60,
+    "function": "github.com/icheer/brain-cli/cmd.runModels",
+    "value": "i:17:2",
+    "part": 0
+  },
+  {
+    "name": "c060_latch_00",
+    "kind": "latch",
+    "certificate": 60,
+    "function": "github.com/icheer/brain-cli/cmd.runModels",
+    "value": "i:17:2",
+    "part": 0
+  },
+  {
+    "name": "c060_target_00",
+    "kind": "target",
+    "certificate": 60,
+    "function": "github.com/icheer/brain-cli/cmd.runModels",
+    "value": "i:17:2",
+    "part": 0
+  },
+  {
+    "name": "c061_base_00",
+    "kind": "base",
+    "certificate": 61,
+    "function": "github.com/icheer/brain-cli/cmd.runModels",
+    "value": "i:23:1",
+    "part": 0
+  },
+  {
+    "name": "c061_latch_00",
+    "kind": "latch",
+    "certificate": 61,
+    "function": "github.com/icheer/brain-cli/cmd.runModels",
+    "value": "i:23:1",
+    "part": 0
+  },
+  {
+    "name": "c061_latch_01",
+    "kind": "latch",
+    "certificate": 61,
+    "function": "github.com/icheer/brain-cli/cmd.runModels",
+    "value": "i:23:1",
+    "part": 1
+  },
+  {
+    "name": "c061_target_00",
+    "kind": "target",
+    "certificate": 61,
+    "function": "github.com/icheer/brain-cli/cmd.runModels",
+    "value": "i:23:1",
+    "part": 0
+  },
+  {
+    "name": "c062_base_00",
+    "kind": "base",
+    "certificate": 62,
+    "function": "github.com/icheer/brain-cli/cmd.runModels",
+    "value": "i:27:1",
+    "part": 0
+  },
+  {
+    "name": "c062_latch_00",
+    "kind": "latch",
+    "certificate": 62,
+    "function": "github.com/icheer/brain-cli/cmd.runModels",
+    "value": "i:27:1",
+    "part": 0
+  },
+  {
+    "name": "c062_target_00",
+    "kind": "target",
+    "certificate": 62,
+    "function": "github.com/icheer/brain-cli/cmd.runModels",
+    "value": "i:27:1",
+    "part": 0
+  },
+  {
+    "name": "c063_base_00",
+    "kind": "base",
+    "certificate": 63,
+    "function": "github.com/icheer/brain-cli/cmd.runModels",
+    "value": "i:3:1",
+    "part": 0
+  },
+  {
+    "name": "c063_latch_00",
+    "kind": "latch",
+    "certificate": 63,
+    "function": "github.com/icheer/brain-cli/cmd.runModels",
+    "value": "i:3:1",
+    "part": 0
+  },
+  {
+    "name": "c063_target_00",
+    "kind": "target",
+    "certificate": 63,
+    "function": "github.com/icheer/brain-cli/cmd.runModels",
+    "value": "i:3:1",
+    "part": 0
+  },
+  {
+    "name": "c064_base_00",
+    "kind": "base",
+    "certificate": 64,
+    "function": "github.com/icheer/brain-cli/cmd.runPing",
+    "value": "i:24:1",
+    "part": 0
+  },
+  {
+    "name": "c064_latch_00",
+    "kind": "latch",
+    "certificate": 64,
+    "function": "github.com/icheer/brain-cli/cmd.runPing",
+    "value": "i:24:1",
+    "part": 0
+  },
+  {
+    "name": "c064_target_00",
+    "kind": "target",
+    "certificate": 64,
+    "function": "github.com/icheer/brain-cli/cmd.runPing",
+    "value": "i:24:1",
+    "part": 0
+  },
+  {
+    "name": "c065_base_00",
+    "kind": "base",
+    "certificate": 65,
+    "function": "github.com/icheer/brain-cli/cmd.runPing",
+    "value": "i:4:1",
+    "part": 0
+  },
+  {
+    "name": "c065_latch_00",
+    "kind": "latch",
+    "certificate": 65,
+    "function": "github.com/icheer/brain-cli/cmd.runPing",
+    "value": "i:4:1",
+    "part": 0
+  },
+  {
+    "name": "c065_target_00",
+    "kind": "target",
+    "certificate": 65,
+    "function": "github.com/icheer/brain-cli/cmd.runPing",
+    "value": "i:4:1",
+    "part": 0
+  },
+  {
+    "name": "c066_base_00",
+    "kind": "base",
+    "certificate": 66,
+    "function": "github.com/icheer/brain-cli/cmd.saveImage",
+    "value": "i:4:2",
+    "part": 0
+  },
+  {
+    "name": "c066_latch_00",
+    "kind": "latch",
+    "certificate": 66,
+    "function": "github.com/icheer/brain-cli/cmd.saveImage",
+    "value": "i:4:2",
+    "part": 0
+  },
+  {
+    "name": "c066_latch_01",
+    "kind": "latch",
+    "certificate": 66,
+    "function": "github.com/icheer/brain-cli/cmd.saveImage",
+    "value": "i:4:2",
+    "part": 1
+  },
+  {
+    "name": "c066_latch_02",
+    "kind": "latch",
+    "certificate": 66,
+    "function": "github.com/icheer/brain-cli/cmd.saveImage",
+    "value": "i:4:2",
+    "part": 2
+  },
+  {
+    "name": "c066_target_00",
+    "kind": "target",
+    "certificate": 66,
+    "function": "github.com/icheer/brain-cli/cmd.saveImage",
+    "value": "i:4:2",
+    "part": 0
+  },
+  {
+    "name": "c067_base_00",
+    "kind": "base",
+    "certificate": 67,
+    "function": "github.com/icheer/brain-cli/cmd.saveImage",
+    "value": "i:11:0",
+    "part": 0
+  },
+  {
+    "name": "c067_latch_00",
+    "kind": "latch",
+    "certificate": 67,
+    "function": "github.com/icheer/brain-cli/cmd.saveImage",
+    "value": "i:11:0",
+    "part": 0
+  },
+  {
+    "name": "c067_target_00",
+    "kind": "target",
+    "certificate": 67,
+    "function": "github.com/icheer/brain-cli/cmd.saveImage",
+    "value": "i:11:0",
+    "part": 0
+  },
+  {
+    "name": "c068_base_00",
+    "kind": "base",
+    "certificate": 68,
+    "function": "github.com/icheer/brain-cli/cmd.saveImage",
+    "value": "i:13:0",
+    "part": 0
+  },
+  {
+    "name": "c068_latch_00",
+    "kind": "latch",
+    "certificate": 68,
+    "function": "github.com/icheer/brain-cli/cmd.saveImage",
+    "value": "i:13:0",
+    "part": 0
+  },
+  {
+    "name": "c068_target_00",
+    "kind": "target",
+    "certificate": 68,
+    "function": "github.com/icheer/brain-cli/cmd.saveImage",
+    "value": "i:13:0",
+    "part": 0
+  },
+  {
+    "name": "c069_base_00",
+    "kind": "base",
+    "certificate": 69,
+    "function": "github.com/icheer/brain-cli/cmd.seatOrder",
+    "value": "i:10:1",
+    "part": 0
+  },
+  {
+    "name": "c069_latch_00",
+    "kind": "latch",
+    "certificate": 69,
+    "function": "github.com/icheer/brain-cli/cmd.seatOrder",
+    "value": "i:10:1",
+    "part": 0
+  },
+  {
+    "name": "c069_target_00",
+    "kind": "target",
+    "certificate": 69,
+    "function": "github.com/icheer/brain-cli/cmd.seatOrder",
+    "value": "i:10:1",
+    "part": 0
+  },
+  {
+    "name": "c070_base_00",
+    "kind": "base",
+    "certificate": 70,
+    "function": "github.com/icheer/brain-cli/cmd.seatOrder",
+    "value": "i:15:8",
+    "part": 0
+  },
+  {
+    "name": "c070_latch_00",
+    "kind": "latch",
+    "certificate": 70,
+    "function": "github.com/icheer/brain-cli/cmd.seatOrder",
+    "value": "i:15:8",
+    "part": 0
+  },
+  {
+    "name": "c070_target_00",
+    "kind": "target",
+    "certificate": 70,
+    "function": "github.com/icheer/brain-cli/cmd.seatOrder",
+    "value": "i:15:8",
+    "part": 0
+  },
+  {
+    "name": "c071_base_00",
+    "kind": "base",
+    "certificate": 71,
+    "function": "github.com/icheer/brain-cli/cmd.seatOrder",
+    "value": "i:5:1",
+    "part": 0
+  },
+  {
+    "name": "c071_latch_00",
+    "kind": "latch",
+    "certificate": 71,
+    "function": "github.com/icheer/brain-cli/cmd.seatOrder",
+    "value": "i:5:1",
+    "part": 0
+  },
+  {
+    "name": "c071_target_00",
+    "kind": "target",
+    "certificate": 71,
+    "function": "github.com/icheer/brain-cli/cmd.seatOrder",
+    "value": "i:5:1",
+    "part": 0
+  },
+  {
+    "name": "c072_base_00",
+    "kind": "base",
+    "certificate": 72,
+    "function": "github.com/icheer/brain-cli/cmd.seatOrder",
+    "value": "i:8:1",
+    "part": 0
+  },
+  {
+    "name": "c072_latch_00",
+    "kind": "latch",
+    "certificate": 72,
+    "function": "github.com/icheer/brain-cli/cmd.seatOrder",
+    "value": "i:8:1",
+    "part": 0
+  },
+  {
+    "name": "c072_target_00",
+    "kind": "target",
+    "certificate": 72,
+    "function": "github.com/icheer/brain-cli/cmd.seatOrder",
+    "value": "i:8:1",
+    "part": 0
+  },
+  {
+    "name": "c073_base_00",
+    "kind": "base",
+    "certificate": 73,
+    "function": "github.com/icheer/brain-cli/cmd.warnAliasInCouncilSystem",
+    "value": "i:14:2",
+    "part": 0
+  },
+  {
+    "name": "c073_latch_00",
+    "kind": "latch",
+    "certificate": 73,
+    "function": "github.com/icheer/brain-cli/cmd.warnAliasInCouncilSystem",
+    "value": "i:14:2",
+    "part": 0
+  },
+  {
+    "name": "c073_target_00",
+    "kind": "target",
+    "certificate": 73,
+    "function": "github.com/icheer/brain-cli/cmd.warnAliasInCouncilSystem",
+    "value": "i:14:2",
+    "part": 0
+  },
+  {
+    "name": "c074_base_00",
+    "kind": "base",
+    "certificate": 74,
+    "function": "github.com/icheer/brain-cli/cmd.warnAliasInCouncilSystem",
+    "value": "i:17:2",
+    "part": 0
+  },
+  {
+    "name": "c074_latch_00",
+    "kind": "latch",
+    "certificate": 74,
+    "function": "github.com/icheer/brain-cli/cmd.warnAliasInCouncilSystem",
+    "value": "i:17:2",
+    "part": 0
+  },
+  {
+    "name": "c074_latch_01",
+    "kind": "latch",
+    "certificate": 74,
+    "function": "github.com/icheer/brain-cli/cmd.warnAliasInCouncilSystem",
+    "value": "i:17:2",
+    "part": 1
+  },
+  {
+    "name": "c074_latch_02",
+    "kind": "latch",
+    "certificate": 74,
+    "function": "github.com/icheer/brain-cli/cmd.warnAliasInCouncilSystem",
+    "value": "i:17:2",
+    "part": 2
+  },
+  {
+    "name": "c074_latch_03",
+    "kind": "latch",
+    "certificate": 74,
+    "function": "github.com/icheer/brain-cli/cmd.warnAliasInCouncilSystem",
+    "value": "i:17:2",
+    "part": 3
+  },
+  {
+    "name": "c074_target_00",
+    "kind": "target",
+    "certificate": 74,
+    "function": "github.com/icheer/brain-cli/cmd.warnAliasInCouncilSystem",
+    "value": "i:17:2",
+    "part": 0
+  },
+  {
+    "name": "c075_base_00",
+    "kind": "base",
+    "certificate": 75,
+    "function": "github.com/icheer/brain-cli/cmd.warnAliasInCouncilSystem",
+    "value": "i:24:1",
+    "part": 0
+  },
+  {
+    "name": "c075_latch_00",
+    "kind": "latch",
+    "certificate": 75,
+    "function": "github.com/icheer/brain-cli/cmd.warnAliasInCouncilSystem",
+    "value": "i:24:1",
+    "part": 0
+  },
+  {
+    "name": "c075_target_00",
+    "kind": "target",
+    "certificate": 75,
+    "function": "github.com/icheer/brain-cli/cmd.warnAliasInCouncilSystem",
+    "value": "i:24:1",
+    "part": 0
+  },
+  {
+    "name": "c076_base_00",
+    "kind": "base",
+    "certificate": 76,
+    "function": "github.com/icheer/brain-cli/cmd.warnAliasInCouncilSystem",
+    "value": "i:28:1",
+    "part": 0
+  },
+  {
+    "name": "c076_latch_00",
+    "kind": "latch",
+    "certificate": 76,
+    "function": "github.com/icheer/brain-cli/cmd.warnAliasInCouncilSystem",
+    "value": "i:28:1",
+    "part": 0
+  },
+  {
+    "name": "c076_latch_01",
+    "kind": "latch",
+    "certificate": 76,
+    "function": "github.com/icheer/brain-cli/cmd.warnAliasInCouncilSystem",
+    "value": "i:28:1",
+    "part": 1
+  },
+  {
+    "name": "c076_target_00",
+    "kind": "target",
+    "certificate": 76,
+    "function": "github.com/icheer/brain-cli/cmd.warnAliasInCouncilSystem",
+    "value": "i:28:1",
+    "part": 0
+  },
+  {
+    "name": "c077_base_00",
+    "kind": "base",
+    "certificate": 77,
+    "function": "github.com/icheer/brain-cli/cmd.warnAliasInCouncilSystem",
+    "value": "i:4:1",
+    "part": 0
+  },
+  {
+    "name": "c077_latch_00",
+    "kind": "latch",
+    "certificate": 77,
+    "function": "github.com/icheer/brain-cli/cmd.warnAliasInCouncilSystem",
+    "value": "i:4:1",
+    "part": 0
+  },
+  {
+    "name": "c077_latch_01",
+    "kind": "latch",
+    "certificate": 77,
+    "function": "github.com/icheer/brain-cli/cmd.warnAliasInCouncilSystem",
+    "value": "i:4:1",
+    "part": 1
+  },
+  {
+    "name": "c077_target_00",
+    "kind": "target",
+    "certificate": 77,
+    "function": "github.com/icheer/brain-cli/cmd.warnAliasInCouncilSystem",
+    "value": "i:4:1",
+    "part": 0
+  },
+  {
+    "name": "c078_base_00",
+    "kind": "base",
+    "certificate": 78,
+    "function": "github.com/icheer/brain-cli/cmd.warnAliasInCouncilSystem",
+    "value": "i:9:1",
+    "part": 0
+  },
+  {
+    "name": "c078_latch_00",
+    "kind": "latch",
+    "certificate": 78,
+    "function": "github.com/icheer/brain-cli/cmd.warnAliasInCouncilSystem",
+    "value": "i:9:1",
+    "part": 0
+  },
+  {
+    "name": "c078_latch_01",
+    "kind": "latch",
+    "certificate": 78,
+    "function": "github.com/icheer/brain-cli/cmd.warnAliasInCouncilSystem",
+    "value": "i:9:1",
+    "part": 1
+  },
+  {
+    "name": "c078_target_00",
+    "kind": "target",
+    "certificate": 78,
+    "function": "github.com/icheer/brain-cli/cmd.warnAliasInCouncilSystem",
+    "value": "i:9:1",
+    "part": 0
+  },
+  {
+    "name": "c079_base_00",
+    "kind": "base",
+    "certificate": 79,
+    "function": "github.com/icheer/brain-cli/cmd.worstErrCode",
+    "value": "i:1:3",
+    "part": 0
+  },
+  {
+    "name": "c079_latch_00",
+    "kind": "latch",
+    "certificate": 79,
+    "function": "github.com/icheer/brain-cli/cmd.worstErrCode",
+    "value": "i:1:3",
+    "part": 0
+  },
+  {
+    "name": "c079_latch_01",
+    "kind": "latch",
+    "certificate": 79,
+    "function": "github.com/icheer/brain-cli/cmd.worstErrCode",
+    "value": "i:1:3",
+    "part": 1
+  },
+  {
+    "name": "c079_latch_02",
+    "kind": "latch",
+    "certificate": 79,
+    "function": "github.com/icheer/brain-cli/cmd.worstErrCode",
+    "value": "i:1:3",
+    "part": 2
+  },
+  {
+    "name": "c079_target_00",
+    "kind": "target",
+    "certificate": 79,
+    "function": "github.com/icheer/brain-cli/cmd.worstErrCode",
+    "value": "i:1:3",
+    "part": 0
+  },
+  {
+    "name": "c080_base_00",
+    "kind": "base",
+    "certificate": 80,
+    "function": "github.com/icheer/brain-cli/internal/app.Assemble",
+    "value": "i:26:2",
+    "part": 0
+  },
+  {
+    "name": "c080_latch_00",
+    "kind": "latch",
+    "certificate": 80,
+    "function": "github.com/icheer/brain-cli/internal/app.Assemble",
+    "value": "i:26:2",
+    "part": 0
+  },
+  {
+    "name": "c080_target_00",
+    "kind": "target",
+    "certificate": 80,
+    "function": "github.com/icheer/brain-cli/internal/app.Assemble",
+    "value": "i:26:2",
+    "part": 0
+  },
+  {
+    "name": "c081_base_00",
+    "kind": "base",
+    "certificate": 81,
+    "function": "github.com/icheer/brain-cli/internal/app.Assemble",
+    "value": "i:3:2",
+    "part": 0
+  },
+  {
+    "name": "c081_latch_00",
+    "kind": "latch",
+    "certificate": 81,
+    "function": "github.com/icheer/brain-cli/internal/app.Assemble",
+    "value": "i:3:2",
+    "part": 0
+  },
+  {
+    "name": "c081_target_00",
+    "kind": "target",
+    "certificate": 81,
+    "function": "github.com/icheer/brain-cli/internal/app.Assemble",
+    "value": "i:3:2",
+    "part": 0
+  },
+  {
+    "name": "c082_base_00",
+    "kind": "base",
+    "certificate": 82,
+    "function": "github.com/icheer/brain-cli/internal/app.CompareModels",
+    "value": "i:11:1",
+    "part": 0
+  },
+  {
+    "name": "c082_latch_00",
+    "kind": "latch",
+    "certificate": 82,
+    "function": "github.com/icheer/brain-cli/internal/app.CompareModels",
+    "value": "i:11:1",
+    "part": 0
+  },
+  {
+    "name": "c082_target_00",
+    "kind": "target",
+    "certificate": 82,
+    "function": "github.com/icheer/brain-cli/internal/app.CompareModels",
+    "value": "i:11:1",
+    "part": 0
+  },
+  {
+    "name": "c083_base_00",
+    "kind": "base",
+    "certificate": 83,
+    "function": "github.com/icheer/brain-cli/internal/app.CompareModels",
+    "value": "i:1:1",
+    "part": 0
+  },
+  {
+    "name": "c083_latch_00",
+    "kind": "latch",
+    "certificate": 83,
+    "function": "github.com/icheer/brain-cli/internal/app.CompareModels",
+    "value": "i:1:1",
+    "part": 0
+  },
+  {
+    "name": "c083_target_00",
+    "kind": "target",
+    "certificate": 83,
+    "function": "github.com/icheer/brain-cli/internal/app.CompareModels",
+    "value": "i:1:1",
+    "part": 0
+  },
+  {
+    "name": "c084_base_00",
+    "kind": "base",
+    "certificate": 84,
+    "function": "github.com/icheer/brain-cli/internal/app.CompareModels",
+    "value": "i:4:1",
+    "part": 0
+  },
+  {
+    "name": "c084_latch_00",
+    "kind": "latch",
+    "certificate": 84,
+    "function": "github.com/icheer/brain-cli/internal/app.CompareModels",
+    "value": "i:4:1",
+    "part": 0
+  },
+  {
+    "name": "c084_latch_01",
+    "kind": "latch",
+    "certificate": 84,
+    "function": "github.com/icheer/brain-cli/internal/app.CompareModels",
+    "value": "i:4:1",
+    "part": 1
+  },
+  {
+    "name": "c084_latch_02",
+    "kind": "latch",
+    "certificate": 84,
+    "function": "github.com/icheer/brain-cli/internal/app.CompareModels",
+    "value": "i:4:1",
+    "part": 2
+  },
+  {
+    "name": "c084_target_00",
+    "kind": "target",
+    "certificate": 84,
+    "function": "github.com/icheer/brain-cli/internal/app.CompareModels",
+    "value": "i:4:1",
+    "part": 0
+  },
+  {
+    "name": "c085_base_00",
+    "kind": "base",
+    "certificate": 85,
+    "function": "github.com/icheer/brain-cli/internal/app.IsModelError",
+    "value": "i:7:1",
+    "part": 0
+  },
+  {
+    "name": "c085_latch_00",
+    "kind": "latch",
+    "certificate": 85,
+    "function": "github.com/icheer/brain-cli/internal/app.IsModelError",
+    "value": "i:7:1",
+    "part": 0
+  },
+  {
+    "name": "c085_target_00",
+    "kind": "target",
+    "certificate": 85,
+    "function": "github.com/icheer/brain-cli/internal/app.IsModelError",
+    "value": "i:7:1",
+    "part": 0
+  },
+  {
+    "name": "c086_base_00",
+    "kind": "base",
+    "certificate": 86,
+    "function": "github.com/icheer/brain-cli/internal/app.Suggest",
+    "value": "i:10:1",
+    "part": 0
+  },
+  {
+    "name": "c086_latch_00",
+    "kind": "latch",
+    "certificate": 86,
+    "function": "github.com/icheer/brain-cli/internal/app.Suggest",
+    "value": "i:10:1",
+    "part": 0
+  },
+  {
+    "name": "c086_target_00",
+    "kind": "target",
+    "certificate": 86,
+    "function": "github.com/icheer/brain-cli/internal/app.Suggest",
+    "value": "i:10:1",
+    "part": 0
+  },
+  {
+    "name": "c087_base_00",
+    "kind": "base",
+    "certificate": 87,
+    "function": "github.com/icheer/brain-cli/internal/app.Suggest",
+    "value": "i:4:1",
+    "part": 0
+  },
+  {
+    "name": "c087_latch_00",
+    "kind": "latch",
+    "certificate": 87,
+    "function": "github.com/icheer/brain-cli/internal/app.Suggest",
+    "value": "i:4:1",
+    "part": 0
+  },
+  {
+    "name": "c087_target_00",
+    "kind": "target",
+    "certificate": 87,
+    "function": "github.com/icheer/brain-cli/internal/app.Suggest",
+    "value": "i:4:1",
+    "part": 0
+  },
+  {
+    "name": "c088_base_00",
+    "kind": "base",
+    "certificate": 88,
+    "function": "github.com/icheer/brain-cli/internal/app.Suggest",
+    "value": "i:7:1",
+    "part": 0
+  },
+  {
+    "name": "c088_latch_00",
+    "kind": "latch",
+    "certificate": 88,
+    "function": "github.com/icheer/brain-cli/internal/app.Suggest",
+    "value": "i:7:1",
+    "part": 0
+  },
+  {
+    "name": "c088_target_00",
+    "kind": "target",
+    "certificate": 88,
+    "function": "github.com/icheer/brain-cli/internal/app.Suggest",
+    "value": "i:7:1",
+    "part": 0
+  },
+  {
+    "name": "c089_base_00",
+    "kind": "base",
+    "certificate": 89,
+    "function": "github.com/icheer/brain-cli/internal/app.Suggest$1",
+    "value": "i:3:1",
+    "part": 0
+  },
+  {
+    "name": "c089_latch_00",
+    "kind": "latch",
+    "certificate": 89,
+    "function": "github.com/icheer/brain-cli/internal/app.Suggest$1",
+    "value": "i:3:1",
+    "part": 0
+  },
+  {
+    "name": "c089_target_00",
+    "kind": "target",
+    "certificate": 89,
+    "function": "github.com/icheer/brain-cli/internal/app.Suggest$1",
+    "value": "i:3:1",
+    "part": 0
+  },
+  {
+    "name": "c090_base_00",
+    "kind": "base",
+    "certificate": 90,
+    "function": "github.com/icheer/brain-cli/internal/app.levenshtein",
+    "value": "i:5:1",
+    "part": 0
+  },
+  {
+    "name": "c090_latch_00",
+    "kind": "latch",
+    "certificate": 90,
+    "function": "github.com/icheer/brain-cli/internal/app.levenshtein",
+    "value": "i:5:1",
+    "part": 0
+  },
+  {
+    "name": "c090_target_00",
+    "kind": "target",
+    "certificate": 90,
+    "function": "github.com/icheer/brain-cli/internal/app.levenshtein",
+    "value": "i:5:1",
+    "part": 0
+  },
+  {
+    "name": "c091_base_00",
+    "kind": "base",
+    "certificate": 91,
+    "function": "github.com/icheer/brain-cli/internal/i18n.Detect",
+    "value": "i:3:1",
+    "part": 0
+  },
+  {
+    "name": "c091_latch_00",
+    "kind": "latch",
+    "certificate": 91,
+    "function": "github.com/icheer/brain-cli/internal/i18n.Detect",
+    "value": "i:3:1",
+    "part": 0
+  },
+  {
+    "name": "c091_target_00",
+    "kind": "target",
+    "certificate": 91,
+    "function": "github.com/icheer/brain-cli/internal/i18n.Detect",
+    "value": "i:3:1",
+    "part": 0
+  }
+]

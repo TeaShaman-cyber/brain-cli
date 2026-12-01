@@ -1,0 +1,35 @@
+{
+  "arms": [
+    {
+      "arm": "loops",
+      "exit": 0,
+      "expected": "PASS",
+      "accepted": true
+    },
+    {
+      "arm": "obligations",
+      "exit": 0,
+      "expected": "PASS",
+      "accepted": true
+    },
+    {
+      "arm": "invalid-invariant",
+      "exit": 1,
+      "expected": "REJECT",
+      "accepted": true
+    },
+    {
+      "arm": "overflow",
+      "exit": 1,
+      "expected": "REJECT",
+      "accepted": true
+    },
+    {
+      "arm": "invalid-post",
+      "exit": 1,
+      "expected": "REJECT",
+      "accepted": true
+    }
+  ],
+  "accepted": true
+}

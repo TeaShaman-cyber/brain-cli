@@ -1,0 +1,6 @@
+Gobra 0.1.0-SNAPSHOT (<revision>@<branch>)
+(c) Copyright ETH Zurich 2012 - 2026
+18:09:59.990 [main] INFO viper.gobra.Gobra - Verifying package .. - badinvariant [18:09:59]
+18:10:04.271 [ForkJoinPool-3-worker-1] ERROR viper.gobra.reporting.FileWriterReporter - Error at: </input/invalid-invariant.gobra:5:15> Loop invariant might not be preserved. 
+Assertion i <= 2 might not hold.
+18:10:04.282 [thread-3] ERROR viper.gobra.Gobra - Gobra found 1 error.
