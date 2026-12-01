@@ -317,3 +317,34 @@ The previous Sonar main analysis was on 2ddcdbb, not the current source
 75b882f. Its two S4036 findings are historical comparison only; cannot
 infer current Sonar false negatives. No quality profile changes made.
 No production edits or upstream publication.
+
+## Complete Go rule inventory (#19)
+
+Live SonarCloud catalog snapshot (2026-12-01), 96 Go rules, 52 active
+in Sonar way core. All descriptions retrieved; reviewed primary semantic
+requirements independently of proprietary analyzer implementations.
+sonar_catalog.py checks exact ID coverage, duplicates and active membership.
+The versioned catalog contains titles, rule IDs, active state, classification,
+description hashes and adaptation status, not redistributed descriptions.
+Its eight categories are research judgments, not Sonar's classification.
+39 source/AST, 9 structural equivalence, 10 typed API, 4 resource protocol,
+5 concurrency/filesystem, 14 security context, 10 crypto policy, 5 literal/config.
+Five bounded adaptations; 91 NOT_IMPLEMENTED. A missing candidate is not
+a passing implementation of the corresponding official rule. The snapshot
+is loaded as sonar_rule_catalog in DuckDB; no automatic live profile changes.
+
+S8188: exact cancellation tuple slot, direct call/defer or bounded same-block
+store/load through the same SSA allocation, excluding intervening direct
+stores. Not a full alias/escape proof. Original direct-only query matched
+one of seven sites, then source inspection and controls established the
+additional memory pattern. Refined result: six defer matches, one explicit
+cancel in probeChain. No established leak; literal defer rule and explicit
+cancellation evidence are distinct. S8206: exact reflect.Value.InterfaceData
+typed call; no candidates in selected build, positive fixture detects it.
+14-function integration fixture verifies matched and unmatched resources,
+captured cancellation, explicit cancellation, deprecated and unrelated APIs.
+
+Priority for later work: typed AST/token projection for source-only rules;
+path-sensitive resource obligations and interprocedural value-flow for
+semantic rules; explicit source/sink/trust policies for security. Do not
+force lexical checks into SSA, where comments and syntax are lost.

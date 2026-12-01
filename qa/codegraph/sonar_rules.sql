@@ -56,3 +56,51 @@ FROM calls c JOIN defuse d ON d.function_id=c.caller AND d.use_block=c.block AND
 JOIN instructions i ON i.function_id=d.function_id AND i.block=d.def_block AND i.ordinal=d.def_ordinal
 WHERE c.callee='os.WriteFile' AND i.kind='*ssa.BinOp' AND ends_with(i.text,' + ".tmp":string');
 SELECT * FROM sonar_fixed_tmp_write ORDER BY function_id,block,ordinal;
+-- S8188: exact cancellation value returned in tuple slot 1.
+-- Direct use or a tightly bounded same-block store/load through one SSA address.
+-- No general alias, escape, or interprocedural memory claim.
+CREATE VIEW sonar_cancel_values AS
+WITH extracted AS (
+ SELECT c.caller function_id,c.block request_block,c.ordinal request_ordinal,c.line,
+ x.block value_block,x.ordinal value_ordinal
+ FROM calls c JOIN defuse d ON d.function_id=c.caller AND d.def_block=c.block AND d.def_ordinal=c.ordinal
+ JOIN instructions x ON x.function_id=d.function_id AND x.block=d.use_block AND x.ordinal=d.use_ordinal
+ WHERE c.callee IN ('context.WithCancel','context.WithTimeout','context.WithDeadline')
+ AND x.kind='*ssa.Extract' AND ends_with(x.text,' #1')
+)
+SELECT * FROM extracted
+UNION
+SELECT x.function_id,x.request_block,x.request_ordinal,x.line,l.block,l.ordinal
+FROM extracted x
+JOIN defuse v ON v.function_id=x.function_id AND v.def_block=x.value_block AND v.def_ordinal=x.value_ordinal AND v.operand=1
+JOIN instructions s ON s.function_id=v.function_id AND s.block=v.use_block AND s.ordinal=v.use_ordinal AND s.kind='*ssa.Store'
+JOIN defuse a ON a.function_id=s.function_id AND a.use_block=s.block AND a.use_ordinal=s.ordinal AND a.operand=0
+JOIN instructions alloc ON alloc.function_id=a.function_id AND alloc.block=a.def_block AND alloc.ordinal=a.def_ordinal AND alloc.kind='*ssa.Alloc'
+JOIN defuse d ON d.function_id=a.function_id AND d.def_block=a.def_block AND d.def_ordinal=a.def_ordinal AND d.operand=0
+JOIN instructions l ON l.function_id=d.function_id AND l.block=d.use_block AND l.ordinal=d.use_ordinal AND l.kind='*ssa.UnOp' AND starts_with(l.text,'*')
+WHERE s.block=l.block AND s.ordinal<l.ordinal
+AND NOT EXISTS (
+ SELECT 1 FROM defuse other JOIN instructions si ON si.function_id=other.function_id AND si.block=other.use_block AND si.ordinal=other.use_ordinal
+ WHERE other.function_id=a.function_id AND other.def_block=a.def_block AND other.def_ordinal=a.def_ordinal
+ AND other.operand=0 AND si.kind='*ssa.Store' AND si.block=s.block AND si.ordinal>s.ordinal AND si.ordinal<l.ordinal
+);
+CREATE VIEW sonar_cancel_audit AS
+SELECT c.caller AS function_id,c.block,c.ordinal,c.line,
+ count(DISTINCT (i.block,i.ordinal)) FILTER(WHERE i.kind='*ssa.Defer') AS matched_defers,
+ count(DISTINCT (i.block,i.ordinal)) FILTER(WHERE i.kind='*ssa.Call') AS matched_calls,
+ CASE WHEN count(*) FILTER(WHERE i.kind='*ssa.Defer')>0 THEN 'DEFER_EVIDENCE'
+ WHEN count(*) FILTER(WHERE i.kind='*ssa.Call')>0 THEN 'EXPLICIT_CANCEL_EVIDENCE'
+ ELSE 'REVIEW_UNMATCHED' END AS status
+FROM calls c
+LEFT JOIN sonar_cancel_values x ON x.function_id=c.caller AND x.request_block=c.block AND x.request_ordinal=c.ordinal
+LEFT JOIN defuse e ON e.function_id=x.function_id AND e.def_block=x.value_block AND e.def_ordinal=x.value_ordinal AND e.operand=0
+LEFT JOIN instructions i ON i.function_id=e.function_id AND i.block=e.use_block AND i.ordinal=e.use_ordinal
+ AND i.kind IN ('*ssa.Defer','*ssa.Call')
+WHERE c.callee IN ('context.WithCancel','context.WithTimeout','context.WithDeadline')
+GROUP BY ALL;
+-- S8206: typed deprecated API name, no string matching source comments.
+CREATE VIEW sonar_deprecated_interface_data AS
+SELECT caller AS function_id,block,ordinal,line FROM calls
+WHERE callee='(reflect.Value).InterfaceData';
+SELECT * FROM sonar_cancel_audit ORDER BY function_id,block,ordinal;
+SELECT * FROM sonar_deprecated_interface_data ORDER BY function_id,block,ordinal;

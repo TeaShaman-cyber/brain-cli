@@ -28,5 +28,12 @@ class SonarGraphTest(unittest.TestCase):
                 {"function_id":"fixture.closeMissing","status":"REVIEW_UNMATCHED"},
                 {"function_id":"fixture.closeOther","status":"REVIEW_UNMATCHED"}])
 
+            self.assertEqual(q("SELECT function_id,status FROM sonar_cancel_audit ORDER BY function_id"),[
+                {"function_id":"fixture.cancelCaptured","status":"DEFER_EVIDENCE"},
+                {"function_id":"fixture.cancelExplicit","status":"EXPLICIT_CANCEL_EVIDENCE"},
+                {"function_id":"fixture.cancelGood","status":"DEFER_EVIDENCE"},
+                {"function_id":"fixture.cancelOther","status":"REVIEW_UNMATCHED"}])
+            self.assertEqual(q("SELECT function_id FROM sonar_deprecated_interface_data"),[{"function_id":"fixture.deprecated"}])
+
 if __name__=="__main__":
     unittest.main()

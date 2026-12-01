@@ -1,0 +1,7 @@
+[{"function_id":"github.com/icheer/brain-cli/cmd.probeChain","block":6,"ordinal":9,"line":194,"matched_defers":0,"matched_calls":1,"status":"EXPLICIT_CANCEL_EVIDENCE"},
+{"function_id":"github.com/icheer/brain-cli/cmd.runAsk","block":46,"ordinal":7,"line":285,"matched_defers":1,"matched_calls":0,"status":"DEFER_EVIDENCE"},
+{"function_id":"github.com/icheer/brain-cli/cmd.runCompare","block":40,"ordinal":7,"line":322,"matched_defers":1,"matched_calls":0,"status":"DEFER_EVIDENCE"},
+{"function_id":"github.com/icheer/brain-cli/cmd.runCouncil$5","block":0,"ordinal":3,"line":595,"matched_defers":1,"matched_calls":0,"status":"DEFER_EVIDENCE"},
+{"function_id":"github.com/icheer/brain-cli/cmd.runDecide","block":59,"ordinal":7,"line":312,"matched_defers":1,"matched_calls":0,"status":"DEFER_EVIDENCE"},
+{"function_id":"github.com/icheer/brain-cli/cmd.runDraw","block":69,"ordinal":7,"line":363,"matched_defers":1,"matched_calls":0,"status":"DEFER_EVIDENCE"},
+{"function_id":"github.com/icheer/brain-cli/cmd.runUpdate","block":15,"ordinal":17,"line":139,"matched_defers":1,"matched_calls":0,"status":"DEFER_EVIDENCE"}]

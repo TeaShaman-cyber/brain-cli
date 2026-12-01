@@ -16,3 +16,5 @@ python3 -B "$tool_dir/effects.py" "$out/codegraph.duckdb" "$out/effects" "$@"
 (cd "$out" && duckdb -bail codegraph.duckdb < "$tool_dir/effects.sql") | tee "$out/effects-report.txt"
 (cd "$tool_dir/.." && ~/.elan/bin/lean EffectFixpoint.lean) | tee "$out/effects-lean.txt"
 (cd "$out" && duckdb -bail codegraph.duckdb < "$tool_dir/sonar_rules.sql") | tee "$out/sonar-rules-report.txt"
+# Versioned catalog snapshot is metadata, not a live rule refresh.
+duckdb -bail "$out/codegraph.duckdb" -c "CREATE TABLE sonar_rule_catalog AS SELECT * FROM read_json_auto('$tool_dir/evidence/sonar-19/catalog.json'); SELECT status,count(*) AS rules,count(*) FILTER(WHERE active) AS active FROM sonar_rule_catalog GROUP BY status ORDER BY status;" | tee "$out/sonar-catalog-report.txt"
