@@ -1,0 +1,25 @@
+{
+  "source": "26c7465cf189a3cd6437c2a3e7d5ff3b729c6de3",
+  "calls": {
+    "left_count": 147,
+    "right_count": 147,
+    "matched": 147,
+    "left_only": [],
+    "right_only": [],
+    "exact_match": true
+  },
+  "bounded": {
+    "left_count": 3,
+    "right_count": 3,
+    "matched": 3,
+    "left_only": [],
+    "right_only": [],
+    "exact_match": true
+  },
+  "fixture_bounded_pairs": 2,
+  "default_sarif": {
+    "findings": 0,
+    "rule_descriptors": 34,
+    "execution_success": true
+  }
+}

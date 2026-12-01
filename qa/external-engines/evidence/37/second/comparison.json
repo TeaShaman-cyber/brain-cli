@@ -1,0 +1,108 @@
+{
+  "source": "26c7465cf189a3cd6437c2a3e7d5ff3b729c6de3",
+  "calls": {
+    "left_count": 147,
+    "right_count": 147,
+    "matched": 147,
+    "left_only": [],
+    "right_only": [],
+    "exact_match": true
+  },
+  "bounded": {
+    "left_count": 3,
+    "right_count": 3,
+    "matched": 3,
+    "left_only": [],
+    "right_only": [],
+    "exact_match": true
+  },
+  "fixture_bounded_pairs": 2,
+  "default_sarif": {
+    "findings": 0,
+    "rule_descriptors": 34,
+    "execution_success": true
+  },
+  "discarded": {
+    "left_count": 116,
+    "right_count": 116,
+    "matched": 116,
+    "left_only": [],
+    "right_only": [],
+    "exact_match": true
+  },
+  "duration_census": {
+    "left_count": 13,
+    "right_count": 26,
+    "matched": 13,
+    "left_only": [],
+    "right_only": [
+      [
+        "cmd/ask.go",
+        110,
+        1
+      ],
+      [
+        "cmd/init.go",
+        250,
+        1
+      ],
+      [
+        "cmd/models.go",
+        70,
+        1
+      ],
+      [
+        "cmd/ping.go",
+        186,
+        1
+      ],
+      [
+        "cmd/ping.go",
+        187,
+        1
+      ],
+      [
+        "cmd/update.go",
+        284,
+        1
+      ],
+      [
+        "cmd/update.go",
+        353,
+        1
+      ],
+      [
+        "cmd/update.go",
+        354,
+        1
+      ],
+      [
+        "internal/app/engine.go",
+        142,
+        1
+      ],
+      [
+        "internal/app/engine.go",
+        143,
+        1
+      ],
+      [
+        "internal/gateway/client.go",
+        45,
+        1
+      ],
+      [
+        "internal/gateway/client.go",
+        52,
+        1
+      ],
+      [
+        "internal/gateway/client.go",
+        53,
+        1
+      ]
+    ],
+    "exact_match": false
+  },
+  "duration_flow_rows": 17
+}

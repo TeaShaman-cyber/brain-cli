@@ -1,0 +1,3 @@
+"path","line","col","callee"
+"fixture.go",66,47,"io.ReadAll"
+"fixture.go",67,39,"fmt.Fprint"

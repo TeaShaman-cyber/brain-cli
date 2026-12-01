@@ -1,0 +1,13 @@
+cmd/ask.go 110 const heartbeatInterval = 15 * time.Second
+cmd/init.go 250 g := gateway.New(cfg.BaseURL, cfg.APIKey, 10*time.Second)
+cmd/models.go 70 g := gateway.New(cfg.BaseURL, cfg.APIKey, 30*time.Second)
+cmd/ping.go 186 if perProbe < 5*time.Second {
+cmd/ping.go 187 perProbe = 5 * time.Second
+cmd/update.go 284 httpClient := gateway.NewHTTPClient(15 * time.Second)
+cmd/update.go 353 Timeout:   15 * time.Second,
+cmd/update.go 354 Transport: gateway.NewHTTPClient(15 * time.Second).Transport,
+internal/app/engine.go 142 if d > 8*time.Second {
+internal/app/engine.go 143 d = 8 * time.Second
+internal/gateway/client.go 45 tr.TLSHandshakeTimeout = 10 * time.Second
+internal/gateway/client.go 52 TLSHandshakeTimeout: 10 * time.Second,
+internal/gateway/client.go 53 IdleConnTimeout:     90 * time.Second,

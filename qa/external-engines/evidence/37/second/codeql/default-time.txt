@@ -1,0 +1,23 @@
+	Command being timed: "/home/runner/work/_temp/external-codeql/codeql/codeql database analyze /home/runner/work/_temp/external-codeql/source-db codeql/go-queries:codeql-suites/go-code-scanning.qls --format=sarifv2.1.0 --output=/home/runner/work/_temp/external-codeql/evidence/default.sarif --threads=2 --ram=6000"
+	User time (seconds): 36.93
+	System time (seconds): 1.33
+	Percent of CPU this job got: 335%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:11.41
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1528896
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 17
+	Minor (reclaiming a frame) page faults: 462566
+	Voluntary context switches: 55351
+	Involuntary context switches: 30317
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 67960
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

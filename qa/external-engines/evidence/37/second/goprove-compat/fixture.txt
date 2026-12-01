@@ -1,0 +1,7 @@
+ Warning: fixture.go:53:60 possible division by zero 
+ Warning: fixture.go:63:11 possible integer overflow 
+ Warning: fixture.go:65:48 possible integer overflow 
+ Error: fixture.go:46:43 nil dereference of nil pointer — value is always nil 
+ Error: fixture.go:58:52 proven integer overflow 
+
+ Summary: 2 bugs, 3 warnings.

@@ -1,0 +1,5 @@
+go: downloading github.com/stretchr/testify v1.11.1
+go: downloading github.com/davecgh/go-spew v1.1.1
+go: downloading github.com/pmezard/go-difflib v1.0.0
+ok  	github.com/ahmedaabouzied/goprove/pkg/analysis	9.169s
+ok  	github.com/ahmedaabouzied/goprove/pkg/loader	8.359s
