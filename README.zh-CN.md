@@ -121,7 +121,6 @@ done < tickets.tsv
 {"intent":{"type":"choice","instructions":"这条工单的主要意图是什么",
   "criteria":{"billing":"扣费、退款、发票、价格疑问","bug":"功能报错或结果不符合预期","howto":"询问怎么操作或怎么配置"}}}
 ```
-```
 
 **既然有 ask，为什么还要 decide？** 两者回答的是不同性质的问题：
 

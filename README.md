@@ -126,7 +126,6 @@ done < tickets.tsv
 {"intent":{"type":"choice","instructions":"what is this ticket mainly about",
   "criteria":{"billing":"charges, refunds, invoices, pricing questions","bug":"errors or results that do not match expectations","howto":"asking how to operate or configure something"}}}
 ```
-```
 
 **Why decide when ask already exists?** They answer different kinds of questions:
 
