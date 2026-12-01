@@ -47,3 +47,6 @@ cmp "$out/field_projection.jsonl" "$out/dependency-dispatch/field_projection.jso
 python3 -B "$tool_dir/field_contracts.py" "$out" "$out/fields"
 python3 -B "$tool_dir/interval_flow.py" "$out" "$out/interval-field-flow" --field-seeds "$out/fields/seeds.json"
 (cd "$out" && duckdb -bail codegraph.duckdb < "$tool_dir/field_contracts.sql") | tee "$out/field-contracts-report.txt"
+python3 -B "$tool_dir/arithmetic_witnesses.py" "$out/interval-field-flow/operations.csv" "$out/arithmetic-witnesses"
+go run "$out/arithmetic-witnesses/replay.go" | tee "$out/arithmetic-replay.txt"
+(cd "$out" && duckdb -bail codegraph.duckdb < "$tool_dir/arithmetic_witnesses.sql") | tee "$out/arithmetic-witnesses-report.txt"
