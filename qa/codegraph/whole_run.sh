@@ -50,3 +50,6 @@ python3 -B "$tool_dir/interval_flow.py" "$out" "$out/interval-field-flow" --fiel
 python3 -B "$tool_dir/arithmetic_witnesses.py" "$out/interval-field-flow/operations.csv" "$out/arithmetic-witnesses"
 go run "$out/arithmetic-witnesses/replay.go" | tee "$out/arithmetic-replay.txt"
 (cd "$out" && duckdb -bail codegraph.duckdb < "$tool_dir/arithmetic_witnesses.sql") | tee "$out/arithmetic-witnesses-report.txt"
+python3 -B "$tool_dir/symbolic_paths.py" "$out/numeric_projection.jsonl" "$out/interval-field-flow/operations.csv" "$out/symbolic-paths"
+python3 -B "$tool_dir/verify_symbolic_paths.py" "$out" "$out/symbolic-paths" | tee "$out/symbolic-verification.json"
+(cd "$out" && duckdb -bail codegraph.duckdb < "$tool_dir/symbolic_paths.sql") | tee "$out/symbolic-paths-report.txt"

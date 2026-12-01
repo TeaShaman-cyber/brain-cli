@@ -35,6 +35,14 @@ type numGuard struct {
 	Op      string `json:"op"`
 	Literal string `json:"literal"`
 }
+type numRelation struct {
+	Block int    `json:"block"`
+	True  int    `json:"true"`
+	False int    `json:"false"`
+	Left  string `json:"left"`
+	Right string `json:"right"`
+	Op    string `json:"op"`
+}
 type numSink struct {
 	Block   int    `json:"block"`
 	Ordinal int    `json:"ordinal"`
@@ -63,6 +71,7 @@ type numFunction struct {
 	CFG        [][2]int           `json:"cfg"`
 	Nodes      map[string]numNode `json:"nodes"`
 	Guards     []numGuard         `json:"guards"`
+	Relations  []numRelation      `json:"relations,omitempty"`
 	Sinks      []numSink          `json:"sinks"`
 	Memory     []numMemory        `json:"memory,omitempty"`
 	Returns    []numReturn        `json:"returns,omitempty"`
@@ -114,7 +123,7 @@ func exportNumeric(out string, funcs []*ssa.Function, ids map[*ssa.Function]stri
 		"github.com/icheer/brain-cli/internal/draw.New":               3,
 		"github.com/icheer/brain-cli/internal/app.FetchModels":        2,
 	}
-	arithmetic := map[token.Token]string{token.ADD: "add", token.SUB: "sub", token.MUL: "mul"}
+	arithmetic := map[token.Token]string{token.ADD: "add", token.SUB: "sub", token.MUL: "mul", token.QUO: "div"}
 	reverse := map[token.Token]string{token.LSS: ">", token.LEQ: ">=", token.GTR: "<", token.GEQ: "<=", token.EQL: "==", token.NEQ: "!="}
 	for _, f := range funcs {
 		row := numFunction{Function: ids[f], Blocks: []int{}, CFG: [][2]int{}, Nodes: map[string]numNode{}, Guards: []numGuard{}, Sinks: []numSink{}}
@@ -265,6 +274,12 @@ func exportNumeric(out string, funcs []*ssa.Function, ids map[*ssa.Function]stri
 							id, lit, op = get(comp.X), c, comp.Op.String()
 						} else if c, ok := intLiteral(comp.X); ok {
 							id, lit, op = get(comp.Y), c, reverse[comp.Op]
+						}
+						if id == "" {
+							a, bv := get(comp.X), get(comp.Y)
+							if a != "" && bv != "" {
+								row.Relations = append(row.Relations, numRelation{b.Index, b.Succs[0].Index, b.Succs[1].Index, a, bv, comp.Op.String()})
+							}
 						}
 						if id != "" {
 							row.Guards = append(row.Guards, numGuard{b.Index, b.Succs[0].Index, b.Succs[1].Index, id, op, lit})
