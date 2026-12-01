@@ -1,0 +1,5 @@
+function,cell,block,ordinal,definitions,lo,hi,status
+(*github.com/icheer/brain-cli/cmd.lockedWriter).Write,i:0:0,0,14,1,-9223372036854775808,9223372036854775807,RD_LINKED
+(*github.com/icheer/brain-cli/cmd.lockedWriter).Write,i:0:0,1,0,0,-9223372036854775808,9223372036854775807,UNKNOWN_NOT_VISITED
+(*github.com/icheer/brain-cli/cmd.writeObserver).Write,i:0:0,6,3,1,-9223372036854775808,9223372036854775807,RD_LINKED
+(*github.com/icheer/brain-cli/cmd.writeObserver).Write,i:0:0,1,0,0,-9223372036854775808,9223372036854775807,UNKNOWN_NOT_VISITED

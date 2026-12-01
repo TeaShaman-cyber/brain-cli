@@ -1,0 +1,763 @@
+source functions=250 packages=9
+	github.com/icheer/brain-cli		coverage: 0.0% of statements
+ok  	github.com/icheer/brain-cli/cmd	13.299s	coverage: 78.8% of statements in ./...
+ok  	github.com/icheer/brain-cli/internal/app	8.501s	coverage: 10.9% of statements in ./...
+ok  	github.com/icheer/brain-cli/internal/config	1.051s	coverage: 1.6% of statements in ./...
+ok  	github.com/icheer/brain-cli/internal/decide	5.160s	coverage: 4.1% of statements in ./...
+ok  	github.com/icheer/brain-cli/internal/draw	2.961s	coverage: 7.3% of statements in ./...
+	github.com/icheer/brain-cli/internal/exitcode		coverage: 0.0% of statements
+ok  	github.com/icheer/brain-cli/internal/gateway	2.171s	coverage: 5.7% of statements in ./...
+ok  	github.com/icheer/brain-cli/internal/i18n	1.040s	coverage: 0.5% of statements in ./...
+measured=185 unmeasured=1
+('cmd/config.go', 267, 'cfgSetValue', 23, 0.39299999999999996, 141.31007924699998)
+('cmd/council.go', 351, 'runCouncil', 90, 0.8640000000000001, 110.37519359999996)
+('cmd/errors.go', 61, 'errorTypeForCode', 8, 0.0, 72.0)
+('cmd/draw.go', 168, 'runDraw', 62, 0.873, 69.873984252)
+('cmd/compare.go', 166, 'runCompare', 60, 0.866, 68.6619744)
+('cmd/ask.go', 138, 'runAsk', 59, 0.885, 64.294165875)
+('internal/config/config.go', 103, 'Load', 25, 0.633, 55.894289375)
+('cmd/decide.go', 145, 'runDecide', 46, 0.8690000000000001, 50.75696055599999)
+('cmd/init.go', 66, 'runInit', 37, 0.802, 47.62671464799999)
+('internal/gateway/sse.go', 76, '(*Client).ChatCompletionStream', 44, 0.958, 44.143434368)
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = count(DISTINCT id))) THEN ('unique functions PASS') ELSE "error"('duplicate function ID') END │
+│                                                          varchar                                                          │
+├───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ unique functions PASS                                                                                                     │
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('call endpoints PASS') ELSE "error"('missing static local target') END │
+│                                                   varchar                                                    │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ call endpoints PASS                                                                                          │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('CFG endpoints PASS') ELSE "error"('missing CFG block') END │
+│                                              varchar                                              │
+├───────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ CFG endpoints PASS                                                                                │
+└───────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('def-use endpoints PASS') ELSE "error"('missing SSA instruction') END │
+│                                                   varchar                                                   │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ def-use endpoints PASS                                                                                      │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('metric keys PASS') ELSE "error"('ambiguous function metric key') END │
+│                                                   varchar                                                   │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ metric keys PASS                                                                                            │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌──────────────┬──────────────┐
+│     kind     │ count_star() │
+│   varchar    │    int64     │
+├──────────────┼──────────────┤
+│ functions    │          250 │
+│ blocks       │         2459 │
+│ cfg          │         2885 │
+│ instructions │        15941 │
+│ calls        │         2296 │
+│ defuse       │        15806 │
+└──────────────┴──────────────┘
+┌─────────────────┬──────────────┐
+│   resolution    │ count_star() │
+│     varchar     │    int64     │
+├─────────────────┼──────────────┤
+│ static_external │          980 │
+│ static_local    │          944 │
+│ builtin         │          293 │
+│ interface       │           51 │
+│ indirect        │           28 │
+└─────────────────┴──────────────┘
+┌──────────┬────────────┐
+│ measured │ unmeasured │
+│  int64   │   int64    │
+├──────────┼────────────┤
+│      185 │         65 │
+└──────────┴────────────┘
+┌──────────────────────┬───────────────────────────┬───────┬────────────┬──────────────┬────────┐
+│         name         │           path            │ line  │ complexity │ coverage_pct │  crap  │
+│       varchar        │          varchar          │ int64 │   int64    │    double    │ double │
+├──────────────────────┼───────────────────────────┼───────┼────────────┼──────────────┼────────┤
+│ cfgSetValue          │ cmd/config.go             │   267 │         23 │         39.3 │ 141.31 │
+│ runCouncil           │ cmd/council.go            │   351 │         90 │         86.4 │ 110.38 │
+│ errorTypeForCode     │ cmd/errors.go             │    61 │          8 │          0.0 │   72.0 │
+│ runDraw              │ cmd/draw.go               │   168 │         62 │         87.3 │  69.87 │
+│ runCompare           │ cmd/compare.go            │   166 │         60 │         86.6 │  68.66 │
+│ runAsk               │ cmd/ask.go                │   138 │         59 │         88.5 │  64.29 │
+│ Load                 │ internal/config/config.go │   103 │         25 │         63.3 │  55.89 │
+│ runDecide            │ cmd/decide.go             │   145 │         46 │         86.9 │  50.76 │
+│ runInit              │ cmd/init.go               │    66 │         37 │         80.2 │  47.63 │
+│ ChatCompletionStream │ internal/gateway/sse.go   │    76 │         44 │         95.8 │  44.14 │
+│ gemini               │ internal/draw/draw.go     │   374 │         28 │         84.7 │  30.81 │
+│ openai               │ internal/draw/draw.go     │   222 │         29 │         88.4 │  30.31 │
+│ runUpdate            │ cmd/update.go             │    88 │         28 │         86.3 │  30.02 │
+│ newConfigCmd         │ cmd/config.go             │    27 │         18 │         71.7 │  25.34 │
+│ runPing              │ cmd/ping.go               │    83 │         22 │         82.8 │  24.46 │
+└──────────────────────┴───────────────────────────┴───────┴────────────┴──────────────┴────────┘
+  15 rows                                                                             6 columns
+┌────────────────────┬─────────────────────────────┬───────┬────────┬─────────────────────┬─────────┐
+│        name        │            path             │ line  │  crap  │ statement_coverage  │ callers │
+│      varchar       │           varchar           │ int64 │ double │       double        │  int64  │
+├────────────────────┼─────────────────────────────┼───────┼────────┼─────────────────────┼─────────┤
+│ Load               │ internal/config/config.go   │   103 │  55.89 │               0.633 │      11 │
+│ errorTypeForCode   │ cmd/errors.go               │    61 │   72.0 │                 0.0 │       6 │
+│ Path               │ internal/config/config.go   │    78 │   2.15 │               0.667 │       6 │
+│ tooLargeMsg        │ cmd/ask.go                  │   504 │   2.15 │               0.667 │       5 │
+│ RetryAfter         │ internal/gateway/client.go  │   189 │   9.15 │               0.556 │       4 │
+│ humanCount         │ cmd/ask.go                  │   481 │   2.15 │               0.667 │       4 │
+│ Save               │ internal/config/config.go   │   192 │    8.3 │                 0.6 │       3 │
+│ humanMillis        │ cmd/ping.go                 │   228 │   2.15 │               0.667 │       3 │
+│ download           │ internal/draw/draw.go       │   533 │  11.99 │               0.667 │       2 │
+│ worstErrCode       │ cmd/council.go              │   814 │  10.91 │               0.643 │       2 │
+│ humanBytes         │ cmd/ask.go                  │   489 │    5.2 │               0.375 │       2 │
+│ decodeB64          │ internal/draw/draw.go       │   580 │   2.15 │               0.667 │       2 │
+│ firstLine          │ cmd/compare.go              │   505 │   2.15 │               0.667 │       2 │
+│ cfgSetValue        │ cmd/config.go               │   267 │ 141.31 │ 0.39299999999999996 │       1 │
+│ mapErrorCodeString │ internal/gateway/sse.go     │   280 │   19.1 │ 0.28600000000000003 │       1 │
+│ installerArgs      │ cmd/update.go               │   418 │  18.17 │                0.65 │       1 │
+│ errEventCode       │ internal/gateway/sse.go     │   260 │   16.4 │                 0.6 │       1 │
+│ writeCache         │ internal/app/modelscache.go │    85 │  13.27 │               0.565 │       1 │
+│ setPositiveInt     │ cmd/config.go               │   319 │   12.0 │                 0.0 │       1 │
+│ isStdinPiped       │ cmd/root.go                 │   132 │   12.0 │                 0.0 │       1 │
+│ newHelpCmd         │ cmd/root.go                 │    36 │   8.66 │ 0.14300000000000002 │       1 │
+│ userPath           │ internal/config/config.go   │    85 │    6.0 │                 0.0 │       1 │
+│ cleanupOld         │ cmd/update.go               │   475 │    6.0 │                 0.0 │       1 │
+│ ReadCachedModels   │ internal/app/modelscache.go │    61 │    6.0 │                 0.0 │       1 │
+│ defaultEditor      │ cmd/config.go               │   208 │   2.15 │               0.667 │       1 │
+└────────────────────┴─────────────────────────────┴───────┴────────┴─────────────────────┴─────────┘
+  25 rows                                                                                 6 columns
+┌─────────────────────────────┬────────────────────┬────────┬─────────────────────┬───────────────────────────────────────────────────────────────────────────────────┬────────────┐
+│            path             │        name        │  crap  │ statement_coverage  │                                       roots                                       │ root_count │
+│           varchar           │      varchar       │ double │       double        │                                     varchar[]                                     │   int64    │
+├─────────────────────────────┼────────────────────┼────────┼─────────────────────┼───────────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ internal/config/config.go   │ Load               │  55.89 │               0.633 │ [runAsk, runCompare, runCouncil, runDecide, runDraw, runInit, runModels, runPing] │          8 │
+│ internal/config/config.go   │ userPath           │    6.0 │                 0.0 │ [runAsk, runCompare, runCouncil, runDecide, runDraw, runInit, runModels, runPing] │          8 │
+│ internal/config/config.go   │ Path               │   2.15 │               0.667 │ [runAsk, runCompare, runCouncil, runDecide, runDraw, runInit, runModels, runPing] │          8 │
+│ internal/gateway/client.go  │ RetryAfter         │   9.15 │               0.556 │ [runAsk, runCompare, runDecide, runDraw, runInit, runModels, runPing]             │          7 │
+│ cmd/errors.go               │ errorTypeForCode   │   72.0 │                 0.0 │ [runAsk, runCompare, runCouncil, runDecide, runDraw, runPing]                     │          6 │
+│ cmd/ask.go                  │ humanBytes         │    5.2 │               0.375 │ [runAsk, runCompare, runCouncil, runDecide, runDraw]                              │          5 │
+│ cmd/ask.go                  │ tooLargeMsg        │   2.15 │               0.667 │ [runAsk, runCompare, runCouncil, runDecide, runDraw]                              │          5 │
+│ internal/gateway/sse.go     │ mapErrorCodeString │   19.1 │ 0.28600000000000003 │ [runAsk, runCompare, runPing]                                                     │          3 │
+│ internal/gateway/sse.go     │ errEventCode       │   16.4 │                 0.6 │ [runAsk, runCompare, runPing]                                                     │          3 │
+│ cmd/ping.go                 │ humanMillis        │   2.15 │               0.667 │ [runDecide, runDraw, runPing]                                                     │          3 │
+│ cmd/ask.go                  │ humanCount         │   2.15 │               0.667 │ [runAsk, runCompare, runCouncil]                                                  │          3 │
+│ cmd/council.go              │ worstErrCode       │  10.91 │               0.643 │ [runCompare, runCouncil]                                                          │          2 │
+│ cmd/compare.go              │ firstLine          │   2.15 │               0.667 │ [runCompare, runCouncil]                                                          │          2 │
+│ cmd/update.go               │ installerArgs      │  18.17 │                0.65 │ [runUpdate]                                                                       │          1 │
+│ internal/app/modelscache.go │ writeCache         │  13.27 │               0.565 │ [runModels]                                                                       │          1 │
+│ internal/draw/draw.go       │ download           │  11.99 │               0.667 │ [runDraw]                                                                         │          1 │
+│ cmd/root.go                 │ newHelpCmd         │   8.66 │ 0.14300000000000002 │ [runContext]                                                                      │          1 │
+│ internal/config/config.go   │ Save               │    8.3 │                 0.6 │ [runInit]                                                                         │          1 │
+│ cmd/update.go               │ cleanupOld         │    6.0 │                 0.0 │ [runUpdate]                                                                       │          1 │
+│ internal/app/modelscache.go │ ReadCachedModels   │    6.0 │                 0.0 │ [runAsk]                                                                          │          1 │
+│ internal/draw/draw.go       │ decodeB64          │   2.15 │               0.667 │ [runDraw]                                                                         │          1 │
+│ internal/draw/draw.go       │ nonzero            │   2.15 │               0.667 │ [runDraw]                                                                         │          1 │
+└─────────────────────────────┴────────────────────┴────────┴─────────────────────┴───────────────────────────────────────────────────────────────────────────────────┴────────────┘
+  22 rows                                                                                                                                                                6 columns
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('dynamic local endpoints PASS') ELSE "error"('missing candidate target') END │
+│                                                      varchar                                                       │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ dynamic local endpoints PASS                                                                                       │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('dynamic callsites PASS') ELSE "error"('missing dynamic callsite') END │
+│                                                   varchar                                                    │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ dynamic callsites PASS                                                                                       │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('boundary callsites PASS') ELSE "error"('invalid boundary') END │
+│                                                varchar                                                │
+├───────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ boundary callsites PASS                                                                               │
+└───────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('argument/parameter slots PASS') ELSE "error"('argument/parameter mismatch') END │
+│                                                        varchar                                                         │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ argument/parameter slots PASS                                                                                          │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('normal continuations PASS') ELSE "error"('missing continuation') END │
+│                                                   varchar                                                   │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ normal continuations PASS                                                                                   │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('candidate superset PASS') ELSE "error"('candidate graph lost static paths') END │
+│                                                        varchar                                                         │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ candidate superset PASS                                                                                                │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────┬──────────────┐
+│        kind        │ count_star() │
+│      varchar       │    int64     │
+├────────────────────┼──────────────┤
+│ dynamic_candidates │          981 │
+│ boundary_records   │         8718 │
+│ matched_returns    │         2175 │
+│ static_pairs       │         1815 │
+│ possible_pairs     │         3331 │
+└────────────────────┴──────────────┘
+┌──────────────────┬───────────────────────────────┬───────┬────────┬────────┬──────────────────┬───────────────┐
+│       name       │             path              │ line  │  crap  │ fan_in │ static_ancestors │ command_roots │
+│     varchar      │            varchar            │ int64 │ double │ int64  │      int64       │     int64     │
+├──────────────────┼───────────────────────────────┼───────┼────────┼────────┼──────────────────┼───────────────┤
+│ Detect           │ internal/i18n/i18n.go         │    26 │    5.0 │      2 │              111 │            10 │
+│ fromLocale       │ internal/i18n/i18n.go         │    42 │    2.0 │      1 │              112 │            10 │
+│ Tf               │ internal/i18n/i18n.go         │    58 │    2.0 │     36 │               60 │            10 │
+│ T                │ internal/i18n/i18n.go         │    50 │    2.0 │     63 │               91 │            10 │
+│ ReadAllLimited   │ internal/gateway/readlimit.go │    11 │    2.0 │      8 │               34 │             9 │
+│ NewHTTPClient    │ internal/gateway/client.go    │    59 │    1.0 │      5 │               25 │             9 │
+│ Fail             │ internal/exitcode/exitcode.go │    32 │    1.0 │     16 │               26 │             9 │
+│ Load             │ internal/config/config.go     │   103 │  55.89 │     11 │               20 │             8 │
+│ userPath         │ internal/config/config.go     │    85 │    6.0 │      1 │               25 │             8 │
+│ Truncate         │ internal/gateway/client.go    │   216 │   5.03 │      6 │               40 │             8 │
+│ OpenAIBase       │ internal/gateway/client.go    │    29 │   3.04 │      5 │               29 │             8 │
+│ Path             │ internal/config/config.go     │    78 │   2.15 │      6 │               24 │             8 │
+│ applyUserAgent   │ cmd/root.go                   │   119 │    2.0 │      8 │               18 │             8 │
+│ Default          │ internal/config/config.go     │    55 │    1.0 │      4 │               22 │             8 │
+│ RetryAfter       │ internal/gateway/client.go    │   189 │   9.15 │      4 │               30 │             7 │
+│ exitCodeFor      │ cmd/errors.go                 │    12 │    6.0 │      9 │               18 │             7 │
+│ IsTimeout        │ internal/gateway/client.go    │   206 │    3.0 │      5 │               31 │             7 │
+│ errorTypeForCode │ cmd/errors.go                 │    61 │   72.0 │      6 │               19 │             6 │
+│ New              │ internal/gateway/client.go    │    78 │    1.0 │      6 │               14 │             6 │
+│ errorTypeInfo    │ cmd/errors.go                 │    33 │   9.65 │      7 │               17 │             5 │
+└──────────────────┴───────────────────────────────┴───────┴────────┴────────┴──────────────────┴───────────────┘
+  20 rows                                                                                             7 columns
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('all source function syntax represented PASS') ELSE "error"('unrepresented source function') END │
+│                                                                varchar                                                                 │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ all source function syntax represented PASS                                                                                            │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌─────────────┬───────────┬──────────────┐
+│ syntax_kind │ ssa_count │ count_star() │
+│   varchar   │   int64   │    int64     │
+├─────────────┼───────────┼──────────────┤
+│ declaration │         1 │          185 │
+│ literal     │         1 │           65 │
+└─────────────┴───────────┴──────────────┘
+static vertices 250 edges 474 reachable_pairs 1815 SCCs 250 nontrivial 0 Wolfram MATCH
+possible vertices 250 edges 882 reachable_pairs 3331 SCCs 245 nontrivial 2 Wolfram MATCH
+static 250 certificates evaluated in Lean; generic checker theorem kernel checked
+possible 250 certificates evaluated in Lean; generic checker theorem kernel checked
+static {"vertices": 250, "distance_pairs": 62500, "reachable_pairs": 1815, "diameter_of_reachable_pairs": 7, "distance_sha256": "caaeb9fe3573ca580dff288c7b0878b8d1265b67b7a713794668a117542acd29", "components": 250, "condensation_edges": 474, "wolfram": "MATCH", "nontrivial_components": []}
+possible {"vertices": 250, "distance_pairs": 62500, "reachable_pairs": 3331, "diameter_of_reachable_pairs": 8, "distance_sha256": "c5d1d4bb7176d024cfd46e588fa935f662524f56190b28c7815b86fdf77f19ba", "components": 245, "condensation_edges": 754, "wolfram": "MATCH", "nontrivial_components": [["(*github.com/icheer/brain-cli/cmd.lockedWriter).Write", "(*github.com/icheer/brain-cli/cmd.writeObserver).Write"], ["github.com/icheer/brain-cli/cmd.runAsk$2", "github.com/icheer/brain-cli/cmd.runCompare$3", "github.com/icheer/brain-cli/cmd.runDecide$2", "github.com/icheer/brain-cli/cmd.runDraw$2", "github.com/icheer/brain-cli/cmd.runUpdate$1"]]}
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('distance endpoints PASS') ELSE "error"('invalid distance endpoint') END │
+│                                                    varchar                                                     │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ distance endpoints PASS                                                                                        │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('distance closure parity PASS') ELSE "error"('distance closure mismatch') END │
+│                                                       varchar                                                       │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ distance closure parity PASS                                                                                        │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('condensation order PASS') ELSE "error"('condensation is not acyclic') END │
+│                                                     varchar                                                      │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ condensation order PASS                                                                                          │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌──────────┬───────┬───────────┬──────────────┐
+│  layer   │ pairs │ reachable │ max_shortest │
+│ varchar  │ int64 │   int64   │    int64     │
+├──────────┼───────┼───────────┼──────────────┤
+│ static   │ 62500 │      1815 │            7 │
+│ possible │ 62500 │      3331 │            8 │
+└──────────┴───────┴───────────┴──────────────┘
+{"labels": ["context_create", "error_construct", "error_inspect", "file_close", "file_metadata", "file_read", "file_remove", "file_rename", "file_write", "http_request", "opaque_external", "process_launch", "unmodeled_local", "unresolved_dispatch"], "seed_callsites": 1075, "seed_facts": 290, "layers": {"static": {"facts": 570, "worklist_updates": 138, "digest": "d172f69f3ddc2e40701295c357a58604917c15c5b2ce57f0cfa7d960741b81d9", "counts": {"context_create": 14, "error_construct": 55, "error_inspect": 59, "file_close": 19, "file_metadata": 38, "file_read": 33, "file_remove": 15, "file_rename": 14, "file_write": 12, "http_request": 34, "opaque_external": 198, "process_launch": 4, "unresolved_dispatch": 75}, "wolfram": "MATCH"}, "possible": {"facts": 603, "worklist_updates": 164, "digest": "79846ec9808eedc430bf9a3d4c429a6f1e8a434c2512f4c510cbc098d462b1c7", "counts": {"context_create": 17, "error_construct": 58, "error_inspect": 65, "file_close": 19, "file_metadata": 48, "file_read": 33, "file_remove": 15, "file_rename": 14, "file_write": 12, "http_request": 40, "opaque_external": 203, "process_launch": 4, "unresolved_dispatch": 75}, "wolfram": "MATCH"}}}
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('effect fixed-point parity PASS') ELSE "error"('effect fixed point mismatch') END │
+│                                                         varchar                                                         │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ effect fixed-point parity PASS                                                                                          │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌────────────────┬───────────────┬───────┬────────┬──────────────────────────────────────────┐
+│      name      │     path      │ line  │  crap  │                 effects                  │
+│    varchar     │    varchar    │ int64 │ double │                varchar[]                 │
+├────────────────┼───────────────┼───────┼────────┼──────────────────────────────────────────┤
+│ runDraw        │ cmd/draw.go   │   168 │  69.87 │ [file_metadata, file_rename, file_write] │
+│ runInit        │ cmd/init.go   │    66 │  47.63 │ [file_metadata, file_rename, file_write] │
+│ runModels      │ cmd/models.go │    54 │  14.08 │ [file_metadata, file_rename, file_write] │
+│ saveImage      │ cmd/draw.go   │   504 │  11.95 │ [file_metadata, file_rename, file_write] │
+│ newModelsCmd$1 │ cmd/models.go │    39 │   NULL │ [file_metadata, file_rename, file_write] │
+│ newConfigCmd$3 │ cmd/config.go │    79 │   NULL │ [file_metadata, file_rename, file_write] │
+│ newInitCmd$1   │ cmd/init.go   │    56 │   NULL │ [file_metadata, file_rename, file_write] │
+│ newConfigCmd$5 │ cmd/config.go │   123 │   NULL │ [file_metadata, file_rename, file_write] │
+│ newDrawCmd$1   │ cmd/draw.go   │   111 │   NULL │ [file_metadata, file_rename, file_write] │
+└────────────────┴───────────────┴───────┴────────┴──────────────────────────────────────────┘
+'EffectFixpoint.monotone' does not depend on any axioms
+'EffectFixpoint.fixed' does not depend on any axioms
+'EffectFixpoint.least' does not depend on any axioms
+┌───────────────────────────────────────────┬─────────────┬───────────────┬────────────┬──────────────┬────────────────┬─────────────┬───────────┬─────────────┐
+│                function_id                │ check_block │ check_ordinal │ check_line │ rename_block │ rename_ordinal │ rename_line │ def_block │ def_ordinal │
+│                  varchar                  │    int64    │     int64     │   int64    │    int64     │     int64      │    int64    │   int64   │    int64    │
+├───────────────────────────────────────────┼─────────────┼───────────────┼────────────┼──────────────┼────────────────┼─────────────┼───────────┼─────────────┤
+│ github.com/icheer/brain-cli/cmd.runUpdate │          29 │             0 │        189 │           33 │              0 │         189 │         0 │           2 │
+│ github.com/icheer/brain-cli/cmd.runUpdate │          41 │             0 │        213 │           44 │              0 │         218 │         0 │           2 │
+│ github.com/icheer/brain-cli/cmd.saveImage │          12 │             8 │        526 │           16 │              1 │         533 │        12 │           7 │
+└───────────────────────────────────────────┴─────────────┴───────────────┴────────────┴──────────────┴────────────────┴─────────────┴───────────┴─────────────┘
+┌─────────────────────────────────────────────────────────────────────────────┬───────┬─────────┬──────────────┬────────────────┬────────────────┐
+│                                 function_id                                 │ block │ ordinal │ request_line │ matched_closes │     status     │
+│                                   varchar                                   │ int64 │  int64  │    int64     │     int64      │    varchar     │
+├─────────────────────────────────────────────────────────────────────────────┼───────┼─────────┼──────────────┼────────────────┼────────────────┤
+│ (*github.com/icheer/brain-cli/internal/decide.Client).post                  │     5 │       2 │          141 │              1 │ CLOSE_EVIDENCE │
+│ (*github.com/icheer/brain-cli/internal/draw.Client).download                │     2 │       6 │          539 │              1 │ CLOSE_EVIDENCE │
+│ (*github.com/icheer/brain-cli/internal/draw.Client).post                    │     8 │       2 │          501 │              1 │ CLOSE_EVIDENCE │
+│ (*github.com/icheer/brain-cli/internal/gateway.Client).ChatCompletionStream │     7 │       2 │           98 │              1 │ CLOSE_EVIDENCE │
+│ (*github.com/icheer/brain-cli/internal/gateway.Client).do                   │     8 │       2 │          159 │              1 │ CLOSE_EVIDENCE │
+│ github.com/icheer/brain-cli/cmd.fetchLatestTag                              │    10 │       0 │          299 │              1 │ CLOSE_EVIDENCE │
+│ github.com/icheer/brain-cli/cmd.fetchLatestTagViaRedirect                   │     4 │       3 │          364 │              1 │ CLOSE_EVIDENCE │
+└─────────────────────────────────────────────────────────────────────────────┴───────┴─────────┴──────────────┴────────────────┴────────────────┘
+┌────────────────┬───────────────┬───────┬────────┬───────────────────────────────────────────┬────────────┬─────────────┐
+│      name      │     path      │ line  │  crap  │              source_function              │ check_line │ rename_line │
+│    varchar     │    varchar    │ int64 │ double │                  varchar                  │   int64    │    int64    │
+├────────────────┼───────────────┼───────┼────────┼───────────────────────────────────────────┼────────────┼─────────────┤
+│ newUpdateCmd$1 │ cmd/update.go │    76 │   NULL │ github.com/icheer/brain-cli/cmd.runUpdate │        189 │         189 │
+│ newUpdateCmd$1 │ cmd/update.go │    76 │   NULL │ github.com/icheer/brain-cli/cmd.runUpdate │        213 │         218 │
+│ runUpdate      │ cmd/update.go │    88 │  30.02 │ github.com/icheer/brain-cli/cmd.runUpdate │        189 │         189 │
+│ runUpdate      │ cmd/update.go │    88 │  30.02 │ github.com/icheer/brain-cli/cmd.runUpdate │        213 │         218 │
+│ newDrawCmd$1   │ cmd/draw.go   │   111 │   NULL │ github.com/icheer/brain-cli/cmd.saveImage │        526 │         533 │
+│ runDraw        │ cmd/draw.go   │   168 │  69.87 │ github.com/icheer/brain-cli/cmd.saveImage │        526 │         533 │
+│ saveImage      │ cmd/draw.go   │   504 │  11.95 │ github.com/icheer/brain-cli/cmd.saveImage │        526 │         533 │
+└────────────────┴───────────────┴───────┴────────┴───────────────────────────────────────────┴────────────┴─────────────┘
+┌──────────────────────────────────────────────────┬───────┬─────────┬───────┬─────────────────────┐
+│                   function_id                    │ block │ ordinal │ line  │      path_expr      │
+│                     varchar                      │ int64 │  int64  │ int64 │       varchar       │
+├──────────────────────────────────────────────────┼───────┼─────────┼───────┼─────────────────────┤
+│ github.com/icheer/brain-cli/cmd.saveImage        │    14 │       1 │   529 │ t56 + ".tmp":string │
+│ github.com/icheer/brain-cli/internal/config.Save │     6 │       1 │   205 │ t1 + ".tmp":string  │
+└──────────────────────────────────────────────────┴───────┴─────────┴───────┴─────────────────────┘
+┌──────────────────────────────────────────────┬───────┬─────────┬───────┬────────────────┬───────────────┬──────────────────────────┐
+│                 function_id                  │ block │ ordinal │ line  │ matched_defers │ matched_calls │          status          │
+│                   varchar                    │ int64 │  int64  │ int64 │     int64      │     int64     │         varchar          │
+├──────────────────────────────────────────────┼───────┼─────────┼───────┼────────────────┼───────────────┼──────────────────────────┤
+│ github.com/icheer/brain-cli/cmd.probeChain   │     6 │       9 │   194 │              0 │             1 │ EXPLICIT_CANCEL_EVIDENCE │
+│ github.com/icheer/brain-cli/cmd.runAsk       │    46 │       7 │   285 │              1 │             0 │ DEFER_EVIDENCE           │
+│ github.com/icheer/brain-cli/cmd.runCompare   │    40 │       7 │   322 │              1 │             0 │ DEFER_EVIDENCE           │
+│ github.com/icheer/brain-cli/cmd.runCouncil$5 │     0 │       3 │   595 │              1 │             0 │ DEFER_EVIDENCE           │
+│ github.com/icheer/brain-cli/cmd.runDecide    │    59 │       7 │   312 │              1 │             0 │ DEFER_EVIDENCE           │
+│ github.com/icheer/brain-cli/cmd.runDraw      │    69 │       7 │   363 │              1 │             0 │ DEFER_EVIDENCE           │
+│ github.com/icheer/brain-cli/cmd.runUpdate    │    15 │      17 │   139 │              1 │             0 │ DEFER_EVIDENCE           │
+└──────────────────────────────────────────────┴───────┴─────────┴───────┴────────────────┴───────────────┴──────────────────────────┘
+┌─────────────┬───────┬─────────┬───────┐
+│ function_id │ block │ ordinal │ line  │
+│   varchar   │ int64 │  int64  │ int64 │
+└─────────────┴───────┴─────────┴───────┘
+                 0 rows                
+┌────────────────────┬───────┬────────┐
+│       status       │ rules │ active │
+│      varchar       │ int64 │ int64  │
+├────────────────────┼───────┼────────┤
+│ BOUNDED_ADAPTATION │     5 │      4 │
+│ NOT_IMPLEMENTED    │    91 │     48 │
+└────────────────────┴───────┴────────┘
+┌─────────────────────────────────────────────────────────────────────────────┬───────┬─────────┬───────┬──────────────────┐
+│                                 function_id                                 │ block │ ordinal │ line  │      status      │
+│                                   varchar                                   │ int64 │  int64  │ int64 │     varchar      │
+├─────────────────────────────────────────────────────────────────────────────┼───────┼─────────┼───────┼──────────────────┤
+│ (*github.com/icheer/brain-cli/internal/decide.Client).post                  │     5 │       2 │   141 │ NO_BYPASS_IN_CFG │
+│ (*github.com/icheer/brain-cli/internal/draw.Client).download                │     2 │       6 │   539 │ NO_BYPASS_IN_CFG │
+│ (*github.com/icheer/brain-cli/internal/draw.Client).post                    │     8 │       2 │   501 │ NO_BYPASS_IN_CFG │
+│ (*github.com/icheer/brain-cli/internal/gateway.Client).ChatCompletionStream │     7 │       2 │    98 │ NO_BYPASS_IN_CFG │
+│ (*github.com/icheer/brain-cli/internal/gateway.Client).do                   │     8 │       2 │   159 │ NO_BYPASS_IN_CFG │
+│ github.com/icheer/brain-cli/cmd.fetchLatestTag                              │    10 │       0 │   299 │ NO_BYPASS_IN_CFG │
+│ github.com/icheer/brain-cli/cmd.fetchLatestTagViaRedirect                   │     4 │       3 │   364 │ NO_BYPASS_IN_CFG │
+└─────────────────────────────────────────────────────────────────────────────┴───────┴─────────┴───────┴──────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────┬───────┬─────────┬───────┐
+│                                 function_id                                 │ block │ ordinal │ line  │
+│                                   varchar                                   │ int64 │  int64  │ int64 │
+├─────────────────────────────────────────────────────────────────────────────┼───────┼─────────┼───────┤
+│ (*github.com/icheer/brain-cli/internal/gateway.Client).ChatCompletionStream │    13 │       4 │   108 │
+└─────────────────────────────────────────────────────────────────────────────┴───────┴─────────┴───────┘
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('error slot identity PASS') ELSE "error"('duplicate error result') END │
+│                                                   varchar                                                    │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ error slot identity PASS                                                                                     │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('forward endpoint PASS') ELSE "error"('invalid forward') END │
+│                                              varchar                                               │
+├────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ forward endpoint PASS                                                                              │
+└────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌──────────┬──────────────┐
+│  status  │ count_star() │
+│ varchar  │    int64     │
+├──────────┼──────────────┤
+│ RETURNED │          104 │
+│ UNUSED   │          164 │
+│ USED     │          200 │
+└──────────┴──────────────┘
+┌─────────────────────┐
+│ direct_return_links │
+│        int64        │
+├─────────────────────┤
+│                 106 │
+└─────────────────────┘
+┌───────────────────┐
+│ summary_relations │
+│       int64       │
+├───────────────────┤
+│               137 │
+└───────────────────┘
+┌──────────────────────────────────────────────────────┬──────────────┬────────────────┬─────────────┬────────────────────────────────────────────────┬──────────────┬──────────────────────────────────────────────────┬───────┐
+│                   origin_function                    │ origin_block │ origin_ordinal │ origin_slot │                discard_function                │ discard_line │                      callee                      │ slot  │
+│                       varchar                        │    int64     │     int64      │    int64    │                    varchar                     │    int64     │                     varchar                      │ int64 │
+├──────────────────────────────────────────────────────┼──────────────┼────────────────┼─────────────┼────────────────────────────────────────────────┼──────────────┼──────────────────────────────────────────────────┼───────┤
+│ github.com/icheer/brain-cli/cmd.resolvedExePath      │            0 │              1 │           1 │ github.com/icheer/brain-cli/cmd.runUpdate      │           90 │ github.com/icheer/brain-cli/cmd.resolvedExePath  │     1 │
+│ github.com/icheer/brain-cli/internal/config.Path     │            2 │              0 │           1 │ github.com/icheer/brain-cli/cmd.newConfigCmd$3 │           96 │ github.com/icheer/brain-cli/internal/config.Path │     1 │
+│ github.com/icheer/brain-cli/internal/config.userPath │            1 │              9 │           0 │ github.com/icheer/brain-cli/cmd.newConfigCmd$3 │           96 │ github.com/icheer/brain-cli/internal/config.Path │     1 │
+└──────────────────────────────────────────────────────┴──────────────┴────────────────┴─────────────┴────────────────────────────────────────────────┴──────────────┴──────────────────────────────────────────────────┴───────┘
+source functions=250 packages=9
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('VTA subset PASS') ELSE "error"('VTA outside initial CHA') END │
+│                                               varchar                                                │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ VTA subset PASS                                                                                      │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('dispatch endpoints PASS') ELSE "error"('invalid VTA callsite or local endpoint') END │
+│                                                           varchar                                                           │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ dispatch endpoints PASS                                                                                                     │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('static paths preserved PASS') ELSE "error"('lost static reachability') END │
+│                                                      varchar                                                      │
+├───────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ static paths preserved PASS                                                                                       │
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌──────────┬───────┬────────────┬──────────────────┬────────────┐
+│  layer   │ sites │ candidates │ local_candidates │ unresolved │
+│ varchar  │ int64 │   int128   │      int128      │   int64    │
+├──────────┼───────┼────────────┼──────────────────┼────────────┤
+│ app_cha  │    79 │        981 │              549 │         25 │
+│ app_vta  │    79 │         47 │               43 │         55 │
+│ deps_cha │    79 │      18628 │              549 │          0 │
+│ deps_vta │    79 │        608 │               67 │          1 │
+└──────────┴───────┴────────────┴──────────────────┴────────────┘
+┌───────────────┐
+│ refined_edges │
+│     int64     │
+├───────────────┤
+│           523 │
+└───────────────┘
+┌───────────────┐
+│ refined_pairs │
+│     int64     │
+├───────────────┤
+│          2144 │
+└───────────────┘
+{"vertices": 250, "edges": 523, "pairs": 2144, "digest": "a10352809f2c34f9acd3fc34c4bf507c8d1d1cfbd34ca9421cb776dc66724998", "components": 250, "nontrivial_components": [], "wolfram": "MATCH", "dispatch": [{"layer": "app_cha", "sites": 79, "candidates": 981, "local_candidates": 549, "unresolved": 25}, {"layer": "app_vta", "sites": 79, "candidates": 47, "local_candidates": 43, "unresolved": 55}, {"layer": "deps_cha", "sites": 79, "candidates": 18628, "local_candidates": 549, "unresolved": 0}, {"layer": "deps_vta", "sites": 79, "candidates": 608, "local_candidates": 67, "unresolved": 1}], "scope": [{"scope": "application_bodies", "ssa_universe": 3389, "functions_with_bodies": 626}, {"scope": "dependency_bodies", "ssa_universe": 20751, "functions_with_bodies": 20181}]}
+refined 250 certificates evaluated in Lean; generic checker theorem kernel checked
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('provenance endpoint PASS') ELSE "error"('missing provenance endpoint') END │
+│                                                      varchar                                                      │
+├───────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ provenance endpoint PASS                                                                                          │
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('provenance identity PASS') ELSE "error"('duplicate provenance node') END │
+│                                                     varchar                                                     │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ provenance identity PASS                                                                                        │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('operand origin PASS') ELSE "error"('missing operand origin') END │
+│                                                 varchar                                                 │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ operand origin PASS                                                                                     │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌──────────────────┬──────────────┐
+│       kind       │ count_star() │
+│     varchar      │    int64     │
+├──────────────────┼──────────────┤
+│ call_argument    │         1998 │
+│ call_return      │         1048 │
+│ capture          │          142 │
+│ compute          │         2326 │
+│ convert          │         1070 │
+│ extract          │          470 │
+│ field            │            2 │
+│ local_store_load │          145 │
+│ phi              │          748 │
+│ return           │          970 │
+└──────────────────┴──────────────┘
+  10 rows               2 columns
+┌─────────────────────────────────────────────────────────────────────────────┬───────┬────────────────────┬─────────┬───────────────┐
+│                                   caller                                    │ line  │ direct_return_flow │ len_use │ json_consumer │
+│                                   varchar                                   │ int64 │      boolean       │ boolean │    boolean    │
+├─────────────────────────────────────────────────────────────────────────────┼───────┼────────────────────┼─────────┼───────────────┤
+│ (*github.com/icheer/brain-cli/internal/gateway.Client).ChatCompletionStream │   108 │ false              │ false   │ false         │
+│ github.com/icheer/brain-cli/internal/app.LoadImage                          │    48 │ false              │ false   │ false         │
+│ github.com/icheer/brain-cli/internal/gateway.ReadAllLimited                 │    16 │ true               │ false   │ false         │
+└─────────────────────────────────────────────────────────────────────────────┴───────┴────────────────────┴─────────┴───────────────┘
+{"local_reach_pairs": 8, "match": true, "nodes": 16228, "edges": 8919, "operands": 4237}
+{"parameters": 400, "summaries": 12, "shortcuts": 659, "flat_pairs": 7303, "matched_pairs": 701, "unmatched_only": 6602, "explicit_stack_parity": true, "explicit_argument_pair_parity": true}
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('matched shortcut parity PASS') ELSE "error"('shortcut mismatch') END │
+│                                                   varchar                                                   │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ matched shortcut parity PASS                                                                                │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('summary fixed point PASS') ELSE "error"('summary mismatch') END │
+│                                                varchar                                                 │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ summary fixed point PASS                                                                               │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('matched argument/result parity PASS') ELSE "error"('matched pair mismatch') END │
+│                                                        varchar                                                         │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ matched argument/result parity PASS                                                                                    │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌───────────┐
+│ summaries │
+│   int64   │
+├───────────┤
+│        12 │
+└───────────┘
+┌───────────┐
+│ shortcuts │
+│   int64   │
+├───────────┤
+│       659 │
+└───────────┘
+┌───────────────┐
+│ matched_pairs │
+│     int64     │
+├───────────────┤
+│           701 │
+└───────────────┘
+┌────────────────┐
+│ unmatched_only │
+│     int64      │
+├────────────────┤
+│           6602 │
+└────────────────┘
+{"cells": 23, "events": 342, "loads": 173, "definition_load_pairs": 150, "cross_block_pairs": 5, "zero_definition_pairs": 0, "loads_with_definition": 150, "value_edges": 150}
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('memory events identity PASS') ELSE "error"('duplicate memory coordinate') END │
+│                                                       varchar                                                        │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ memory events identity PASS                                                                                          │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('memory event endpoints PASS') ELSE "error"('invalid memory event') END │
+│                                                    varchar                                                    │
+├───────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ memory event endpoints PASS                                                                                   │
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('reaching definitions parity PASS') ELSE "error"('definition mismatch') END │
+│                                                      varchar                                                      │
+├───────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ reaching definitions parity PASS                                                                                  │
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('reaching value edge parity PASS') ELSE "error"('value edge mismatch') END │
+│                                                     varchar                                                      │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ reaching value edge parity PASS                                                                                  │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌──────────────────────────┬──────────────┐
+│          status          │ count_star() │
+│         varchar          │    int64     │
+├──────────────────────────┼──────────────┤
+│ DEFINITION_EVIDENCE      │          150 │
+│ UNKNOWN_NON_NORMAL_ENTRY │           23 │
+└──────────────────────────┴──────────────┘
+┌────────────────────────┐
+│ additional_value_edges │
+│         int64          │
+├────────────────────────┤
+│                      5 │
+└────────────────────────┘
+┌────────────────────────────────────────────────────┬───────────┬─────────────┬────────────┬──────────────┐
+│                    function_id                     │ def_block │ def_ordinal │ load_block │ load_ordinal │
+│                      varchar                       │   int64   │    int64    │   int64    │    int64     │
+├────────────────────────────────────────────────────┼───────────┼─────────────┼────────────┼──────────────┤
+│ github.com/icheer/brain-cli/internal/app.LoadImage │         9 │           4 │         12 │            0 │
+│ github.com/icheer/brain-cli/internal/app.LoadImage │         9 │           4 │         14 │            0 │
+│ github.com/icheer/brain-cli/internal/app.LoadImage │         9 │           4 │         18 │            0 │
+│ github.com/icheer/brain-cli/internal/app.LoadImage │        16 │           2 │         17 │            2 │
+│ github.com/icheer/brain-cli/internal/app.LoadImage │        16 │           2 │         18 │            1 │
+└────────────────────────────────────────────────────┴───────────┴─────────────┴────────────┴──────────────┘
+{"parameters": 400, "summaries": 12, "shortcuts": 659, "flat_pairs": 7303, "matched_pairs": 701, "unmatched_only": 6602, "explicit_stack_parity": true, "explicit_argument_pair_parity": true}
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('typed limit identity PASS') ELSE "error"('limit coordinate mismatch') END │
+│                                                     varchar                                                      │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ typed limit identity PASS                                                                                        │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('limit rows unique PASS') ELSE "error"('duplicate limit row') END │
+│                                                 varchar                                                 │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ limit rows unique PASS                                                                                  │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────┬───────┬──────────┬──────────┬────────────────────────────────────────────────────────────────────────────────────┐
+│                                   caller                                    │ line  │   kind   │  detail  │                                     read_site                                      │
+│                                   varchar                                   │ int64 │ varchar  │  int64   │                                      varchar                                       │
+├─────────────────────────────────────────────────────────────────────────────┼───────┼──────────┼──────────┼────────────────────────────────────────────────────────────────────────────────────┤
+│ (*github.com/icheer/brain-cli/internal/gateway.Client).ChatCompletionStream │   108 │ CONSTANT │  1048576 │ (*github.com/icheer/brain-cli/internal/gateway.Client).ChatCompletionStream|i:13:4 │
+│ github.com/icheer/brain-cli/internal/app.LoadImage                          │    48 │ CONSTANT │ 20971521 │ github.com/icheer/brain-cli/internal/app.LoadImage|i:9:2                           │
+│ github.com/icheer/brain-cli/internal/gateway.ReadAllLimited                 │    16 │ UNKNOWN  │     NULL │ github.com/icheer/brain-cli/internal/gateway.ReadAllLimited|i:2:2                  │
+└─────────────────────────────────────────────────────────────────────────────┴───────┴──────────┴──────────┴────────────────────────────────────────────────────────────────────────────────────┘
+┌──────────┬──────────────┐
+│   kind   │ count_star() │
+│ varchar  │    int64     │
+├──────────┼──────────────┤
+│ CONSTANT │            2 │
+│ UNKNOWN  │            1 │
+└──────────┴──────────────┘
+{"functions": 250, "operations": 171, "may_wrap": 167, "sinks": 34, "positive_sinks": 11}
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('integer interval arithmetic parity PASS') ELSE "error"('integer arithmetic mismatch') END │
+│                                                             varchar                                                              │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ integer interval arithmetic parity PASS                                                                                          │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('numeric operation endpoint PASS') ELSE "error"('missing numeric operation') END │
+│                                                        varchar                                                         │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ numeric operation endpoint PASS                                                                                        │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('numeric sink endpoint PASS') ELSE "error"('missing numeric sink') END │
+│                                                   varchar                                                    │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ numeric sink endpoint PASS                                                                                   │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌────────────┬───────────────┐
+│ operations │ possible_wrap │
+│   int64    │     int64     │
+├────────────┼───────────────┤
+│        171 │           167 │
+└────────────┴───────────────┘
+┌─────────────────────────────────────────────────────────────────────────────┬───────┬─────────────────────┬──────────────────────┬─────────────────────┬─────────┐
+│                                  function                                   │ line  │       callee        │          lo          │         hi          │ acyclic │
+│                                   varchar                                   │ int64 │       varchar       │        int64         │        int64        │ boolean │
+├─────────────────────────────────────────────────────────────────────────────┼───────┼─────────────────────┼──────────────────────┼─────────────────────┼─────────┤
+│ (*github.com/icheer/brain-cli/internal/gateway.Client).ChatCompletionStream │   108 │ io.LimitReader      │              1048576 │             1048576 │ false   │
+│ github.com/icheer/brain-cli/cmd.probeChain                                  │   194 │ context.WithTimeout │ -9223372036854775808 │ 9223372036854775807 │ false   │
+│ github.com/icheer/brain-cli/cmd.runAsk                                      │   285 │ context.WithTimeout │ -9223372036854775808 │ 9223372036854775807 │ false   │
+│ github.com/icheer/brain-cli/cmd.runCompare                                  │   322 │ context.WithTimeout │ -9223372036854775808 │ 9223372036854775807 │ false   │
+│ github.com/icheer/brain-cli/cmd.runCouncil$5                                │   595 │ context.WithTimeout │ -9223372036854775808 │ 9223372036854775807 │ true    │
+│ github.com/icheer/brain-cli/cmd.runDecide                                   │   312 │ context.WithTimeout │ -9223372036854775808 │ 9223372036854775807 │ false   │
+│ github.com/icheer/brain-cli/cmd.runDraw                                     │   363 │ context.WithTimeout │ -9223372036854775808 │ 9223372036854775807 │ false   │
+│ github.com/icheer/brain-cli/internal/app.LoadImage                          │    48 │ io.LimitReader      │             20971521 │            20971521 │ true    │
+│ github.com/icheer/brain-cli/internal/gateway.ReadAllLimited                 │    16 │ io.LimitReader      │                    1 │ 9223372036854775807 │ true    │
+└─────────────────────────────────────────────────────────────────────────────┴───────┴─────────────────────┴──────────────────────┴─────────────────────┴─────────┘
+┌───────────────────────────────────────────────────────────────┬───────┬──────────────────────┬─────────────────────┬────────────┬────────────┬──────────┐
+│                           function                            │ line  │        lhs_lo        │       lhs_hi        │   rhs_lo   │   rhs_hi   │ may_wrap │
+│                            varchar                            │ int64 │        int64         │        int64        │   int64    │   int64    │ boolean  │
+├───────────────────────────────────────────────────────────────┼───────┼──────────────────────┼─────────────────────┼────────────┼────────────┼──────────┤
+│ (*github.com/icheer/brain-cli/internal/app.AskEngine).backoff │   140 │ -9223372036854775808 │ 9223372036854775807 │          2 │          2 │ true     │
+│ (*github.com/icheer/brain-cli/internal/decide.Client).Do      │    89 │ -9223372036854775808 │ 9223372036854775807 │ 1000000000 │ 1000000000 │ true     │
+│ github.com/icheer/brain-cli/cmd.fetchLatestTag                │   288 │ -9223372036854775808 │ 9223372036854775807 │ 1000000000 │ 1000000000 │ true     │
+│ github.com/icheer/brain-cli/cmd.probeChain                    │   185 │ -9223372036854775808 │ 9223372036854775807 │ 1000000000 │ 1000000000 │ true     │
+│ github.com/icheer/brain-cli/cmd.runAsk                        │   284 │ -9223372036854775808 │ 9223372036854775807 │ 1000000000 │ 1000000000 │ true     │
+│ github.com/icheer/brain-cli/cmd.runCompare                    │   321 │ -9223372036854775808 │ 9223372036854775807 │ 1000000000 │ 1000000000 │ true     │
+│ github.com/icheer/brain-cli/cmd.runCouncil                    │   560 │ -9223372036854775808 │ 9223372036854775807 │ 1000000000 │ 1000000000 │ true     │
+│ github.com/icheer/brain-cli/cmd.runDecide                     │   296 │ -9223372036854775808 │ 9223372036854775807 │ 1000000000 │ 1000000000 │ true     │
+│ github.com/icheer/brain-cli/cmd.runDecide                     │   311 │ -9223372036854775808 │ 9223372036854775807 │ 1000000000 │ 1000000000 │ true     │
+│ github.com/icheer/brain-cli/cmd.runDraw                       │   347 │ -9223372036854775808 │ 9223372036854775807 │ 1000000000 │ 1000000000 │ true     │
+│ github.com/icheer/brain-cli/cmd.runDraw                       │   362 │ -9223372036854775808 │ 9223372036854775807 │ 1000000000 │ 1000000000 │ true     │
+│ github.com/icheer/brain-cli/cmd.runModels                     │    72 │ -9223372036854775808 │ 9223372036854775807 │ 1000000000 │ 1000000000 │ true     │
+│ github.com/icheer/brain-cli/cmd.runPing                       │   118 │ -9223372036854775808 │ 9223372036854775807 │ 1000000000 │ 1000000000 │ true     │
+│ github.com/icheer/brain-cli/internal/gateway.RetryAfter       │   195 │                    0 │ 9223372036854775807 │ 1000000000 │ 1000000000 │ true     │
+└───────────────────────────────────────────────────────────────┴───────┴──────────────────────┴─────────────────────┴────────────┴────────────┴──────────┘
+  14 rows                                                                                                                                       7 columns
+'SignedBounds.wrap_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedBounds.guarded_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedBounds.old_max_wraps' does not depend on any axioms
+'SignedBounds.new_max_saturates' does not depend on any axioms
+'SignedBounds.duration_adjacent_boundaries' does not depend on any axioms
+{"operations": 171, "may_wrap": 157, "sinks": 34, "positive_sinks": 13, "loads": 4, "rd_linked_loads": 2, "call_results": 40, "narrow_call_results": 28, "contexts": 48, "fallbacks": 0, "worklist_steps": 15072, "widened_values": 498, "postfixpoint": "PASS"}
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('flow arithmetic parity PASS') ELSE "error"('flow arithmetic mismatch') END │
+│                                                      varchar                                                      │
+├───────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ flow arithmetic parity PASS                                                                                       │
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('flow operation identity PASS') ELSE "error"('flow operation endpoint mismatch') END │
+│                                                          varchar                                                           │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ flow operation identity PASS                                                                                               │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('flow sink identity PASS') ELSE "error"('flow sink endpoint mismatch') END │
+│                                                     varchar                                                      │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ flow sink identity PASS                                                                                          │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('flow memory RD parity PASS') ELSE "error"('flow memory RD mismatch') END │
+│                                                     varchar                                                     │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ flow memory RD parity PASS                                                                                      │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CASE  WHEN ((count_star() = 0)) THEN ('flow static call identity PASS') ELSE "error"('flow call mismatch') END │
+│                                                    varchar                                                     │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ flow static call identity PASS                                                                                 │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌───────────────┬──────────────┬──────────────┐
+│ baseline_wrap │ refined_wrap │ count_star() │
+│    boolean    │   boolean    │    int64     │
+├───────────────┼──────────────┼──────────────┤
+│ false         │ false        │            4 │
+│ true          │ false        │           10 │
+│ true          │ true         │          157 │
+└───────────────┴──────────────┴──────────────┘
+┌───────────────────────────────────────────────────────────────┬───────┬─────────┬────────┬─────────────────────┬────────────┬────────────┐
+│                           function                            │ line  │   op    │ lhs_lo │       lhs_hi        │   rhs_lo   │   rhs_hi   │
+│                            varchar                            │ int64 │ varchar │ int64  │        int64        │   int64    │   int64    │
+├───────────────────────────────────────────────────────────────┼───────┼─────────┼────────┼─────────────────────┼────────────┼────────────┤
+│ (*github.com/icheer/brain-cli/internal/app.AskEngine).Ask     │    46 │ sub     │      1 │ 9223372036854775807 │          1 │          1 │
+│ (*github.com/icheer/brain-cli/internal/app.AskEngine).backoff │   139 │ add     │      0 │                   2 │          1 │          1 │
+│ (*github.com/icheer/brain-cli/internal/decide.Client).Do      │    81 │ add     │      1 │                   2 │          1 │          1 │
+│ (*github.com/icheer/brain-cli/internal/decide.Client).Do      │    89 │ mul     │      1 │                   2 │ 1000000000 │ 1000000000 │
+│ github.com/icheer/brain-cli/cmd.cmpVersion$1                  │   390 │ sub     │     48 │                  57 │         48 │         48 │
+│ github.com/icheer/brain-cli/cmd.fetchLatestTag                │   286 │ add     │      0 │                   2 │          1 │          1 │
+│ github.com/icheer/brain-cli/cmd.fetchLatestTag                │   288 │ mul     │      1 │                   2 │ 1000000000 │ 1000000000 │
+│ github.com/icheer/brain-cli/cmd.findSkillDir                  │   261 │ add     │      0 │                   2 │          1 │          1 │
+│ github.com/icheer/brain-cli/cmd.pickModels                    │   302 │ sub     │      1 │ 9223372036854775807 │          1 │          1 │
+│ github.com/icheer/brain-cli/internal/gateway.Truncate         │   226 │ sub     │      1 │ 9223372036854775807 │          1 │          1 │
+└───────────────────────────────────────────────────────────────┴───────┴─────────┴────────┴─────────────────────┴────────────┴────────────┘
+  10 rows                                                                                                                        7 columns
+┌────────────────────────────────────────────────┬───────┬─────────────────────┬──────────────────────┬─────────────────────┬────────────┬─────────────────────┐
+│                    function                    │ line  │       callee        │     baseline_lo      │     baseline_hi     │ refined_lo │     refined_hi      │
+│                    varchar                     │ int64 │       varchar       │        int64         │        int64        │   int64    │        int64        │
+├────────────────────────────────────────────────┼───────┼─────────────────────┼──────────────────────┼─────────────────────┼────────────┼─────────────────────┤
+│ github.com/icheer/brain-cli/cmd.fetchLatestTag │   288 │ time.Sleep          │ -9223372036854775808 │ 9223372036854775807 │ 1000000000 │          2000000000 │
+│ github.com/icheer/brain-cli/cmd.probeChain     │   194 │ context.WithTimeout │ -9223372036854775808 │ 9223372036854775807 │ 5000000000 │ 9223372036854775807 │
+└────────────────────────────────────────────────┴───────┴─────────────────────┴──────────────────────┴─────────────────────┴────────────┴─────────────────────┘
+┌─────────────────────┬──────────────┐
+│       status        │ count_star() │
+│       varchar       │    int64     │
+├─────────────────────┼──────────────┤
+│ RD_LINKED           │            2 │
+│ UNKNOWN_NOT_VISITED │            2 │
+└─────────────────────┴──────────────┘
+┌────────────────────┬──────────────┐
+│       status       │ count_star() │
+│      varchar       │    int64     │
+├────────────────────┼──────────────┤
+│ FULL_TYPE_RANGE    │           12 │
+│ NARROWER_THAN_TYPE │           28 │
+└────────────────────┴──────────────┘

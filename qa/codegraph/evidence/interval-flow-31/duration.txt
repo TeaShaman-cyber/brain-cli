@@ -1,0 +1,24 @@
+=== RUN   TestResearchDurationBoundary
+=== RUN   TestResearchDurationBoundary/timeout-5
+    research_duration_boundary_test.go:23: ROW timeout=5 exit=0 requests=1
+=== RUN   TestResearchDurationBoundary/timeout-9223372036
+    research_duration_boundary_test.go:23: ROW timeout=9223372036 exit=0 requests=1
+=== RUN   TestResearchDurationBoundary/timeout-9223372037
+    research_duration_boundary_test.go:23: ROW timeout=9223372037 exit=4 requests=0
+    research_duration_boundary_test.go:28: POSITIVE_TIMEOUT_WRAPPED
+=== RUN   TestResearchDurationBoundary/retry-after-9223372036
+    research_duration_boundary_test.go:48: ROW retry_after=9223372036 exit=4 requests=1
+=== RUN   TestResearchDurationBoundary/retry-after-9223372037
+    research_duration_boundary_test.go:48: ROW retry_after=9223372037 exit=0 requests=2
+    research_duration_boundary_test.go:50: RETRY_AFTER_BUDGET_NOT_HONORED: {"content":"ok","model":"fixture","requested_model":"fixture","usage":null,"latency_ms":1001,"finish_reason":"stop","error":null}
+         brain: fixture 失败（网关返回 HTTP 429: {"error":{"message":"rate limit"}}），1.0s 后重试
+        brain: 1.0s | 模型 fixture
+--- FAIL: TestResearchDurationBoundary (1.02s)
+    --- PASS: TestResearchDurationBoundary/timeout-5 (0.01s)
+    --- PASS: TestResearchDurationBoundary/timeout-9223372036 (0.00s)
+    --- FAIL: TestResearchDurationBoundary/timeout-9223372037 (0.00s)
+    --- PASS: TestResearchDurationBoundary/retry-after-9223372036 (0.00s)
+    --- FAIL: TestResearchDurationBoundary/retry-after-9223372037 (1.00s)
+FAIL
+FAIL	github.com/icheer/brain-cli/cmd	1.036s
+FAIL
