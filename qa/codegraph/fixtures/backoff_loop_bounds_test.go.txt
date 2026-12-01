@@ -1,0 +1,23 @@
+package app
+
+import (
+	"context"
+	"math"
+	"testing"
+	"time"
+)
+
+func TestResearchBackoffLoopBounds(t *testing.T) {
+	for _, c := range []struct {
+		attempt int
+		want    time.Duration
+	}{
+		{math.MinInt, time.Second}, {-1, time.Second}, {0, time.Second}, {1, 2 * time.Second}, {2, 4 * time.Second}, {3, 8 * time.Second}, {4, 8 * time.Second}, {math.MaxInt, 8 * time.Second},
+	} {
+		got, ok := (&AskEngine{}).backoff(nil, c.attempt, context.Background())
+		t.Logf("ROW attempt=%d wait=%d admitted=%t", c.attempt, got, ok)
+		if !ok || got != c.want {
+			t.Fatalf("attempt %d got %v %t want %v", c.attempt, got, ok, c.want)
+		}
+	}
+}

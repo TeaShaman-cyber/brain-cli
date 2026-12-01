@@ -1,0 +1,11 @@
+{
+  "ABSTRACT_WITNESS": 41,
+  "SAFE_IN_COMPLETE_MODEL": 3,
+  "UNKNOWN_BUDGET": 113,
+  "sites": 157,
+  "states": 287883,
+  "visit_limit": 8,
+  "state_limit": 1200,
+  "retry_visit_limit": 24,
+  "retry_state_limit": 2000
+}

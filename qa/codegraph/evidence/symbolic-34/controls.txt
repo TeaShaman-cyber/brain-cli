@@ -1,0 +1,26 @@
+=== RUN   TestResearchHumanBytesBounds
+    research_human_bytes_bounds_test.go:17: ROW bytes=-9223372036854775808 result=-9223372036854775808B
+    research_human_bytes_bounds_test.go:17: ROW bytes=0 result=0B
+    research_human_bytes_bounds_test.go:17: ROW bytes=1023 result=1023B
+    research_human_bytes_bounds_test.go:17: ROW bytes=1024 result=1.0KiB
+    research_human_bytes_bounds_test.go:17: ROW bytes=1048576 result=1.0MiB
+    research_human_bytes_bounds_test.go:17: ROW bytes=1073741824 result=1.0GiB
+    research_human_bytes_bounds_test.go:17: ROW bytes=1099511627776 result=1.0TiB
+    research_human_bytes_bounds_test.go:17: ROW bytes=1125899906842624 result=1.0PiB
+    research_human_bytes_bounds_test.go:17: ROW bytes=1152921504606846976 result=1.0EiB
+    research_human_bytes_bounds_test.go:17: ROW bytes=9223372036854775807 result=8.0EiB
+--- PASS: TestResearchHumanBytesBounds (0.00s)
+PASS
+ok  	github.com/icheer/brain-cli/cmd	1.017s
+=== RUN   TestResearchBackoffLoopBounds
+    research_backoff_loop_test.go:18: ROW attempt=-9223372036854775808 wait=1000000000 admitted=true
+    research_backoff_loop_test.go:18: ROW attempt=-1 wait=1000000000 admitted=true
+    research_backoff_loop_test.go:18: ROW attempt=0 wait=1000000000 admitted=true
+    research_backoff_loop_test.go:18: ROW attempt=1 wait=2000000000 admitted=true
+    research_backoff_loop_test.go:18: ROW attempt=2 wait=4000000000 admitted=true
+    research_backoff_loop_test.go:18: ROW attempt=3 wait=8000000000 admitted=true
+    research_backoff_loop_test.go:18: ROW attempt=4 wait=8000000000 admitted=true
+    research_backoff_loop_test.go:18: ROW attempt=9223372036854775807 wait=8000000000 admitted=true
+--- PASS: TestResearchBackoffLoopBounds (0.00s)
+PASS
+ok  	github.com/icheer/brain-cli/internal/app	1.021s

@@ -1,0 +1,22 @@
+package cmd
+
+import (
+	"math"
+	"testing"
+)
+
+func TestResearchHumanBytesBounds(t *testing.T) {
+	for _, c := range []struct {
+		n    int64
+		want string
+	}{
+		{math.MinInt64, "-9223372036854775808B"}, {0, "0B"}, {1023, "1023B"}, {1024, "1.0KiB"},
+		{1 << 20, "1.0MiB"}, {1 << 30, "1.0GiB"}, {1 << 40, "1.0TiB"}, {1 << 50, "1.0PiB"}, {1 << 60, "1.0EiB"}, {math.MaxInt64, "8.0EiB"},
+	} {
+		got := humanBytes(c.n)
+		t.Logf("ROW bytes=%d result=%s", c.n, got)
+		if got != c.want {
+			t.Fatalf("bytes %d got %s want %s", c.n, got, c.want)
+		}
+	}
+}
