@@ -1,0 +1,194 @@
+[
+  {
+    "fixture": "first-fixture.sse",
+    "source_sha256": "5d03ab683ce022a4e9dfee922b92b1d9f5c4d8c10ee196a4db32d94867dd8d81",
+    "case": "normal",
+    "requests": 1,
+    "response_sha256": "5d03ab683ce022a4e9dfee922b92b1d9f5c4d8c10ee196a4db32d94867dd8d81",
+    "response_bytes": 6026,
+    "finish": "stop",
+    "done": true,
+    "usage": {
+      "completion_tokens": 21,
+      "prompt_tokens": 179,
+      "total_tokens": 200
+    },
+    "custody": "SAVED",
+    "proxy_delivery": "WRITTEN",
+    "cli_exit": 0,
+    "stdout_bytes": 281,
+    "final_sha256": "73764e964ea7282d45d85cb229e6aeb0a69f554ac48ce02fdbfe58210394cd84",
+    "native_exact": true,
+    "native_content_sha256": "73764e964ea7282d45d85cb229e6aeb0a69f554ac48ce02fdbfe58210394cd84",
+    "error": null
+  },
+  {
+    "fixture": "first-fixture.sse",
+    "source_sha256": "5d03ab683ce022a4e9dfee922b92b1d9f5c4d8c10ee196a4db32d94867dd8d81",
+    "case": "stdout_enospc",
+    "requests": 1,
+    "response_sha256": "5d03ab683ce022a4e9dfee922b92b1d9f5c4d8c10ee196a4db32d94867dd8d81",
+    "response_bytes": 6026,
+    "finish": "stop",
+    "done": true,
+    "usage": {
+      "completion_tokens": 21,
+      "prompt_tokens": 179,
+      "total_tokens": 200
+    },
+    "custody": "SAVED",
+    "proxy_delivery": "WRITTEN",
+    "cli_exit": 0,
+    "stdout_bytes": 0,
+    "final_sha256": "73764e964ea7282d45d85cb229e6aeb0a69f554ac48ce02fdbfe58210394cd84",
+    "native_exact": false,
+    "native_content_sha256": null,
+    "error": null
+  },
+  {
+    "fixture": "first-fixture.sse",
+    "source_sha256": "5d03ab683ce022a4e9dfee922b92b1d9f5c4d8c10ee196a4db32d94867dd8d81",
+    "case": "missing_done",
+    "requests": 1,
+    "response_sha256": "2b8d069f35204bc362fc706fb5b98e175ee0081beafad7956ae0eb9aa2827ad3",
+    "response_bytes": 6013,
+    "finish": "stop",
+    "done": false,
+    "usage": {
+      "completion_tokens": 21,
+      "prompt_tokens": 179,
+      "total_tokens": 200
+    },
+    "custody": "NOT_ELIGIBLE",
+    "proxy_delivery": "WRITTEN",
+    "cli_exit": 0,
+    "stdout_bytes": 281,
+    "final_sha256": null,
+    "native_exact": null,
+    "native_content_sha256": "73764e964ea7282d45d85cb229e6aeb0a69f554ac48ce02fdbfe58210394cd84",
+    "error": null
+  },
+  {
+    "fixture": "first-fixture.sse",
+    "source_sha256": "5d03ab683ce022a4e9dfee922b92b1d9f5c4d8c10ee196a4db32d94867dd8d81",
+    "case": "missing_finish",
+    "requests": 1,
+    "response_sha256": "1b0622e9ea9009bddd721dc6a81d9eb325d506d7a7e4aa14eeb18ee598e7a5d8",
+    "response_bytes": 5211,
+    "finish": null,
+    "done": false,
+    "usage": null,
+    "custody": "NOT_ELIGIBLE",
+    "proxy_delivery": "WRITTEN",
+    "cli_exit": 5,
+    "stdout_bytes": 412,
+    "final_sha256": null,
+    "native_exact": null,
+    "native_content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "error": {
+      "code": 5,
+      "type": "incomplete",
+      "message": "stream ended without finish_reason (eof, 87 chars received) - the answer may be truncated; if your gateway never sends finish_reason, declare it explicitly: brain config set require_finish_reason false",
+      "retryable": true,
+      "attempted_models": [
+        "phi4-mini-q4"
+      ]
+    }
+  },
+  {
+    "fixture": "second-fixture.sse",
+    "source_sha256": "5b2bb9deda0d3ee43e3049d511d41f576315a3409be48762999e2ae11604518a",
+    "case": "normal",
+    "requests": 1,
+    "response_sha256": "5b2bb9deda0d3ee43e3049d511d41f576315a3409be48762999e2ae11604518a",
+    "response_bytes": 3798,
+    "finish": "stop",
+    "done": true,
+    "usage": {
+      "completion_tokens": 12,
+      "prompt_tokens": 179,
+      "total_tokens": 191
+    },
+    "custody": "SAVED",
+    "proxy_delivery": "WRITTEN",
+    "cli_exit": 0,
+    "stdout_bytes": 240,
+    "final_sha256": "81988148941fb9c2ea6e1951147eba8f53f2868e13ecae910f06bc7e77971703",
+    "native_exact": true,
+    "native_content_sha256": "81988148941fb9c2ea6e1951147eba8f53f2868e13ecae910f06bc7e77971703",
+    "error": null
+  },
+  {
+    "fixture": "second-fixture.sse",
+    "source_sha256": "5b2bb9deda0d3ee43e3049d511d41f576315a3409be48762999e2ae11604518a",
+    "case": "stdout_enospc",
+    "requests": 1,
+    "response_sha256": "5b2bb9deda0d3ee43e3049d511d41f576315a3409be48762999e2ae11604518a",
+    "response_bytes": 3798,
+    "finish": "stop",
+    "done": true,
+    "usage": {
+      "completion_tokens": 12,
+      "prompt_tokens": 179,
+      "total_tokens": 191
+    },
+    "custody": "SAVED",
+    "proxy_delivery": "WRITTEN",
+    "cli_exit": 0,
+    "stdout_bytes": 0,
+    "final_sha256": "81988148941fb9c2ea6e1951147eba8f53f2868e13ecae910f06bc7e77971703",
+    "native_exact": false,
+    "native_content_sha256": null,
+    "error": null
+  },
+  {
+    "fixture": "second-fixture.sse",
+    "source_sha256": "5b2bb9deda0d3ee43e3049d511d41f576315a3409be48762999e2ae11604518a",
+    "case": "missing_done",
+    "requests": 1,
+    "response_sha256": "8396756aa61c6a6fb9b8d8e079d3db586a26ad331a1b32c5c3c5c7feb6ae596d",
+    "response_bytes": 3785,
+    "finish": "stop",
+    "done": false,
+    "usage": {
+      "completion_tokens": 12,
+      "prompt_tokens": 179,
+      "total_tokens": 191
+    },
+    "custody": "NOT_ELIGIBLE",
+    "proxy_delivery": "WRITTEN",
+    "cli_exit": 0,
+    "stdout_bytes": 240,
+    "final_sha256": null,
+    "native_exact": null,
+    "native_content_sha256": "81988148941fb9c2ea6e1951147eba8f53f2868e13ecae910f06bc7e77971703",
+    "error": null
+  },
+  {
+    "fixture": "second-fixture.sse",
+    "source_sha256": "5b2bb9deda0d3ee43e3049d511d41f576315a3409be48762999e2ae11604518a",
+    "case": "missing_finish",
+    "requests": 1,
+    "response_sha256": "af4054a6aab7972c6480334db1bf3ae3a68f5b6ed1e6438e7398712866bce718",
+    "response_bytes": 2983,
+    "finish": null,
+    "done": false,
+    "usage": null,
+    "custody": "NOT_ELIGIBLE",
+    "proxy_delivery": "WRITTEN",
+    "cli_exit": 5,
+    "stdout_bytes": 412,
+    "final_sha256": null,
+    "native_exact": null,
+    "native_content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "error": {
+      "code": 5,
+      "type": "incomplete",
+      "message": "stream ended without finish_reason (eof, 46 chars received) - the answer may be truncated; if your gateway never sends finish_reason, declare it explicitly: brain config set require_finish_reason false",
+      "retryable": true,
+      "attempted_models": [
+        "phi4-mini-q4"
+      ]
+    }
+  }
+]
