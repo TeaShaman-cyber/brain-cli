@@ -1,0 +1,43 @@
+package cmd
+
+import (
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"testing"
+)
+
+func TestResearchPrefixPriorityCLI(t *testing.T) {
+	for _, n := range []int{4, 5} {
+		t.Run(fmt.Sprint(n), func(t *testing.T) {
+			srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				if strings.HasSuffix(r.URL.Path, "/models") {
+					data := []map[string]string{{"id": "gpt-4o-mini"}}
+					for i := 0; i < n; i++ {
+						data = append(data, map[string]string{"id": fmt.Sprintf("gpt-4%c", 'a'+i)})
+					}
+					_ = json.NewEncoder(w).Encode(map[string]any{"data": data})
+					return
+				}
+				w.WriteHeader(404)
+				fmt.Fprint(w, `{"error":{"message":"model not found"}}`)
+			}))
+			defer srv.Close()
+			writeConfig(t, fmt.Sprintf("base_url: %s/v1\napi_key: fixture\nretry_max: 0\ntimeout_seconds: 5\n", srv.URL))
+			code, _, errOut := runBrain("models", "--json", "--refresh")
+			if code != 0 {
+				t.Fatalf("cache setup: %d %s", code, errOut)
+			}
+			code, out, errOut := runBrain("ask", "--json", "-m", "gpt-4o", "fixture")
+			if code == 0 || !json.Valid([]byte(out)) {
+				t.Fatalf("unexpected ask result: %d %s %s", code, out, errOut)
+			}
+			t.Logf("ROW n=%d exit=%d stderr=%q", n, code, errOut)
+			if !strings.Contains(errOut, "gpt-4o-mini") {
+				t.Error("PREFIX_SUGGESTION_OMITTED")
+			}
+		})
+	}
+}

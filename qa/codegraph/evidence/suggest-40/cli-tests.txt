@@ -1,0 +1,12 @@
+=== RUN   TestResearchPrefixPriorityCLI
+=== RUN   TestResearchPrefixPriorityCLI/4
+    research_suggest_cli_test.go:37: ROW n=4 exit=5 stderr="brain: 相近的可用模型: gpt-4a, gpt-4b, gpt-4c, gpt-4d, gpt-4o-mini\nbrain: 网关返回 HTTP 404: {\"error\":{\"message\":\"model not found\"}}\n"
+=== RUN   TestResearchPrefixPriorityCLI/5
+    research_suggest_cli_test.go:37: ROW n=5 exit=5 stderr="brain: 相近的可用模型: gpt-4a, gpt-4b, gpt-4c, gpt-4d, gpt-4e\nbrain: 网关返回 HTTP 404: {\"error\":{\"message\":\"model not found\"}}\n"
+    research_suggest_cli_test.go:39: PREFIX_SUGGESTION_OMITTED
+--- FAIL: TestResearchPrefixPriorityCLI (0.01s)
+    --- PASS: TestResearchPrefixPriorityCLI/4 (0.01s)
+    --- FAIL: TestResearchPrefixPriorityCLI/5 (0.00s)
+FAIL
+FAIL	github.com/icheer/brain-cli/cmd	0.017s
+FAIL

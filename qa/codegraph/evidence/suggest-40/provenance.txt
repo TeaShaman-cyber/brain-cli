@@ -1,0 +1,3 @@
+source_commit=26c7465cf189a3cd6437c2a3e7d5ff3b729c6de3
+go version go1.27.3 linux/amd64
+repo_search_catalog=46520e15ed5e97636f3730c2ac2e95402b100676b6a026dfba4452bf4e29ff9d

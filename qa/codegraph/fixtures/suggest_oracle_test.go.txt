@@ -1,0 +1,95 @@
+package app
+
+import (
+	"container/list"
+	"github.com/icheer/brain-cli/internal/config"
+	"reflect"
+	"testing"
+)
+
+// Independently compute edit distance as a shortest path using 0-1 BFS.
+// Vertices are prefix positions. Equal-character moves cost zero.
+func editGraphDistance(a, b string) int {
+	x, y := []rune(a), []rune(b)
+	type vertex struct{ i, j int }
+	start, end := vertex{0, 0}, vertex{len(x), len(y)}
+	d := map[vertex]int{start: 0}
+	q := list.New()
+	q.PushBack(start)
+	for q.Len() > 0 {
+		e := q.Front()
+		u := e.Value.(vertex)
+		q.Remove(e)
+		relax := func(v vertex, w int) {
+			n := d[u] + w
+			if old, ok := d[v]; ok && old <= n {
+				return
+			}
+			d[v] = n
+			if w == 0 {
+				q.PushFront(v)
+			} else {
+				q.PushBack(v)
+			}
+		}
+		if u.i < len(x) {
+			relax(vertex{u.i + 1, u.j}, 1)
+		}
+		if u.j < len(y) {
+			relax(vertex{u.i, u.j + 1}, 1)
+		}
+		if u.i < len(x) && u.j < len(y) {
+			w := 1
+			if x[u.i] == y[u.j] {
+				w = 0
+			}
+			relax(vertex{u.i + 1, u.j + 1}, w)
+		}
+	}
+	return d[end]
+}
+func TestResearchEditGraph(t *testing.T) {
+	words := []string{""}
+	level := []string{""}
+	for n := 0; n < 4; n++ {
+		next := []string{}
+		for _, p := range level {
+			for _, c := range []string{"a", "b", "茶"} {
+				next = append(next, p+c)
+			}
+		}
+		words = append(words, next...)
+		level = next
+	}
+	for _, a := range words {
+		for _, b := range words {
+			if got, want := levenshtein(a, b), editGraphDistance(a, b); got != want {
+				t.Fatalf("%q %q: %d != %d", a, b, got, want)
+			}
+		}
+	}
+	t.Logf("EDIT_GRAPH_PARITY=%d", len(words)*len(words))
+}
+func TestResearchPrefixPriority(t *testing.T) {
+	for _, tc := range []struct {
+		name    string
+		aliases map[string]config.Alias
+		cached  []string
+		want    string
+	}{
+		{"cache-order", nil, []string{"gpt-a", "gpt-b", "gpt-c", "gpt-d", "gpt-e", "gpt-4o-mini"}, "gpt-4o-mini"},
+		{"aliases-before-cache", map[string]config.Alias{"gpt-a": {}, "gpt-b": {}, "gpt-c": {}, "gpt-d": {}, "gpt-e": {}}, []string{"gpt-4o-mini"}, "gpt-4o-mini"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			got := Suggest([]string{"gpt-4o"}, tc.aliases, tc.cached)
+			t.Logf("ROW got=%q expected_first=%q", got, tc.want)
+			if len(got) != 5 || got[0] != tc.want {
+				t.Errorf("PREFIX_PRIORITY_LOST")
+			}
+		})
+	}
+	got := Suggest([]string{"gpt-4o"}, nil, []string{"gpt-4o-mini", "gpt-a", "gpt-b", "gpt-c", "gpt-d", "gpt-e"})
+	if !reflect.DeepEqual(got, []string{"gpt-4o-mini", "gpt-a", "gpt-b", "gpt-c", "gpt-d"}) {
+		t.Fatalf("positive control: %q", got)
+	}
+}

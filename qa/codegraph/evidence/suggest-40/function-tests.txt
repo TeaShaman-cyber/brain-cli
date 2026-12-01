@@ -1,0 +1,16 @@
+=== RUN   TestResearchEditGraph
+    research_suggest_test.go:71: EDIT_GRAPH_PARITY=14641
+--- PASS: TestResearchEditGraph (0.05s)
+=== RUN   TestResearchPrefixPriority
+=== RUN   TestResearchPrefixPriority/cache-order
+    research_suggest_test.go:85: ROW got=["gpt-a" "gpt-b" "gpt-c" "gpt-d" "gpt-e"] expected_first="gpt-4o-mini"
+    research_suggest_test.go:87: PREFIX_PRIORITY_LOST
+=== RUN   TestResearchPrefixPriority/aliases-before-cache
+    research_suggest_test.go:85: ROW got=["gpt-a" "gpt-b" "gpt-c" "gpt-d" "gpt-e"] expected_first="gpt-4o-mini"
+    research_suggest_test.go:87: PREFIX_PRIORITY_LOST
+--- FAIL: TestResearchPrefixPriority (0.00s)
+    --- FAIL: TestResearchPrefixPriority/cache-order (0.00s)
+    --- FAIL: TestResearchPrefixPriority/aliases-before-cache (0.00s)
+FAIL
+FAIL	github.com/icheer/brain-cli/internal/app	0.054s
+FAIL
