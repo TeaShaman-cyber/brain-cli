@@ -1,0 +1,127 @@
+package cmd
+
+import (
+ "encoding/json"
+ "fmt"
+ "net/http"
+ "net/http/httptest"
+ "os"
+ "path/filepath"
+ "reflect"
+ "strings"
+ "sync/atomic"
+ "testing"
+)
+
+func researchUsage(t *testing.T,code int,out,stderr,flag,max string){
+ t.Helper()
+ var obj struct{Error *struct{Code int;Type string;Message string}}
+ if code!=1 || json.Unmarshal([]byte(out),&obj)!=nil || obj.Error==nil || obj.Error.Code!=1 || obj.Error.Type!="usage" || !strings.Contains(obj.Error.Message,flag) || !strings.Contains(obj.Error.Message,max) || !strings.Contains(stderr,obj.Error.Message){
+  t.Fatalf("invalid usage rejection: %d %q %q",code,out,stderr)
+ }
+}
+func TestResearchReleaseInputLimits(t *testing.T){
+ for _,mode:=range []string{"ask","compare","council","decide","draw","ask-file"}{
+  for _,limit:=range []string{"4096","1073741824","1073741825","9223372036854775806","9223372036854775807","-1"}{
+   t.Run(mode+"/"+limit,func(t *testing.T){
+    var requests atomic.Int64
+    srv:=httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){requests.Add(1);w.WriteHeader(500)}));defer srv.Close()
+    endpoint:=srv.URL+"/v1"
+    switch mode{case "draw":setupDrawConfig(t,endpoint,"fixture","openai");case "decide":setupDecideConfig(t,endpoint,"fixture");default:setupConfig(t,endpoint)}
+    prev,piped:=stdin,stdinPiped
+    t.Cleanup(func(){stdin,stdinPiped=prev,piped})
+    const marker="release-fixture-input"
+    verb:=mode
+    if mode=="ask-file"{verb="ask"}
+    args:=[]string{verb,"--max-input-bytes",limit}
+    if verb=="compare"||verb=="council"{args=append(args,"-m","fixture-a,fixture-b")}
+    if verb=="decide"{args=append(args,"--noul","q=fixture?")}
+    if mode=="ask-file"{
+     f:=filepath.Join(t.TempDir(),"evidence.txt")
+     if e:=os.WriteFile(f,[]byte(marker),0600);e!=nil{t.Fatal(e)}
+     stdinPiped=false;args=append(args,"-f",f)
+    }else{stdinPiped=true;stdin=strings.NewReader(marker)}
+    valid:=limit=="4096"||limit=="1073741824"
+    if valid{args=append(args,"--dry-run")}else{args=append(args,"--json")}
+    args=append(args,"review fixture")
+    code,out,errOut:=runBrain(args...)
+    if valid{
+     if code!=0||!json.Valid([]byte(out))||!strings.Contains(out,marker){t.Fatalf("valid control: %d %s %s",code,out,errOut)}
+    }else{researchUsage(t,code,out,errOut,"--max-input-bytes","1073741824")}
+    if requests.Load()!=0{t.Fatal("unexpected network request",requests.Load())}
+   })
+  }
+ }
+}
+func TestResearchReleaseTimeout(t *testing.T){
+ for _,limit:=range []string{"5","86400","86401","9223372036","9223372037","-1"}{
+  t.Run(limit,func(t *testing.T){
+   srv,seen:=fakeCouncilGateway(t,nil)
+   setupConfig(t,srv.URL+"/v1")
+   code,out,errOut:=runBrain("ask","--json","-m","fixture","--timeout",limit,"fixture")
+   if limit=="5"||limit=="86400"{
+    if code!=0||!json.Valid([]byte(out))||len(*seen)!=1{t.Fatal(code,out,errOut,len(*seen))}
+   }else{
+    researchUsage(t,code,out,errOut,"--timeout","86400")
+    if len(*seen)!=0{t.Fatal("unexpected network request")}
+   }
+  })
+ }
+}
+// Independent schedule oracle, not the implementation seatOrder helper.
+func researchSchedule(names []string,order string,rounds int)[][]string{
+ result:=make([][]string,rounds)
+ for r:=0;r<rounds;r++{
+  row:=append([]string(nil),names...)
+  if order=="rotate"{k:=r%len(row);row=append(append([]string(nil),row[k:]...),row[:k]...)}
+  if order=="snake"&&r%2==1{for i:=range row{row[i]=names[len(names)-i-1]}}
+  result[r]=row
+ }
+ return result
+}
+func TestResearchReleaseOrder(t *testing.T){
+ for _,n:=range []int{2,3,4,5}{
+  for _,order:=range []string{"","fixed","snake","rotate"}{
+   name:=order;if name==""{name="default"}
+   t.Run(fmt.Sprintf("%d/%s",n,name),func(t *testing.T){
+    srv,seen:=fakeCouncilGateway(t,nil);setupConfig(t,srv.URL+"/v1")
+    names:=[]string{};for i:=0;i<n;i++{names=append(names,fmt.Sprintf("fixture-%d",i))}
+    args:=[]string{"council","-m",strings.Join(names,","),"-r","4","--dry-run"}
+    if order!=""{args=append(args,"--order",order)}
+    code,out,errOut:=runBrain(append(args,"fixture")...)
+    var got struct{Order string;Schedule [][]string}
+    want:=order;if want==""{want="rotate";if n==2{want="fixed"}}
+    if code!=0||json.Unmarshal([]byte(out),&got)!=nil||got.Order!=want||!reflect.DeepEqual(got.Schedule,researchSchedule(names,want,4))||len(*seen)!=0{t.Fatal(code,out,errOut)}
+   })
+  }
+ }
+}
+func TestResearchReleaseOrderJSON(t *testing.T){
+ for _,n:=range []int{2,3}{
+  t.Run(fmt.Sprint(n),func(t *testing.T){
+   srv,seen:=fakeCouncilGateway(t,nil);setupConfig(t,srv.URL+"/v1")
+   names:=[]string{};for i:=0;i<n;i++{names=append(names,fmt.Sprintf("fixture-%d",i))}
+   code,out,errOut:=runBrain("council","-m",strings.Join(names,","),"-r","4","--json","fixture")
+   var got struct{Status,Order string;Transcript []struct{Round int;Speaker string;OK bool}}
+   want:="rotate";if n==2{want="fixed"}
+   if code!=0||json.Unmarshal([]byte(out),&got)!=nil||got.Status!="completed"||len(got.Transcript)!=4*n||len(*seen)!=4*n{t.Fatal(code,out,errOut)}
+   schedule:=researchSchedule(names,want,4)
+   for i,s:=range got.Transcript{
+    if !s.OK||s.Round!=i/n+1||s.Speaker!=schedule[i/n][i%n]{t.Fatal("schedule mismatch",i,s)}
+   }
+   if got.Order==""{t.Error("DOCUMENTED_ORDER_FIELD_MISSING")}else if got.Order!=want{t.Fatal("wrong resolved order",got.Order,want)}
+  })
+ }
+}
+func TestResearchReleaseMutualExclusion(t *testing.T){
+ for _,c:=range []struct{verb,flag string}{{"ask","--dry-run"},{"ask","--stream"},{"compare","--dry-run"},{"council","--dry-run"}}{
+  t.Run(c.verb+"/"+c.flag,func(t *testing.T){
+   srv,seen:=fakeCouncilGateway(t,nil);setupConfig(t,srv.URL+"/v1")
+   args:=[]string{c.verb,"--json",c.flag}
+   if c.verb!="ask"{args=append(args,"-m","fixture-a,fixture-b")}
+   code,out,errOut:=runBrain(append(args,"fixture")...)
+   var got struct{Error *struct{Code int;Type,Message string}}
+   if code!=1||json.Unmarshal([]byte(out),&got)!=nil||got.Error==nil||got.Error.Code!=1||got.Error.Type!="usage"||got.Error.Message==""||!strings.Contains(errOut,got.Error.Message)||len(*seen)!=0{t.Fatal(code,out,errOut)}
+  })
+ }
+}

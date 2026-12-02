@@ -129,3 +129,12 @@ aborted request identity. Local transactional effects only; no external
 exactly-once or PostgreSQL guarantee. Manual replay. Next: examine the
 external-call boundary (durable admission vs uncertain remote completion)
 as a separate protocol, without changing live agent journals.
+
+#54 upstream v0.13.8 revalidation: evidence codegraph/evidence/revalidate-54.
+Release 2b39edbc and main e3c61969, identical 325-row original classifications
+(281 PASS/15 FIXED/16 KNOWN_FAIL/13 old-contract failures). Independent
+review: 13 intentional range changes, one documented explicit rotate
+policy, 15 remaining known failures. New focused fixture
+regression/fixtures/release_0138_test.go.txt: 62 pass, two missing-order
+JSON doc mismatches, actual schedules correct. Full upstream race tests
+and vet pass both. Historical baseline untouched; no upstream writes.

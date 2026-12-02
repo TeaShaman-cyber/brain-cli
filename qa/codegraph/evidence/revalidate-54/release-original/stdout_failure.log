@@ -1,0 +1,4 @@
+--dry-run: control=0 ENOSPC=1 stderr='brain: result was produced but writing it to stdout failed; output is incomplete: write /dev/stdout: no space left on device\n'
+--json: control=0 ENOSPC=1 stderr='brain: 0.0s | model fixture\nbrain: result was produced but writing it to stdout failed; output is incomplete: write /dev/stdout: no space left on device\n'
+text: control=0 ENOSPC=1 stderr='brain: 0.0s | model fixture\nbrain: result was produced but writing it to stdout failed; output is incomplete: write /dev/stdout: no space left on device\n'
+requests=4 false_successes=0

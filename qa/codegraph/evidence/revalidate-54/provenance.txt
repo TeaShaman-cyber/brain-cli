@@ -1,0 +1,6 @@
+go version go1.27.3 linux/amd64
+release=2b39edbc3b04179c8bbf7c35510a442a9e7aa3ca
+main=e3c61969fa50b2d3801b49e66636c3f00f225e6f
+harness_base=c85d7bd0517ae7fbbf964b4dc326b2bed1a67288
+e3c61969fa50b2d3801b49e66636c3f00f225e6f	refs/heads/main
+2b39edbc3b04179c8bbf7c35510a442a9e7aa3ca	refs/tags/v0.13.8
