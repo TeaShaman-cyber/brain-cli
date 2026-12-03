@@ -138,3 +138,8 @@ policy, 15 remaining known failures. New focused fixture
 regression/fixtures/release_0138_test.go.txt: 62 pass, two missing-order
 JSON doc mismatches, actual schedules correct. Full upstream race tests
 and vet pass both. Historical baseline untouched; no upstream writes.
+
+#55 Council order confirmation: upstream d49fa550 including 2517f29;
+unchanged #54 focused fixture 64/64 PASS (previous missing-order 2/2 fixed).
+Full upstream race tests and vet pass. Evidence codegraph/evidence/council-order-55.
+No unrelated baseline changes.

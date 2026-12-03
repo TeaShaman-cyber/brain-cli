@@ -1,0 +1,9 @@
+?   	github.com/icheer/brain-cli	[no test files]
+ok  	github.com/icheer/brain-cli/cmd	13.322s
+ok  	github.com/icheer/brain-cli/internal/app	8.476s
+ok  	github.com/icheer/brain-cli/internal/config	1.017s
+ok  	github.com/icheer/brain-cli/internal/decide	5.178s
+ok  	github.com/icheer/brain-cli/internal/draw	3.241s
+?   	github.com/icheer/brain-cli/internal/exitcode	[no test files]
+ok  	github.com/icheer/brain-cli/internal/gateway	2.185s
+ok  	github.com/icheer/brain-cli/internal/i18n	1.014s

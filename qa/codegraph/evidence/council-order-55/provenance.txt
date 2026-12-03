@@ -1,0 +1,6 @@
+go version go1.27.3 linux/amd64
+source=d49fa5509db55704163dad6ba9bc1d87885365f3
+prior=f56e64216af774c357b87231a2abddc10364df2d
+2517f293e02fbf0ed66f2a68332e7b631600fdf5
+d49fa5509db55704163dad6ba9bc1d87885365f3	refs/heads/main
+4e47e61ffced9c34f1e5827a15d1c8acb945216e628bce18d2955f9299ba2642  qa/regression/fixtures/release_0138_test.go.txt
